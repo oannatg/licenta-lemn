@@ -3,7 +3,8 @@
 Migrat din /script.py la 2026-05-14. Schimbări față de original:
 - credențialele DB se citesc din .env (python-dotenv);
 - path-ul datelor se citește din .env (default: data/raw/folder_csv);
-- aceeași logică de parsing (latin1 + strip \\x00 + sep auto-detect).
+- **Encoding fix (2026-05-14)**: fișierele SUMAL sunt UTF-16 LE, nu latin1.
+  Pandas gestionează direct cu encoding="utf-16".
 
 Rulare:
     source .venv/bin/activate
@@ -12,7 +13,6 @@ Rulare:
 
 import json
 import os
-from io import StringIO
 from pathlib import Path
 
 import pandas as pd
@@ -35,10 +35,13 @@ FOLDER_PATH = REPO_ROOT / os.environ.get("DATA_RAW_DIR", "data/raw") / "folder_c
 
 
 def read_csv_resilient(path: Path) -> pd.DataFrame:
-    """Citește un CSV care poate avea \\x00 și encoding latin1."""
-    content = path.read_bytes().replace(b"\x00", b"")
-    text = content.decode("latin1")
-    return pd.read_csv(StringIO(text), sep=None, engine="python")
+    """Citește un CSV SUMAL: UTF-16 LE cu BOM, separator auto-detectat.
+
+    Encoding-ul a fost confirmat prin inspecția BOM-ului (0xFF 0xFE)
+    și a layout-ului cu \\x00 între bytes pentru ASCII. Vezi
+    docs/02-pipeline.md secțiunea "Avertismente tehnice".
+    """
+    return pd.read_csv(path, encoding="utf-16", sep=None, engine="python")
 
 
 def clean_columns(df: pd.DataFrame) -> pd.DataFrame:

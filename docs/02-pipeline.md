@@ -78,8 +78,22 @@ CREATE TABLE raw_rows (
 
 ## Avertismente tehnice
 
-- **Encoding**: orice fișier nou trebuie verificat (`file -I`). Dacă nu e
-  `latin1` / `utf-8` / `windows-1250`, scriptul actual poate corupe diacritice.
+- **Encoding (BUG IDENTIFICAT 2026-05-14)**: fișierele SUMAL sunt
+  **UTF-16 LE**, nu latin1. Toate încep cu BOM `0xFF 0xFE` și au
+  caracterele pe 2 bytes (un `\x00` între bytes pentru ASCII).
+
+  Scriptul actual face `content.replace(b"\x00", b"")` apoi
+  `decode("latin1")`. Asta merge accidental pentru ASCII pur (numele de
+  coloane, codurile, cifrele), dar **corupe diacriticele românești**
+  (ă, â, î, ș, ț — fiecare 2 bytes în UTF-16 LE → după strip `\x00`
+  rămâne 1 byte invalid în latin1).
+
+  **Fix**: înlocuiește pașii cu:
+  ```python
+  df = pd.read_csv(path, encoding="utf-16", sep=None, engine="python")
+  ```
+  De aplicat înainte de orice import serios. Re-ingestia datelor deja
+  încărcate este necesară (vezi `04-open-questions.md`).
 - **Memorie**: `pd.read_csv` încarcă tot în RAM. Pentru fișiere >1 GB,
   trecem la `chunksize`.
 - **Sensibilitate**: datele provin de la o firmă reală. Nu se urcă pe GitHub,
