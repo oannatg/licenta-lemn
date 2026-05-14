@@ -29,7 +29,11 @@ OUTPUTS.mkdir(exist_ok=True)
 
 
 def load(name: str) -> pd.DataFrame:
-    return pd.read_csv(FOLDER / name, encoding="utf-16", sep=None, engine="python")
+    # thousands="," critic: numerele sunt în format US English (1,064.72).
+    # Fără el, pd.to_numeric face NaN silent pe valorile mari → totaluri eronate.
+    return pd.read_csv(
+        FOLDER / name, encoding="utf-16", sep=None, engine="python", thousands=","
+    )
 
 
 def main() -> None:

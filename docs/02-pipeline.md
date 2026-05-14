@@ -90,10 +90,25 @@ CREATE TABLE raw_rows (
 
   **Fix**: înlocuiește pașii cu:
   ```python
-  df = pd.read_csv(path, encoding="utf-16", sep=None, engine="python")
+  df = pd.read_csv(
+      path,
+      encoding="utf-16",
+      sep=None,
+      engine="python",
+      thousands=",",   # vezi nota următoare
+  )
   ```
   De aplicat înainte de orice import serios. Re-ingestia datelor deja
   încărcate este necesară (vezi `04-open-questions.md`).
+
+- **Format numeric US English (BUG GĂSIT 2026-05-14)**: valorile numerice
+  sunt scrise în format US (`1,064.72` = 1064.72), nu românesc (`1.064,72`).
+  Fără `thousands=","`, `pd.to_numeric(errors="coerce")` aruncă silent
+  toate valorile >= 1000 ca NaN. În `BLR autorizat 2024.csv` asta însemna
+  pierderea a 3,027 valori (volumele mari) → totalul calculat era 4.2M
+  în loc de 18.2M (factor ~4.3x). Vezi
+  `docs/03-decisions/2026-05-14-autorizare-canonical-and-blr-meaning.md`
+  pentru detalii.
 - **Memorie**: `pd.read_csv` încarcă tot în RAM. Pentru fișiere >1 GB,
   trecem la `chunksize`.
 - **Sensibilitate**: datele provin de la o firmă reală. Nu se urcă pe GitHub,

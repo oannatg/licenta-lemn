@@ -18,9 +18,20 @@ Pentru etapa de AUTORIZARE (volum aprobat pentru exploatare) există în
 
 ## Metodă
 
-Script `etl/diagnose_blr.py` care încarcă cu encoding corect UTF-16 LE și
-agregă pe județ, sortiment, proprietar categorie, proprietate tip. Output:
-`outputs/blr_diagnosis.csv` și `outputs/blr_diagnosis_run.log`.
+Script `etl/diagnose_blr.py` care încarcă cu encoding UTF-16 LE **și**
+`thousands=','` (numerele sunt în format US English: `1,064.72` = 1064.72)
+și agregă pe județ, sortiment, proprietar categorie, proprietate tip.
+Output: `outputs/blr_diagnosis.csv` și `outputs/blr_diagnosis_run.log`.
+
+### Bug găsit și corectat (2026-05-14)
+
+Primul run al diagnosticului raporta `Σ BLR / Σ volum = 0.4271`. Utilizatorul
+a observat că Σ BLR ≈ 4.2M nu corespunde cu calculul lui manual (~18.2M).
+Cauză: fără `thousands=','`, `pd.to_numeric(errors='coerce')` arunca silent
+toate valorile **>= 1000** (cele formatate `1,064.72`) ca NaN. Erau ~3,027
+valori pierdute — fix volumele mari care dominau totalul. Conversia
+incorectă m-a făcut să ajung la o interpretare falsă (BLR ≈ 43% subset
+metodologic). Vezi rezultatele corectate mai jos.
 
 Apoi verificare crossfile: dacă „BLR" e filtru de județ/firmă, ar trebui
 să se vadă în fișierele `platforma BLR`, `depozit BLR`, `comercializat
@@ -51,8 +62,9 @@ României. Conțin și un rând agregat („Total" sau „Grand Total").
 | Coloană timp                    | **NICIUNA** (rollup anual)      | `Month of Data Autorizarii`           |
 | Sortimente distincte            | 2: `Lemn rotund`, `Lemn de foc` | 2: `LEMN ROTUND`, `Volum Foc Total`   |
 | Categorie „Tăieri în veg. afara f.f." | **ABSENT**                | Prezent (~21k rânduri)                |
-| Σ volum total                   | 4,230,062.71 m³                 | 9,904,711.14 m³                       |
-| Raport BLR / volum              | 0.4271                          | —                                     |
+| Σ volum (fără Grand Total)      | **18,227,523.83 m³**            | **18,536,180.23 m³**                  |
+| Rând Grand Total (în fișier)    | 18,227,523.82 m³                | 18,292,817.89 m³                      |
+| Raport BLR / volum              | **0.9833**                      | —                                     |
 
 ### Distribuții comparate
 
@@ -65,28 +77,29 @@ vegetație din afara fondului forestier`.
 Toate cele 12 categorii de proprietar din volum se regăsesc și în BLR,
 **minus** `Tăieri în vegetație din afara f.f.` (21,098 rânduri în volum, 0 în BLR).
 
-## Interpretare
+## Interpretare (REVIZUITĂ după bugfix)
 
-`BLR` reprezintă o **vedere subseturată** a autorizărilor naționale, cu
-trei restricții față de fișierul `volum autorizat`:
+`BLR autorizat` și `volum autorizat` conțin **practic același conținut**
+(98.3% match), cu **o singură diferență semantică reală** plus diferențe
+de format:
 
-1. **Doar fondul forestier național**: exclude tăierile din afara
-   fondului forestier (vegetație din pășuni, vegetație urbană etc.).
-2. **Agregare anuală** (nu lunară): luna autorizării este pierdută.
-3. **Doar 2 sortimente principale**: lemn rotund + lemn de foc — exact
-   sortimentele care intră într-o **„Balanță a Lemnului Rotund"** la nivel
-   național.
+1. **`Tăieri în vegetație din afara f.f.` (~308k m³, 1.7%) lipsește din BLR**
+   — categoria de proprietar/proprietate „Tăieri în vegetație din afara
+   fondului forestier" e prezentă în volum (21,098 rânduri) și absentă în
+   BLR. Asta explică integral diferența numerică.
+2. **BLR e rollup anual** — fără `Month of Data Autorizarii`.
+3. **Etichete sortimente diferite**: `Lemn rotund` (BLR) vs. `LEMN ROTUND`
+   (volum), `Lemn de foc` (BLR) vs. `Volum Foc Total` (volum). Aceleași
+   2 categorii semantice, formatări diferite.
 
-Raportul `BLR / volum = 0.4271` arată că BLR include sub jumătate din
-volumul total autorizat. Diferența:
-- Volume din afara fondului forestier (excluse din BLR).
-- Sortimente non-rotund (probabil incluse în volum dar diferit).
-- Posibile dezagregări (sortimente subordonate care în BLR sunt comasate).
+Per județ, raportul `BLR / volum` e între **0.94 și 1.00**, foarte
+consistent — exact ce te-aștepți dacă cele două fișiere sunt aproape
+echivalente.
 
-Ratios per județ variază între `0.31` (COVASNA — județ silvic, mult lemn
-non-fond-forestier) și `0.95` (CONSTANȚA — puțin lemn în general, mare
-parte din fondul forestier). Variația locală e consistentă cu ipoteza
-„BLR = subset metodologic".
+**Concluzie revizuită**: `BLR autorizat` **nu este un subset restrictiv**,
+ci aproape o **proiecție anuală** a aceleași date din `volum autorizat`.
+Diferența majoră este granularitatea temporală (anual vs. lunar) și
+excluderea categoriei „afara fondului forestier".
 
 ## Decizie
 
@@ -107,48 +120,60 @@ parte din fondul forestier). Variația locală e consistentă cu ipoteza
 **cross-check** la nivel agregat (sanity check că suma noastră se
 potrivește cu rapoartele oficiale).
 
-### 2. Semnificația „BLR" în numele fișierelor
+### 2. Semnificația „BLR" în numele fișierelor (REVIZUIT)
 
-**Ipoteză HIGH confidence**: `BLR` = **Balanța Lemnului Rotund** — o
-**metodologie națională** de raportare a lemnului care include doar
-sortimentele de tip lemn rotund (industrial + foc) din fondul forestier.
-Reprezintă cifrele care intră în statistica oficială România.
+**Ipoteză MEDIUM-HIGH confidence (revizuită)**: `BLR` = format de
+**raportare anual standardizat** pentru lemnul rotund. Probabil
+„**Balanța Lemnului Rotund**" sau „**Bilanț Lemn Rotund**" — un raport
+oficial care agregă autorizările (și restul fluxurilor) la nivel național,
+anual, pentru lemn rotund + lemn de foc.
+
+Comparativ cu interpretarea **inițială (greșită)** că BLR e un subset
+metodologic restrictiv (~43% din volum), interpretarea **corectată** este:
+BLR e **același conținut ca volum** (~98%), doar formatul de raportare e
+anual și exclude o categorie minoră („afara fondului forestier").
 
 **Susținere**:
 - `LR` apare separat în `COMERCIALIZAT CU CERTIFICARE LR 2024.csv` cu
   semnificația sigură „Lemn Rotund".
-- Conținutul `BLR autorizat` se aliniază exact cu definiția unei balanțe
-  de lemn rotund: doar fond forestier, doar 2 sortimente, rollup anual.
-- Toate fișierele cu prefix `BLR` (platformă, depozit, comercializare) urmează
-  aceeași logică: tracking național, nu firmă-specific.
+- BLR autorizat 2024 conține **toate** județele și 11 din 12 categorii de
+  proprietar — nu e un filtru restrictiv.
+- Toate fișierele cu prefix `BLR` (platformă, depozit, comercializare)
+  acoperă cele 42 județe — pattern consistent de raportare națională.
 
 **Incertitudini (MEDIUM)**:
-- Numele complet al acronimului nu e confirmat oficial. Alternative:
-  „Bilanț Lemn Rotund", „Buletin Lemn Rotund" — semantic similar.
-- Nu am verificat dacă există un document/website ANR (Agenția Națională
-  pentru Răspândirea Lemnului) care să oficializeze acronimul.
+- Acronimul exact (Balanța / Bilanț / Buletin) nu e oficial confirmat.
+- Dacă BLR e doar un *format de raportare anuală*, e neclar de ce avem
+  fișiere `platforma BLR` și `depozit BLR` separate — acelea ar trebui
+  să fie raportări operaționale, nu anuale agregate. Necesită verificare
+  cross-file (vezi `04-open-questions.md`).
 
 **Cum se confirmă final**:
 - Căutare în documentația SUMAL oficială pentru „BLR" sau „balanță lemn".
-- Verificare cu un expert silvic / dl. profesor coordonator.
+- Verificare cu coordonatorul lucrării sau un expert silvic.
 
 ## Implicații
 
-1. **Pentru schema DB**: tabelul `volum_autorizat_2024` se va popula din
-   `volum autorizat 2024 cu natura produs.csv` (fișierul canonic ales).
-   Fișierul `BLR autorizat` rămâne disponibil pentru reconciliere
-   metodologică (lucrare: „suma noastră se potrivește cu cifrele BLR
-   oficiale când filtrăm pe fond forestier + lemn rotund").
+1. **Pentru schema DB**: tabelul `volum_autorizat_2024` se populează din
+   `volum autorizat 2024 cu natura produs.csv`. Fișierul `BLR autorizat`
+   rămâne pentru **cross-check anual**: „suma noastră pe an match-uiește
+   cu suma din BLR" (test de validitate al ETL-ului).
 
-2. **Pentru toate celelalte fișiere „BLR"** (platformă, depozit,
-   comercializat BLR): trebuie verificat dacă **și ele sunt subset
-   metodologic** sau dacă ele reprezintă **TOATE operațiunile** din
-   platforme/depozite naționale. Dacă a doua, atunci „BLR" în context
-   operațional înseamnă altceva decât în autorizare — ipoteză de testat
-   săptămâna 1.
+2. **Pentru toate celelalte fișiere „BLR"** (`platforma BLR`,
+   `depozit BLR`, `comercializat PF-PJ DEPOZITE BLR`,
+   `comercializat PF-PJ platforma BLR`): trebuie verificat dacă au
+   același pattern (raportare națională, fără restricții severe). Toate
+   fișierele au 42 județe — pattern consistent.
 
-3. **Pentru lucrare**: avem deja un capitol clar despre interoperabilitatea
-   între cele două viziuni (raw exhaustiv vs. metodologie standardizată).
+3. **Pentru lucrare**: capitolul despre raportarea oficială (Balanța
+   Lemnului Rotund) devine un test de validitate pentru ETL-ul nostru
+   — putem demonstra că re-construim cifrele oficiale pornind de la
+   datele monthly granular.
+
+4. **Critic pentru tot ETL-ul**: `thousands=','` e **obligatoriu** la
+   citirea TUTUROR CSV-urilor SUMAL. Format numeric US English peste tot
+   (verificat doar pe BLR autorizat, dar foarte probabil global).
+   Documentat în `etl/import_raw_csv.py`.
 
 ## Open questions actualizate
 

@@ -35,13 +35,18 @@ FOLDER_PATH = REPO_ROOT / os.environ.get("DATA_RAW_DIR", "data/raw") / "folder_c
 
 
 def read_csv_resilient(path: Path) -> pd.DataFrame:
-    """Citește un CSV SUMAL: UTF-16 LE cu BOM, separator auto-detectat.
+    """Citește un CSV SUMAL.
 
-    Encoding-ul a fost confirmat prin inspecția BOM-ului (0xFF 0xFE)
-    și a layout-ului cu \\x00 între bytes pentru ASCII. Vezi
-    docs/02-pipeline.md secțiunea "Avertismente tehnice".
+    Particularități descoperite (vezi docs/02-pipeline.md):
+    - encoding = UTF-16 LE (BOM 0xFF 0xFE);
+    - separator auto-detectat (uneori `,`, uneori `;`);
+    - numere în format US English: `1,064.72` = 1064.72 (virgula = thousands).
+      Fără `thousands=','`, valorile >1000 sunt aruncate silent ca NaN
+      la `pd.to_numeric` → pierdere masivă de volum.
     """
-    return pd.read_csv(path, encoding="utf-16", sep=None, engine="python")
+    return pd.read_csv(
+        path, encoding="utf-16", sep=None, engine="python", thousands=","
+    )
 
 
 def clean_columns(df: pd.DataFrame) -> pd.DataFrame:

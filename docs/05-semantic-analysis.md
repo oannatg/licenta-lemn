@@ -85,15 +85,17 @@ Motive:
   ambiguă).
 - 364k rânduri — cel mai detaliat dintre cei trei.
 
-### Incertitudini (de confirmat)
+### Incertitudini (parțial rezolvate 2026-05-14)
 
-- **Ce este „BLR"?** Cod județ? Acronim firmă? Cod intern? Diferența dintre
-  `BLR autorizat 2024` și `volum autorizat 2024` se explică prin filtrare?
-  Verificabil: agregăm `volum autorizat 2024 cu natura produs.csv` pentru
-  judetul = BLR și comparăm cu suma din `BLR autorizat 2024.csv`.
+- **Ce este „BLR"?** Confirmat că nu e județ/firmă. Toate fișierele „BLR"
+  conțin 42 județe. Ipoteză MEDIUM-HIGH: format de raportare anuală pentru
+  „Balanța/Bilanț Lemn Rotund". Σ BLR / Σ volum = 0.9833 → BLR e aproape
+  egal cu volum, doar fără luna și fără categoria „afara fondului forestier".
+  Vezi
+  [decizia 2026-05-14](03-decisions/2026-05-14-autorizare-canonical-and-blr-meaning.md).
 - **De ce există `aggregated_differences.csv` în `outputs/comparatii_output/`?**
-  Probabil rezultatul unei comparații anterioare între aceste fișiere. Merită
-  citit înainte să refacem aceeași analiză.
+  Folderul a fost șters la cleanup. Era probabil rezultatul unei comparații
+  anterioare similare cu cea făcută de noi.
 
 ---
 
