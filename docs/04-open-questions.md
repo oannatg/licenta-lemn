@@ -6,9 +6,25 @@ deschise, `[x]` dacă închise (cu link la `03-decisions/`).
 
 ## Despre date
 
-- [ ] **Ce înseamnă „BLR” din numele fișierelor?**
-  Județul? O abreviere internă a firmei? Afectează cum titulăm graficele și
-  cum descriem domeniul.
+- [x] **Ce înseamnă „BLR” din numele fișierelor?** Răspuns parțial confirmat:
+  `BLR` ≠ județ și ≠ firmă (toate fișierele „BLR” conțin toate 42 de
+  județe). Ipoteză HIGH: `BLR` = **„Balanța Lemnului Rotund”**, o
+  metodologie națională de raportare cu 3 restricții (fond forestier
+  doar, 2 sortimente, rollup anual). Vezi
+  [decizia 2026-05-14](03-decisions/2026-05-14-autorizare-canonical-and-blr-meaning.md).
+  **Rămas de confirmat**: acronimul oficial (cu coordonator sau cu SUMAL),
+  și dacă în context operațional (platformă/depozit) „BLR” tot e
+  metodologie sau simplu prefix.
+
+- [ ] **Ce înseamnă „PP” în `expediat pp - depozit 2024.csv` și
+  `EXPEDIAT DIN APV CU NATURA PP-DEPOZT 2023-2024.csv`?** (BLOCANT pt. săpt. 1)
+  Ipoteze: Persoană Particulară / Proprietate Privată / Punct Postare.
+  Test: enumerează valorile distincte din `Nume Proprietate Tip` în file.
+
+- [ ] **Relația dintre `EXPEDIAT DIN APV ... PP-DEPOZT` și
+  `expediat APV - depozit ... categorie proprietar`** (BLOCANT pt. săpt. 1)
+  Sunt seturi disjuncte (de unit) sau două proiecții ale aceluiași set?
+  Test: compară sumele de volum pe (lună, județ, specie).
 
 - [ ] **`comparatii_output/` și `produse : output/` sunt cu adevărat outputuri
   generate, sau conțin date primite ca atare?**
@@ -50,6 +66,34 @@ deschise, `[x]` dacă închise (cu link la `03-decisions/`).
 
 - [ ] **Biblioteca de grafice**: Recharts (simplu, declarative) vs. D3
   (flexibil, complex). De decis la momentul implementării.
+
+## Despre flux & semantică (adăugate 2026-05-14)
+
+- [ ] **Relația platformă BLR ↔ depozit BLR**: lemnul trece *prin* platformă
+  spre depozit (serial), sau platforma e o destinație *alternativă*
+  (paralelă)? Diferă numerotarea etapelor de mai jos în consecință.
+
+- [ ] **Diferența `transformat platforma BLR 2024 SORTARE corect.csv` (95k rânduri,
+  „corect") vs. `sortat platforma BLR 2023 - 2024 SORTARE.csv` (308k, combined)**:
+  totalul 2024 din al doilea = totalul din primul? Dacă nu, „corect" indică
+  o corecție de date (preferăm „corect").
+
+- [ ] **`PRODUS FINIT 2024.csv` (perspectivă firmă/COD FISCAL) vs.
+  `rezultat din produs finit 2024.csv` (perspectivă operațională)**:
+  reprezintă același eveniment din unghiuri diferite, sau procese
+  diferite? Test: Σ volum per (luna, sortiment) trebuie să fie egală.
+
+- [ ] **`COMERCIALIZAT CU CERTIFICARE LR 2024.csv` overlap cu celelalte
+  „comercializat *.csv"**: certificarea LR e un *flag adițional* (sumă =
+  comercializat total) sau o *categorie separată* (sumă = total +
+  certificat)?
+
+- [ ] **`expediat depozit spre depozit (sumal).csv` — fără an în nume**:
+  acoperă doar 2024 sau combinat? De filtrat pe `Year of Data Emitere`.
+
+- [ ] **Coloana `Month of Creat La` vs. `Month of Data Autorizarii` vs.
+  `Month of Data Emitere` vs. `Month of Data Rulaj`**: care e momentul
+  *real* al evenimentului (relevant pentru grafice lunare)?
 
 ## Despre setup local
 

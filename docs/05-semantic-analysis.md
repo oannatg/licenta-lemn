@@ -1,0 +1,478 @@
+# 05 — Analiză semantică a fișierelor (2026-05-14)
+
+> **Scope**: lucrarea de licență acoperă **doar anul 2024**. Documentul de
+> mai jos identifică fișierele canonice pentru fiecare etapă din fluxul
+> lemnului și marchează ce trebuie exclus din scope.
+>
+> Sursa: `data/raw/folder_csv/` — **single source of truth**. Restul
+> folderelor (`intrari/`, `transformari/`, `pierderi/`, etc.) sunt
+> încercări preliminare de organizare și **nu vor fi tratate ca adevăr
+> semantic**.
+
+## Convenții folosite mai jos
+
+- **Încredere: HIGH / MEDIUM / LOW** — cât de sigur sunt în concluzia
+  respectivă, raportat la dovezi (numele fișierului, coloane, dimensiune,
+  conținut inspectat).
+- **Canonic 2024** = fișierul ales drept sursă de adevăr pentru etapă, pentru
+  scope-ul de 2024.
+- **De confirmat** = ipoteză care necesită validare (de la firmă, expert
+  domeniu, sau prin inspecție mai profundă).
+
+## Probleme tehnice descoperite
+
+### Encoding: UTF-16 LE, nu latin1 (HIGH)
+
+Toate fișierele `.csv` încep cu BOM `0xFF 0xFE` = UTF-16 Little Endian. Asta
+înseamnă că fiecare caracter ocupă **2 bytes**, cu un `\x00` între ele
+pentru ASCII. Scriptul curent (`etl/import_raw_csv.py`) face:
+
+```python
+content = content.replace(b"\x00", b"")
+text = content.decode("latin1")
+```
+
+Asta funcționează *parțial* pentru ASCII pur (numele coloanelor, codurile),
+dar **corupe diacriticele românești**: ă, â, î, ș, ț ocupă 2 bytes în UTF-16
+LE care, după stripping `\x00`, devin un singur byte invalid în latin1.
+
+**Fix necesar înainte de ETL serios**:
+
+```python
+text = path.read_bytes().decode("utf-16-le").lstrip("﻿")
+df = pd.read_csv(StringIO(text), sep=None, engine="python")
+```
+
+Sau, mai elegant, lăsăm `pandas` să gestioneze encoding-ul:
+
+```python
+df = pd.read_csv(path, encoding="utf-16", sep=None, engine="python")
+```
+
+**Trebuie verificat** dacă re-ingestia este necesară pentru datele deja
+încărcate în Postgres — probabil da, pentru că `raw_rows.raw_data` conține
+JSON cu valori string corupte la diacritice.
+
+## Inventar — 49 CSV-uri în folder_csv
+
+Mai jos, fiecare fișier mapat la o etapă, cu motivația alegerii.
+
+---
+
+## Etapa 1 — AUTORIZARE (pre-exploatare)
+
+**Semantic**: volumul de lemn aprobat oficial pentru tăiere. Bază legală
+emisă înainte ca lemnul să fie efectiv exploatat. Granularitate: act de
+autorizare (APV — Act de Punere în Valoare).
+
+### Fișiere candidate pentru 2024
+
+| Fișier                                          | Rânduri (est.) | Coloane principale                                                                 | Verdict |
+|------------------------------------------------|----------------|-------------------------------------------------------------------------------------|---------|
+| `volum autorizat 2024 cu natura produs.csv`    | 364k           | judet, **Month of Data Autorizarii**, proprietar categorie, proprietate tip, **NATURA PRODUS**, **FEL TAIERE**, specie, sortiment, volum | **CANONIC** |
+| `volum autorizat 2024.csv`                     | 215k           | judet, **Month of Creat La**, proprietar categorie, proprietate tip, specie, sortiment, volum | Versiune simplificată; lipsește natura produs și fel tăiere |
+| `BLR autorizat 2024.csv`                       | 144k           | judet, proprietar categorie, proprietate tip, NATURA PRODUS, FEL TAIERE, specie | Subset, probabil filtrat la județul BLR sau o categorie BLR specifică |
+
+### Concluzie (încredere: HIGH)
+
+**Canonic 2024 pentru autorizare: `volum autorizat 2024 cu natura produs.csv`**
+
+Motive:
+- Are cele mai multe coloane semantice (natura produs, fel tăiere) — necesare
+  pentru a distinge tipurile de exploatare.
+- Are coloana de timp explicită `Month of Data Autorizarii` (data deciziei
+  oficiale), nu `Month of Creat La` (data creării înregistrării — mai
+  ambiguă).
+- 364k rânduri — cel mai detaliat dintre cei trei.
+
+### Incertitudini (de confirmat)
+
+- **Ce este „BLR"?** Cod județ? Acronim firmă? Cod intern? Diferența dintre
+  `BLR autorizat 2024` și `volum autorizat 2024` se explică prin filtrare?
+  Verificabil: agregăm `volum autorizat 2024 cu natura produs.csv` pentru
+  judetul = BLR și comparăm cu suma din `BLR autorizat 2024.csv`.
+- **De ce există `aggregated_differences.csv` în `outputs/comparatii_output/`?**
+  Probabil rezultatul unei comparații anterioare între aceste fișiere. Merită
+  citit înainte să refacem aceeași analiză.
+
+---
+
+## Etapa 2 — EXPEDIERE DIN APV (lemn iese din unitatea de exploatare)
+
+**Semantic**: primul eveniment de trasabilitate după autorizare. Lemnul
+părăsește APV-ul (parchetul tăiat) către o destinație. Trei căi posibile:
+
+1. Direct la **cumpărător PF/PJ** (Persoană Fizică / Juridică).
+2. La un **depozit** (intermediar logistic, posibil cu procesare).
+3. Către **export**.
+
+### Fișiere candidate
+
+Toate sunt **2023-2024 combinate** — pentru scope-ul 2024 trebuie filtrate
+pe an.
+
+| Fișier                                                                          | Rânduri | Direcția fluxului             |
+|---------------------------------------------------------------------------------|---------|-------------------------------|
+| `expediat APV - PF-PJ CU NATURA si categorie proprietar 2023-2024.csv` (163MB)  | 968k    | APV → PF-PJ (direct la cumpărător) |
+| `expediat APV - depozit CU NATURA si categorie proprietar 2023-2024.csv` (93MB) | 502k    | APV → depozit                  |
+| `EXPEDIAT DIN APV CU NATURA PP-DEPOZT 2023-2024.csv` (66MB)                     | 267k    | APV (PP?) → depozit            |
+
+### Concluzie (încredere: MEDIUM)
+
+- **Canonic 2024 APV→PF-PJ**: `expediat APV - PF-PJ CU NATURA si categorie proprietar 2023-2024.csv`, filtrat pe `Year of Data Emitere = 2024`.
+- **Canonic 2024 APV→depozit**: `expediat APV - depozit CU NATURA si categorie proprietar 2023-2024.csv`, filtrat pe 2024.
+
+### Incertitudini
+
+- **Relația dintre `EXPEDIAT DIN APV ... PP-DEPOZT` și `expediat APV - depozit`**:
+  par să acopere același flow (APV → depozit) dar cu coloane ușor diferite.
+  - Primul are `Nume Proprietate Tip | JUDET EMITERE | JUDET DETINATIE | Delegatie | Lucrari ...`
+  - Al doilea are `... + Nume Proprietar Categorie`.
+
+  Două ipoteze (de confirmat):
+  - **A**: același eveniment, două proiecții diferite din SUMAL. Folosim
+    pe cea cu mai multe coloane.
+  - **B**: două subseturi disjuncte (ex.: „PP" = un anumit tip de
+    proprietate, ex. Privată). Atunci trebuie unite, nu deduplate.
+
+  **Cum testăm**: comparăm sumele de volum pe (lună, județ, specie). Dacă
+  primul ≤ al doilea, ipoteza A. Dacă sunt aditive, ipoteza B.
+
+- **„PP" = ?** Probabil Persoane Particulare / Proprietate Particulară /
+  Persoană Privată. Nu confirmat. Critică decizia: dacă PP înseamnă o
+  categorie de proprietar, atunci unele fluxuri sunt **filtrate**, nu
+  generale.
+
+---
+
+## Etapa 3 — PLATFORMĂ BLR (sortare primară post-exploatare)
+
+**Semantic**: lemnul brut sosit la platforma forestieră, sortat în primă
+fază. Două operațiuni distincte:
+
+- **SORTARE**: fizică, pe categorii (lemn de foc, buștean gater, lemn
+  construcții).
+- **TOCARE**: mărunțirea biomasei (rezultat: tocătură).
+
+### Fișiere 2024
+
+| Fișier                                                       | Rânduri | Operațiune | Verdict     |
+|--------------------------------------------------------------|---------|------------|-------------|
+| `transformat platforma BLR 2024 SORTARE corect.csv`          | 95k     | sortare    | **CANONIC** sortare |
+| `transformat platforma BLR 2024 tocare.csv`                  | 3k      | tocare     | **CANONIC** tocare  |
+| `sortat platforma BLR 2023 - 2024 SORTARE.csv` (50MB)        | 308k    | sortare    | combined; folosit pentru cross-check 2024 |
+| `tocare transformat platforma BLR 2023 - 2024 tocare.csv`    | 9k      | tocare     | combined; cross-check |
+
+### Concluzie (încredere: HIGH)
+
+Sufixul **„corect"** din `transformat platforma BLR 2024 SORTARE corect.csv`
+sugerează o revizie a fișierului precedent (un fix de date după ce s-a
+descoperit o eroare). E indicatorul tipic „varianta de încredere".
+
+**Canonic 2024 platformă-sortare**: `transformat platforma BLR 2024 SORTARE corect.csv`
+**Canonic 2024 platformă-tocare**: `transformat platforma BLR 2024 tocare.csv`
+
+### Incertitudini
+
+- Diferența semantică dintre coloana **`Nume Tip Operatiune`** și
+  **`Nume Categorie Procesare`** trebuie clarificată din date (enumerate
+  valorile distincte și interpretate).
+- Headerele identice (`transformat platforma BLR 2024 SORTARE corect` și
+  `transformat DEPOZIT BLR 2024 SORTARE_DEBITARE`) sugerează **același
+  model de date pentru platformă și depozit** — diferența e doar
+  locația/etapa. Modelul DB tipat poate fi unic, cu o coloană `etapa`.
+
+---
+
+## Etapa 4 — DEPOZIT BLR (procesare industrială)
+
+**Semantic**: lemnul prelucrat industrial (sortare + debitare → cherestea,
+lăturoaie, etc.) sau tocat (rumeguș, tocătură).
+
+### Fișiere 2024
+
+| Fișier                                                | Rânduri | Operațiune       | Verdict |
+|-------------------------------------------------------|---------|------------------|---------|
+| `transformat DEPOZIT BLR 2024 SORTARE_DEBITARE.csv`   | 264k    | sortare+debitare | **CANONIC** |
+| `transformat depozit BLR tocare 2024.csv`             | 21k     | tocare           | **CANONIC** |
+
+### Concluzie (încredere: HIGH)
+
+Două fișiere clare, ambele 2024-only, headere identice cu cele de la
+platformă (model unic posibil).
+
+---
+
+## Etapa 5 — PRODUS FINIT și REZULTAT DIN PRODUS FINIT
+
+**Semantic**: output-ul final al procesării industriale (de regulă cherestea
+și subproduse). Este *rezultat*, nu *intrare*. Dacă vom modela un grafh de
+flow, e ultimul nod operational înainte de comercializare.
+
+### Fișiere 2024
+
+| Fișier                                  | Rânduri | Coloane cheie                                          | Notă |
+|----------------------------------------|---------|--------------------------------------------------------|------|
+| `PRODUS FINIT 2024.csv`                | 68k     | luna, COD FISCAL, specie, sortiment, subsortiment, judet | listează produse finite per firmă (COD FISCAL) |
+| `rezultat din produs finit 2024.csv`   | 11k     | proprietate tip, judet, luna, tip operatiune, categorie procesare | flowul invers? sau produsele rezultate per operațiune |
+
+### Concluzie (încredere: MEDIUM)
+
+Două perspective complementare:
+- `PRODUS FINIT 2024.csv` = inventar pe firmă (perspectivă deținător).
+- `rezultat din produs finit 2024.csv` = perspectivă operațională
+  (rezultate ale procesării).
+
+Pentru flow, ambele sunt utile. Cea cu inventar e ușor de comercializat cu
+`COD FISCAL`-ul firmei (poate fi legată de `coduri_fiscale.xlsx`).
+
+### Incertitudini
+
+- Există overlap între cele două? Sumele pe (luna, sortiment) ar trebui să
+  fie egale dacă reprezintă același eveniment din unghiuri diferite.
+
+---
+
+## Etapa 6 — COMERCIALIZARE
+
+**Semantic**: lemnul (în orice formă) vândut către un cumpărător PF/PJ. Se
+poate întâmpla la mai multe puncte din flux:
+
+- Direct **din APV** (înainte de orice procesare).
+- **Din platformă** (după sortare primară).
+- **Din depozit** (după procesare industrială).
+- Cu **certificare** (lemn rotund cu acte LR).
+
+### Fișiere 2024
+
+| Fișier                                                 | Rânduri | Context vânzare       | Verdict |
+|--------------------------------------------------------|---------|-----------------------|---------|
+| `comercializat PF-PJ DEPOZITE BLR 2024.csv`            | 311k    | din depozit BLR       | **CANONIC** |
+| `comercializat PF-PJ platforma BLR 2024.csv`           | 222k    | din platforma BLR     | **CANONIC** |
+| `COMERCIALIZAT CU CERTIFICARE LR 2024.csv` (74MB)      | 1.0M    | cu certificare oficială lemn rotund | **CANONIC** comercializare certificată |
+| `comercializat APV CU NATURA PF-PJ 2023-2024.csv`      | 504k    | direct din APV (PF/PJ) | filtrat 2024 |
+
+### Concluzie (încredere: HIGH pentru identificare, MEDIUM pentru relații)
+
+Cele 4 fișiere acoperă 4 momente diferite în care se face vânzarea.
+
+### Incertitudini
+
+- **Overlap între COMERCIALIZAT CU CERTIFICARE LR și celelalte**: certificarea
+  e o caracteristică *adițională* (lemnul cert + lemnul ne-cert formează
+  totalul) sau e *excluzivă* (doar lemnul rotund certificat e raportat aici
+  separat)? Dacă e adițional, deduplicarea e critică.
+
+---
+
+## Etapa 7 — STOCURI (snapshots temporale)
+
+**Semantic**: cantitatea de lemn deținută la un moment dat. **Nu** este
+flow, e instantaneu. Util pentru:
+- balanță (intrări - ieșiri = stoc final, sanity check),
+- evoluție lunară.
+
+### Fișiere 2024
+
+| Fișier                                | Rânduri | Locație stoc |
+|---------------------------------------|---------|--------------|
+| `stoc apv 2024.csv`                   | 85k     | la nivel APV (parchet) |
+| `stoc depozit 2024 refacut.csv`       | 480k    | la nivel depozit |
+
+### Concluzie (încredere: HIGH)
+
+Sufixul **„refacut"** la `stoc depozit 2024 refacut.csv` = versiune
+corectată. Folosim aceasta.
+
+---
+
+## Etapa 8 — PIERDERI
+
+**Semantic**: lemn ieșit din sistem fără valorificare comercială (pierderi
+tehnologice, putrede, etc.).
+
+| Fișier                  | Rânduri | Verdict     |
+|-------------------------|---------|-------------|
+| `PIERDERI 2024.csv`     | 23k     | **CANONIC** |
+
+Încredere: HIGH.
+
+---
+
+## Etapa 9 — CONSUM PROPRIU
+
+**Semantic**: lemn folosit intern (foc, construcții pentru firmă) — nu se
+vinde, dar nu e pierdere.
+
+| Fișier                      | Rânduri | Verdict     |
+|-----------------------------|---------|-------------|
+| `CONSUM PROPRIU 2024.csv`   | 73k     | **CANONIC** |
+
+Încredere: HIGH.
+
+---
+
+## Etapa 10 — EXPORT
+
+**Semantic**: lemn vândut peste granițele României.
+
+| Fișier                  | Rânduri | Context | Verdict |
+|-------------------------|---------|---------|---------|
+| `expediat export 2024.csv` | 23k     | direct din depozit/firmă | **CANONIC** |
+| `expediat pp export.csv`   | 1.7k    | din PP (?) la export     | de unit cu cel de mai sus dacă coloanele se aliniază |
+
+Încredere: MEDIUM. Trebuie confirmat dacă cele două se concatenează sau e
+overlap.
+
+---
+
+## Etapa 11 — IMPORT (lemn intrat în România)
+
+**Semantic**: lemn adus din afară în depozite naționale. Mic ca volum, dar
+parte din balanță.
+
+| Fișier                                              | Rânduri | Verdict     |
+|-----------------------------------------------------|---------|-------------|
+| `VOLUM IMPORT extra din aviz 2024.csv`              | 1.3k    | **CANONIC** import extra-UE (probabil) |
+| `VOLUM IMPORT intra-extra din rulaj 2024.csv`       | 4k      | **CANONIC** import intra+extra-UE |
+
+Încredere: MEDIUM. Diferența „extra din aviz" vs. „intra-extra din rulaj"
+trebuie clarificată — par să fie surse SUMAL diferite (aviz vs. rulaj).
+
+---
+
+## Etapa 12 — MIȘCĂRI INTRE DEPOZITE
+
+**Semantic**: lemn mutat între două depozite ale aceluiași sistem.
+Trasabilitate intermediară.
+
+| Fișier                                             | Rânduri | Verdict |
+|---------------------------------------------------|---------|---------|
+| `expediat depozit spre depozit (sumal).csv`       | 215k    | **CANONIC** (fără an explicit în nume — de verificat dacă acoperă 2024 sau combinate) |
+
+Încredere: MEDIUM. Trebuie filtrat pe `Year of Data Emitere = 2024`.
+
+---
+
+## Reference data
+
+| Fișier                  | Rol                              |
+|-------------------------|----------------------------------|
+| `coduri_fiscale.xlsx`   | Lookup CUI/CIF → nume firmă/persoană (pentru JOIN-uri cu `COD FISCAL`) |
+
+Mic, va fi commitat în `data/reference/`.
+
+---
+
+## Fișiere excluse din scope-ul 2024
+
+| Fișier                                       | Motiv excludere       |
+|----------------------------------------------|-----------------------|
+| `BLR autorizat 2023.csv`                     | doar 2023             |
+| `COMERCIALIZAT CU CERTIFICARE LR 2023.csv`   | doar 2023             |
+| `comercializat APV CU NATURA pf-pj 2023 final.csv` | doar 2023       |
+| `volum autorizat 2023 cu natura produs.csv`  | doar 2023             |
+
+Fișierele „2023-2024 combinate" **nu** se exclud — se filtrează pe an la
+ingestie.
+
+---
+
+## Tabel rezumativ — fișiere canonice 2024
+
+| Etapă                            | Fișier canonic 2024                                                 |
+|----------------------------------|---------------------------------------------------------------------|
+| 1. Autorizare                    | `volum autorizat 2024 cu natura produs.csv`                         |
+| 2a. Expediere APV→PF-PJ          | `expediat APV - PF-PJ CU NATURA si categorie proprietar 2023-2024.csv` (filtrat 2024) |
+| 2b. Expediere APV→depozit        | `expediat APV - depozit CU NATURA si categorie proprietar 2023-2024.csv` (filtrat 2024) |
+| 3a. Platformă-sortare            | `transformat platforma BLR 2024 SORTARE corect.csv`                 |
+| 3b. Platformă-tocare             | `transformat platforma BLR 2024 tocare.csv`                         |
+| 4a. Depozit-sortare/debitare     | `transformat DEPOZIT BLR 2024 SORTARE_DEBITARE.csv`                 |
+| 4b. Depozit-tocare               | `transformat depozit BLR tocare 2024.csv`                           |
+| 5a. Produs finit (inventar)      | `PRODUS FINIT 2024.csv`                                             |
+| 5b. Rezultat procesare           | `rezultat din produs finit 2024.csv`                                |
+| 6a. Comercializare APV→PF-PJ     | `comercializat APV CU NATURA PF-PJ 2023-2024.csv` (filtrat 2024)    |
+| 6b. Comercializare platformă     | `comercializat PF-PJ platforma BLR 2024.csv`                        |
+| 6c. Comercializare depozit       | `comercializat PF-PJ DEPOZITE BLR 2024.csv`                         |
+| 6d. Comercializare certificată LR| `COMERCIALIZAT CU CERTIFICARE LR 2024.csv`                          |
+| 7a. Stoc APV                     | `stoc apv 2024.csv`                                                 |
+| 7b. Stoc depozit                 | `stoc depozit 2024 refacut.csv`                                     |
+| 8. Pierderi                      | `PIERDERI 2024.csv`                                                 |
+| 9. Consum propriu                | `CONSUM PROPRIU 2024.csv`                                           |
+| 10a. Export depozit              | `expediat export 2024.csv`                                          |
+| 10b. Export PP                   | `expediat pp export.csv`                                            |
+| 11a. Import aviz                 | `VOLUM IMPORT extra din aviz 2024.csv`                              |
+| 11b. Import rulaj                | `VOLUM IMPORT intra-extra din rulaj 2024.csv`                       |
+| 12. Mișcări inter-depozit        | `expediat depozit spre depozit (sumal).csv` (filtrat 2024)          |
+| ref. Coduri fiscale              | `coduri_fiscale.xlsx`                                               |
+
+**21 de fișiere canonice 2024.**
+
+---
+
+## Schema flowului conceptual (propunere)
+
+```
+                        ┌───────────────────────────────┐
+                        │  AUTORIZARE (volum aprobat)   │
+                        │  ─ APV (act punere valoare)   │
+                        └───────────────┬───────────────┘
+                                        │ exploatare (implicită)
+                                        │
+                            ┌───────────┼────────────┐
+                            │           │            │
+                            ▼           ▼            ▼
+                     [APV→PF-PJ] [APV→DEPOZIT]  [APV→EXPORT]
+                            │           │
+                            │           ▼
+                            │    ┌────────────────┐
+                            │    │  DEPOZIT BLR   │◄────[inter-depozit]
+                            │    │  - sortare     │
+                            │    │  - debitare    │
+                            │    │  - tocare      │
+                            │    └────┬───────────┘
+                            │         │
+                            │         ▼
+                            │   ┌──────────────┐
+                            │   │ PRODUS FINIT │
+                            │   └────┬─────────┘
+                            │        │
+                            │        ├────► COMERCIALIZARE depozit
+                            │        ├────► CONSUM PROPRIU
+                            │        ├────► PIERDERI
+                            │        ├────► EXPORT
+                            │        └────► STOC depozit
+                            │
+                            ▼
+                    [PLATFORMĂ BLR]
+                     - sortare primară
+                     - tocare
+                          │
+                          ├────► COMERCIALIZARE platformă
+                          └────► (rest → depozit?)
+
+                    [IMPORT extern] ────► DEPOZIT
+```
+
+> **Notă**: relația dintre platformă și depozit (lemnul trece prin
+> platformă, apoi merge la depozit? sau platforma e o cale alternativă?)
+> nu este 100% clară. De confirmat (vezi `04-open-questions.md`).
+
+---
+
+## Cleanup propus (necesită aprobare)
+
+1. **Ștergere `outputs/produse_output/`** — 3 fișiere duplicate exacte
+   (md5 verificat) cu `folder_csv/`.
+2. **Ștergere `outputs/comparatii_output/`** — user a confirmat că poate
+   fi șters.
+3. **Ștergere foldere preliminare**: `data/raw/intrari/`,
+   `data/raw/transformari/`, `data/raw/miscare_transport/`,
+   `data/raw/pierderi/`, `data/raw/stocuri/`, `data/raw/comercial_utilizare/`
+   — toate conțin doar fișiere care există deja în `folder_csv/`.
+   Verificare md5 pe sample-uri înainte de ștergere.
+4. **`folder_csv` ar putea fi redenumit `sumal_raw_2024/`** dacă vrem nume
+   mai semantic. Sau lăsăm `folder_csv` ca atare — n-are impact tehnic.
+
+Riscul ștergerii: zero, pentru că toate fișierele rămân în `folder_csv/`
+(verificat). Mai mult, totul este local (gitignored), nu pe GitHub.

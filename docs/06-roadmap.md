@@ -1,0 +1,154 @@
+# 06 — Roadmap realist (1.5 luni, o persoană)
+
+> **Reper**: 6 săptămâni efective, 2–4 ore/zi. Total ≈ 100–150h. La fiecare
+> săptămână, *un* livrabil concret.
+>
+> **Filosofie**: incremental, fiecare etapă închisă înainte de următoarea.
+> Documentația merge în paralel cu codul, nu la final.
+>
+> Data start: 2026-05-14.
+> Deadline țintă: **2026-06-25** (~6 săptămâni).
+
+## Etape
+
+### Etapa 0 — Setup (DONE)
+
+- [x] git/GitHub, venv, structură foldere, docs inițial.
+- [x] Inventar fișiere `folder_csv/`.
+- [x] Analiză semantică & alegere fișiere canonice 2024.
+
+### Etapa 1 — Semantică & Fundație (Săpt. 1: 2026-05-14 → 2026-05-21)
+
+**Obiectiv**: model semantic clar și schemă DB tipată stabilă.
+
+- [ ] Răspuns la întrebările blocante din `04-open-questions.md` (BLR? PP?
+      relația platformă–depozit?). Sursa: contact firmă/expert SUMAL, sau
+      inspecție de date pentru a deduce.
+- [ ] Confirmă/corectează fișierele canonice din `05-semantic-analysis.md`.
+- [ ] Fix encoding ETL (UTF-16 LE) în `etl/import_raw_csv.py`.
+- [ ] Curăță folderele preliminare după aprobare; reset complet `raw_rows`
+      în Postgres (dacă există date deja încărcate cu encoding greșit).
+- [ ] **Dump și commit schemă staging** în `db/schema/00-staging.sql`.
+- [ ] **Design schemă tipată** pentru toate cele 12 etape (un fișier
+      `db/schema/10-typed.sql`). Vezi propunere mai jos.
+- [ ] **Livrabil săpt. 1**: doc `docs/07-schema.md` cu schema DB tipată
+      finală + diagrama ER + justificare alegeri.
+
+### Etapa 2 — ETL canonic (Săpt. 2: 2026-05-22 → 2026-05-28)
+
+**Obiectiv**: toate cele 21 de fișiere canonice 2024 încărcate în tabelele
+tipate, cu validare minimă.
+
+- [ ] Refactor `etl/import_raw_csv.py` să devină **idempotent** (rerularea
+      nu duplică date — `TRUNCATE` + reload pe batch_id, sau `UPSERT`).
+- [ ] Scrie 21 de funcții/scripturi `etl/normalize_<stage>.py` care:
+      citesc din `raw_rows`, filtrează 2024, mapează coloane → schemă
+      tipată, validează (volum >= 0, luna ∈ 1..12, etc.).
+- [ ] Adaugă **batch tracking**: fiecare normalize-run primește un
+      `pipeline_run_id`, scrie metadate (rânduri intrate, rânduri respinse,
+      motiv).
+- [ ] **Livrabil săpt. 2**: toate tabelele tipate populate; `docs/08-etl.md`
+      cu mapping coloană CSV → coloană tipată per etapă + rate de
+      respingere.
+
+### Etapa 3 — Validare semantică & insight-uri (Săpt. 3: 2026-05-29 → 2026-06-04)
+
+**Obiectiv**: confirmă că datele *au sens împreună*, nu doar separat.
+
+- [ ] **Balanțe** între etape:
+    - Σ autorizat 2024 vs. Σ expediat 2024 (cât din volum autorizat ajunge să
+      părăsească APV-ul? — așteptăm 60–95%, restul rămâne necontabilizat).
+    - Σ expediat depozit 2024 vs. Σ transformat depozit + stoc final 2024
+      (egalitate aproximativă cerută).
+    - Σ produs finit 2024 vs. Σ comercializat + consum propriu + pierderi
+      + stoc final.
+- [ ] Identifică **anomalii**: județe cu balanțe imposibile, sortimente
+      care apar doar într-o etapă, etc.
+- [ ] Documentează **3-5 insight-uri concrete** în `docs/09-insights.md`.
+- [ ] **Livrabil săpt. 3**: 5-10 view-uri SQL agregate + doc cu insights.
+
+### Etapa 4 — Frontend scaffold + primele 2 grafice (Săpt. 4: 2026-06-05 → 2026-06-11)
+
+**Obiectiv**: aplicație Next.js rulând local, două grafice cu date reale.
+
+- [ ] `npx create-next-app frontend` (Next 14+, App Router, TypeScript).
+- [ ] API route care citește din Postgres (pool de conexiuni minim:
+      `pg` library + queries directe, nu ORM).
+- [ ] Layout de bază: o pagină home cu meniu lateral către etape.
+- [ ] **Primul grafic**: distribuția lunară a volumului autorizat 2024
+      (line chart simplu — Recharts).
+- [ ] **Al doilea grafic**: harta României cu județe colorate pe volum
+      autorizat (choropleth — react-simple-maps + topojson).
+- [ ] **Livrabil săpt. 4**: 2 pagini funcționale.
+
+### Etapa 5 — Scrollytelling + grafice flux (Săpt. 5: 2026-06-12 → 2026-06-18)
+
+**Obiectiv**: narațiune completă a fluxului, una sau două pagini
+scrollytelling.
+
+- [ ] **Sankey diagram** pentru fluxul autorizat → expediat → depozit/
+      platformă → produs finit → comercializat. Library: `@nivo/sankey`
+      sau `d3-sankey`.
+- [ ] Pagina scrollytelling: secțiuni care apar pe scroll, fiecare cu
+      grafic dinamic. Library: `react-intersection-observer` + animări
+      light.
+- [ ] **Insighturile** identificate la săpt. 3 devin secțiuni narative.
+- [ ] **Livrabil săpt. 5**: pagină scrollytelling complet funcțională
+      end-to-end.
+
+### Etapa 6 — Polish + scrierea lucrării (Săpt. 6: 2026-06-19 → 2026-06-25)
+
+**Obiectiv**: stabilitate + draftul de lucrare scris pe baza docs.
+
+- [ ] Bug fix + UX polish frontend (mobile, accesibilitate de bază,
+      loading states).
+- [ ] Performance: queries lente cached, paginare unde e nevoie.
+- [ ] **Scrie capitolele lucrării** pornind de la `docs/`:
+    - Cap. 1: Context și motivație (din `00-overview` + `flow-original`).
+    - Cap. 2: Datele și sursele (din `01-data-sources` + `05-semantic`).
+    - Cap. 3: Pipeline tehnic (din `02-pipeline` + `08-etl`).
+    - Cap. 4: Schema DB (din `07-schema`).
+    - Cap. 5: Insighturi (din `09-insights`).
+    - Cap. 6: Frontend / vizualizare (descriere a aplicației).
+    - Cap. 7: Concluzii și limite (din `04-open-questions`).
+- [ ] **Livrabil săpt. 6**: lucrarea draftată + aplicația deployed
+      (opțional Vercel pentru frontend, DB rămâne local sau Supabase free
+      tier).
+
+## Buffer
+
+- **Săpt. 7 (2026-06-26 → 2026-07-02)**: buffer pentru corecturi de la
+  coordonator, fine-tuning lucrare, prezentare/slide-uri.
+
+## Riscuri & mitigări
+
+| Risc                                          | Probabilitate | Impact | Mitigare                                        |
+|-----------------------------------------------|---------------|--------|-------------------------------------------------|
+| Necunoaștere domeniu (BLR? PP? relații?)      | HIGH          | HIGH   | Săpt. 1 dedicată clarificării; e blocant pentru schemă |
+| Encoding-uri/parsing CSV bugs                 | MEDIUM        | MEDIUM | Reparat preventiv săpt. 1                       |
+| Volum mare (1.2 GB raw) → ETL lent            | MEDIUM        | LOW    | `pd.read_csv(chunksize=...)`; nu reîncărcăm tot des |
+| Frontend scope creep (vrea „mai frumos")      | HIGH          | MEDIUM | Săpt. 4–5 sunt fix delimitate; orice peste merge în săpt. 7 |
+| Balanțele nu se închid (date inconsistente)   | MEDIUM        | HIGH   | E ok, **diferențele devin insight** — nu trebuie ascunse |
+| Lucrarea sună „AI-generated"                  | MEDIUM        | HIGH   | Scrii manual pe baza docs concise & specifice. Vezi feedback memory. |
+
+## Ce NU intră în scope
+
+- Multi-an comparativ (2024 vs. 2023 ca temă).
+- Forecasting / ML.
+- Autentificare utilizatori.
+- Mobile app.
+- Real-time / streaming.
+- Microservicii.
+- Docker compose (poate ulterior pentru deploy, dar nu prioritar).
+- LFS / DVC pentru date.
+- Tests automate dincolo de validări de date.
+
+## Reguli de igienă pe drum
+
+- **Un commit, o idee**. Niciodată „WIP + 14 fișiere".
+- **Doc înainte de cod** când e vorba de decizie semantică (schema,
+  alegere fișier canonic). Codul fără doc în spate = doc datorat.
+- **Întrebări deschise** merg imediat în `04-open-questions.md`, niciodată
+  „țin minte mai târziu".
+- **Limita de scope strictă**: orice idee nouă „ce-ar fi dacă..." → în
+  fișier separat `docs/99-ideas-out-of-scope.md`, nu în implementare.
