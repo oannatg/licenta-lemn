@@ -88,11 +88,14 @@ Motive:
 ### Incertitudini (parțial rezolvate 2026-05-14)
 
 - **Ce este „BLR"?** Confirmat că nu e județ/firmă. Toate fișierele „BLR"
-  conțin 42 județe. Ipoteză MEDIUM-HIGH: format de raportare anuală pentru
-  „Balanța/Bilanț Lemn Rotund". Σ BLR / Σ volum = 0.9833 → BLR e aproape
-  egal cu volum, doar fără luna și fără categoria „afara fondului forestier".
-  Vezi
-  [decizia 2026-05-14](03-decisions/2026-05-14-autorizare-canonical-and-blr-meaning.md).
+  conțin 42 județe. Ipoteză MEDIUM-HIGH: format de raportare anuală
+  pentru „Balanța/Bilanț Lemn Rotund". Σ BLR / Σ volum = 0.9833 → BLR e
+  aproape echivalent semantic cu volum, doar fără granularitate lunară
+  și cu schema ușor diferită (Proprietar Categorie + Proprietate Tip
+  sunt NaN pentru cuturi din afara fondului forestier). Diferența
+  numerică 1.7% rămâne neexplicată — vezi
+  [decizia 2026-05-14](03-decisions/2026-05-14-autorizare-canonical-and-blr-meaning.md)
+  și `04-open-questions.md`.
 - **De ce există `aggregated_differences.csv` în `outputs/comparatii_output/`?**
   Folderul a fost șters la cleanup. Era probabil rezultatul unei comparații
   anterioare similare cu cea făcută de noi.

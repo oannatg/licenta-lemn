@@ -77,29 +77,51 @@ vegetație din afara fondului forestier`.
 Toate cele 12 categorii de proprietar din volum se regăsesc și în BLR,
 **minus** `Tăieri în vegetație din afara f.f.` (21,098 rânduri în volum, 0 în BLR).
 
-## Interpretare (REVIZUITĂ după bugfix)
+## Interpretare (RE-REVIZUITĂ 2026-05-14 după a doua corecție)
 
-`BLR autorizat` și `volum autorizat` conțin **practic același conținut**
-(98.3% match), cu **o singură diferență semantică reală** plus diferențe
-de format:
+`BLR autorizat` și `volum autorizat` conțin **practic același univers
+semantic** (98.3% match), cu trei diferențe:
 
-1. **`Tăieri în vegetație din afara f.f.` (~308k m³, 1.7%) lipsește din BLR**
-   — categoria de proprietar/proprietate „Tăieri în vegetație din afara
-   fondului forestier" e prezentă în volum (21,098 rânduri) și absentă în
-   BLR. Asta explică integral diferența numerică.
-2. **BLR e rollup anual** — fără `Month of Data Autorizarii`.
+1. **BLR e rollup anual** — nu are coloana `Month of Data Autorizarii`.
+2. **Schema diferă pentru `Tăieri în vegetație din afara f.f.`**: în BLR,
+   pentru aceste rânduri coloanele `Nume Proprietar Categorie` și
+   `Nume Proprietate Tip` sunt **NaN** (categoria semantică e codificată
+   doar în `NATURA PRODUS` și `FEL TAIERE`). În volum, aceleași rânduri
+   au valori în toate cele 4 coloane (categoria e replicată). **Categoria
+   nu lipsește din BLR**, doar e exprimată diferit. Confirmat prin
+   numărarea rândurilor cu `NATURA PRODUS ≈ 'vegetație/afara'`: BLR are
+   3,688 rânduri, volum are 20,698 rânduri (cei 17,010 în plus la volum
+   sunt din granularitatea lunară).
 3. **Etichete sortimente diferite**: `Lemn rotund` (BLR) vs. `LEMN ROTUND`
    (volum), `Lemn de foc` (BLR) vs. `Volum Foc Total` (volum). Aceleași
    2 categorii semantice, formatări diferite.
 
-Per județ, raportul `BLR / volum` e între **0.94 și 1.00**, foarte
-consistent — exact ce te-aștepți dacă cele două fișiere sunt aproape
-echivalente.
+**Diferența numerică 308,656 m³ (1.7%)** este **distribuită uniform pe
+toate cele 12 categorii** din `NATURA PRODUS`, fiecare având raport BLR /
+volum între 0.96 și 0.99. **Nu e cauzată de o categorie absentă** (cum
+afirmasem inițial greșit).
 
-**Concluzie revizuită**: `BLR autorizat` **nu este un subset restrictiv**,
-ci aproape o **proiecție anuală** a aceleași date din `volum autorizat`.
-Diferența majoră este granularitatea temporală (anual vs. lunar) și
-excluderea categoriei „afara fondului forestier".
+Per județ, raportul `BLR / volum` e între **0.94 și 1.00**, consistent.
+
+### Ce explică cei 308k m³ diferență? (UNCERTAIN)
+
+Trei ipoteze plauzibile, nu validate încă:
+
+- **Versionare temporală**: BLR exportat la o dată anterioară fișierului
+  `volum`. Autorizări introduse după acel moment apar doar în `volum`.
+- **Reguli de agregare subtile**: BLR ar putea exclude rânduri cu volum
+  sub un prag, sau ar putea aplica rotunjiri la nivel de agregat.
+- **Filtrări neidentificate**: anumite combinații (specie? proprietar?)
+  pot fi excluse din BLR fără să fie evident din numele coloanelor.
+
+**De clarificat** dacă diferența contează pentru lucrare. Pentru
+cross-check anual, 98% acuratețe e ok; pentru reconciliere strictă,
+trebuie identificat exact ce explică deficitul.
+
+**Concluzie revizuită**: `BLR autorizat` și `volum autorizat` sunt
+**aproape echivalente semantic**, doar cu granularitate temporală
+diferită. Diferența numerică ~1.7% rămâne **neexplicată** și e marcată
+ca întrebare deschisă.
 
 ## Decizie
 

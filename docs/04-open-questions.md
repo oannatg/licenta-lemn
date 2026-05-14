@@ -69,6 +69,14 @@ deschise, `[x]` dacă închise (cu link la `03-decisions/`).
 
 ## Despre flux & semantică (adăugate 2026-05-14)
 
+- [ ] **Diferența numerică 308,656 m³ (1.7%) între `BLR autorizat 2024` și
+  `volum autorizat 2024 cu natura produs`**: distribuită uniform peste toate
+  cele 12 categorii NATURA PRODUS (raport per categorie 0.96–0.99). NU e
+  explicată de o categorie absentă. Ipoteze: (a) versionare temporală — BLR
+  exportat înainte ca toate autorizările 2024 să fie finalizate; (b) reguli
+  de agregare cu rotunjire sau filtru prag; (c) filtrări neidentificate.
+  De clarificat dacă contează pentru lucrare.
+
 - [ ] **Relația platformă BLR ↔ depozit BLR**: lemnul trece *prin* platformă
   spre depozit (serial), sau platforma e o destinație *alternativă*
   (paralelă)? Diferă numerotarea etapelor de mai jos în consecință.
