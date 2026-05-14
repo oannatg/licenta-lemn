@@ -1,0 +1,45 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.python-version
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Secrets — never commit
+.env
+.env.local
+.env.*.local
+
+# Data — too large and/or domain-restricted; kept only locally
+data/raw/
+data/processed/
+# data/reference/ is intentionally NOT ignored (small lookup tables can be committed)
+
+# Generated outputs (reports, exports, figures)
+outputs/
+*.log
+
+# Backups
+*.bak
+*.tmp
+
+# Frontend (when Next.js is added)
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
