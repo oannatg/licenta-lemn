@@ -63,8 +63,12 @@ deschise, `[x]` dacă închise (cu link la `03-decisions/`).
   (`pg_dump -s licenta_lemn`) și pusă în `db/schema/`. DDL-ul din
   `02-pipeline.md` este inferat din `script.py`, nu confirmat.
 
-- [ ] **Există deja date în `raw_rows`?** Dacă da, scriptul trebuie făcut
-  idempotent înainte de o nouă rulare, altfel duplică tot.
+- [x] **Există deja date în `raw_rows`?** REZOLVAT 2026-05-15: da, 5.6M
+  rânduri din rularea veche cu encoding latin1 (diacritice corupte).
+  Pipeline-ul nou (staging direct din CSV) NU le folosește, deci nu sunt
+  blocante. Decizie pendinte: `TRUNCATE raw_rows` ca să curățăm artefactul,
+  sau le lăsăm ca documentare a bug-ului inițial? **De decis la o sesiune
+  viitoare** — nu blocant.
 
 - [ ] **Strategia de normalizare**: tabel tipat per etapă (3 tabele) sau un
   singur tabel `fapt_volum` cu coloană `etapa` (1 tabel + 1 enum)?

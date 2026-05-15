@@ -21,35 +21,51 @@
 
 **Obiectiv**: model semantic clar și schemă DB tipată stabilă.
 
-- [ ] Răspuns la întrebările blocante din `04-open-questions.md` (BLR? PP?
-      relația platformă–depozit?). Sursa: contact firmă/expert SUMAL, sau
-      inspecție de date pentru a deduce.
-- [ ] Confirmă/corectează fișierele canonice din `05-semantic-analysis.md`.
-- [ ] Fix encoding ETL (UTF-16 LE) în `etl/import_raw_csv.py`.
-- [ ] Curăță folderele preliminare după aprobare; reset complet `raw_rows`
-      în Postgres (dacă există date deja încărcate cu encoding greșit).
-- [ ] **Dump și commit schemă staging** în `db/schema/00-staging.sql`.
-- [ ] **Design schemă tipată** pentru toate cele 12 etape (un fișier
-      `db/schema/10-typed.sql`). Vezi propunere mai jos.
-- [ ] **Livrabil săpt. 1**: doc `docs/07-schema.md` cu schema DB tipată
-      finală + diagrama ER + justificare alegeri.
+- [x] Răspuns la întrebările blocante (BLR = platforma „Balanța Lemnului în
+      România", PP = Platformă Primară, scope = doar 2024). Vezi decizii
+      2026-05-15.
+- [x] Confirmă fișierele canonice (24 fișiere mapate; AUTORIZARE locked-in:
+      `volum autorizat 2024 cu natura produs.csv`).
+- [x] Fix encoding ETL (UTF-16 LE) + fix thousands separator US-English.
+- [x] Curăță folderele preliminare (zero risc, md5-verified). 800 MB recuperate.
+- [x] **Schemă DB completă** în 3 fișiere SQL: `00-raw.sql`, `10-staging.sql`
+      (24 tabele), `20-normalized.sql` (14 tabele). 41 tabele total, aplicate
+      idempotent în DB.
+- [x] **Pilot ETL AUTORIZARE end-to-end** funcțional: 220k rânduri,
+      Σ 18,536,180.23 m³, diacritice corecte. Vezi
+      [`docs/08-pipeline-validation.md`](08-pipeline-validation.md).
+- [x] **Livrabil săpt. 1**: doc `docs/07-schema.md` cu schemă completă +
+      `08-pipeline-validation.md` cu rezultate.
+
+**Status: ÎNCHEIATĂ ÎNAINTE DE TERMEN (Săpt. 1 done în ziua 2 a calendarului).**
 
 ### Etapa 2 — ETL canonic (Săpt. 2: 2026-05-22 → 2026-05-28)
 
-**Obiectiv**: toate cele 21 de fișiere canonice 2024 încărcate în tabelele
-tipate, cu validare minimă.
+**Obiectiv**: restul de 23 fișiere canonice încărcate în staging + normalized,
+pattern replicat pe baza pilot-ului AUTORIZARE.
 
-- [ ] Refactor `etl/import_raw_csv.py` să devină **idempotent** (rerularea
-      nu duplică date — `TRUNCATE` + reload pe batch_id, sau `UPSERT`).
-- [ ] Scrie 21 de funcții/scripturi `etl/normalize_<stage>.py` care:
-      citesc din `raw_rows`, filtrează 2024, mapează coloane → schemă
-      tipată, validează (volum >= 0, luna ∈ 1..12, etc.).
-- [ ] Adaugă **batch tracking**: fiecare normalize-run primește un
-      `pipeline_run_id`, scrie metadate (rânduri intrate, rânduri respinse,
-      motiv).
-- [ ] **Livrabil săpt. 2**: toate tabelele tipate populate; `docs/08-etl.md`
-      cu mapping coloană CSV → coloană tipată per etapă + rate de
-      respingere.
+**Prioritizare TIER-uri** (decizia 2026-05-15 — sesiune încheiată după Tier 0):
+
+- [x] **Tier 0** — AUTORIZARE (1/24) — pilot validat.
+- [ ] **Tier 1** — fluxul de bază (3 etape semantice, ~6 fișiere):
+    - `expediere` (4 fișiere → un tabel cu `traseu`)
+    - `transformare_platforma` + `transformare_depozit` (2+2 fișiere, separate)
+    - `comercializare` (4 fișiere → un tabel cu `context`)
+  După Tier 1: putem rula primele balanțe (autorizat → expediat → comercializat)
+  și avem material pentru 2-3 insight-uri.
+- [ ] **Tier 2** — completare flow: stoc, pierderi, consum_propriu, export,
+  import, miscare, procesare_rezultat, produs_finit (~12 fișiere).
+- [ ] **Tier 3** — `ref_cod_fiscal` din XLSX (mic, lookup table).
+- [ ] **Livrabil săpt. 2**: 24/24 tabele staging + normalized populate;
+      `docs/09-etl-coverage.md` cu mapping CSV → staging → normalized per etapă
+      + rate de respingere.
+
+Pattern de replicat (validat pe AUTORIZARE):
+```
+etl/load_staging_<etapa>.py    # ~70 linii: CSV → staging
+etl/normalize_<etapa>.py        # ~50 linii: staging → normalized
+```
+Folosesc helpers din `etl/_common.py` (DB connect, parse_month, read_sumal_csv).
 
 ### Etapa 3 — Validare semantică & insight-uri (Săpt. 3: 2026-05-29 → 2026-06-04)
 
