@@ -383,85 +383,103 @@ ingestie.
 
 ---
 
-## Tabel rezumativ — fișiere canonice 2024
+## Tabel rezumativ — fișiere canonice 2024 (revizuit 2026-05-15)
 
-| Etapă                            | Fișier canonic 2024                                                 |
-|----------------------------------|---------------------------------------------------------------------|
-| 1. Autorizare                    | `volum autorizat 2024 cu natura produs.csv`                         |
-| 2a. Expediere APV→PF-PJ          | `expediat APV - PF-PJ CU NATURA si categorie proprietar 2023-2024.csv` (filtrat 2024) |
-| 2b. Expediere APV→depozit        | `expediat APV - depozit CU NATURA si categorie proprietar 2023-2024.csv` (filtrat 2024) |
-| 3a. Platformă-sortare            | `transformat platforma BLR 2024 SORTARE corect.csv`                 |
-| 3b. Platformă-tocare             | `transformat platforma BLR 2024 tocare.csv`                         |
-| 4a. Depozit-sortare/debitare     | `transformat DEPOZIT BLR 2024 SORTARE_DEBITARE.csv`                 |
-| 4b. Depozit-tocare               | `transformat depozit BLR tocare 2024.csv`                           |
-| 5a. Produs finit (inventar)      | `PRODUS FINIT 2024.csv`                                             |
-| 5b. Rezultat procesare           | `rezultat din produs finit 2024.csv`                                |
-| 6a. Comercializare APV→PF-PJ     | `comercializat APV CU NATURA PF-PJ 2023-2024.csv` (filtrat 2024)    |
-| 6b. Comercializare platformă     | `comercializat PF-PJ platforma BLR 2024.csv`                        |
-| 6c. Comercializare depozit       | `comercializat PF-PJ DEPOZITE BLR 2024.csv`                         |
-| 6d. Comercializare certificată LR| `COMERCIALIZAT CU CERTIFICARE LR 2024.csv`                          |
-| 7a. Stoc APV                     | `stoc apv 2024.csv`                                                 |
-| 7b. Stoc depozit                 | `stoc depozit 2024 refacut.csv`                                     |
-| 8. Pierderi                      | `PIERDERI 2024.csv`                                                 |
-| 9. Consum propriu                | `CONSUM PROPRIU 2024.csv`                                           |
-| 10a. Export depozit              | `expediat export 2024.csv`                                          |
-| 10b. Export PP                   | `expediat pp export.csv`                                            |
-| 11a. Import aviz                 | `VOLUM IMPORT extra din aviz 2024.csv`                              |
-| 11b. Import rulaj                | `VOLUM IMPORT intra-extra din rulaj 2024.csv`                       |
-| 12. Mișcări inter-depozit        | `expediat depozit spre depozit (sumal).csv` (filtrat 2024)          |
-| ref. Coduri fiscale              | `coduri_fiscale.xlsx`                                               |
+> **Notă**: clarificările din 2026-05-15 (BLR = platforma „Balanța Lemnului
+> în România", PP = Platformă Primară) au schimbat ordinea fluxului și
+> tipul de date al fiecărui fișier. Vezi
+> [decizia 2026-05-15](03-decisions/2026-05-15-blr-pp-clarifications-and-raw-first-principle.md).
 
-**21 de fișiere canonice 2024.**
+Legendă `Tip`:
+- **raw SUMAL** = date neprocesate, brute din SUMAL (preferate);
+- **BLR-procesate** = date pre-agregate pentru platforma BLR (folosite cu caveat
+  când nu există alternativă raw).
+
+| Etapă                            | Fișier canonic 2024                                                 | Tip            |
+|----------------------------------|---------------------------------------------------------------------|----------------|
+| 1. Autorizare                    | `volum autorizat 2024 cu natura produs.csv` 🔒 LOCKED              | raw SUMAL      |
+| 2a. APV → PF-PJ direct           | `expediat APV - PF-PJ CU NATURA si categorie proprietar 2023-2024.csv` (filtrat 2024) | raw SUMAL |
+| 2b. APV → depozit direct         | `expediat APV - depozit CU NATURA si categorie proprietar 2023-2024.csv` (filtrat 2024) | raw SUMAL |
+| 2c. APV → PP → depozit (intermediar) | `EXPEDIAT DIN APV CU NATURA PP-DEPOZT 2023-2024.csv` (filtrat 2024) | raw SUMAL    |
+| 2d. PP → depozit                 | `expediat pp - depozit 2024.csv`                                  | raw SUMAL      |
+| 3a. Platformă-sortare            | `transformat platforma BLR 2024 SORTARE corect.csv`                 | BLR-procesate ⚠ |
+| 3b. Platformă-tocare             | `transformat platforma BLR 2024 tocare.csv`                         | BLR-procesate ⚠ |
+| 4a. Depozit-sortare/debitare     | `transformat DEPOZIT BLR 2024 SORTARE_DEBITARE.csv`                 | BLR-procesate ⚠ |
+| 4b. Depozit-tocare               | `transformat depozit BLR tocare 2024.csv`                           | BLR-procesate ⚠ |
+| 5a. Produs finit (inventar)      | `PRODUS FINIT 2024.csv`                                             | raw SUMAL      |
+| 5b. Rezultat procesare           | `rezultat din produs finit 2024.csv`                                | raw SUMAL      |
+| 6a. Comercializare APV→PF-PJ     | `comercializat APV CU NATURA PF-PJ 2023-2024.csv` (filtrat 2024)    | raw SUMAL      |
+| 6b. Comercializare platformă     | `comercializat PF-PJ platforma BLR 2024.csv`                        | BLR-procesate ⚠ |
+| 6c. Comercializare depozit       | `comercializat PF-PJ DEPOZITE BLR 2024.csv`                         | BLR-procesate ⚠ |
+| 6d. Comercializare certificată LR| `COMERCIALIZAT CU CERTIFICARE LR 2024.csv`                          | raw SUMAL      |
+| 7a. Stoc APV                     | `stoc apv 2024.csv`                                                 | raw SUMAL      |
+| 7b. Stoc depozit                 | `stoc depozit 2024 refacut.csv`                                     | raw SUMAL      |
+| 8. Pierderi                      | `PIERDERI 2024.csv`                                                 | raw SUMAL      |
+| 9. Consum propriu                | `CONSUM PROPRIU 2024.csv`                                           | raw SUMAL      |
+| 10a. Export depozit              | `expediat export 2024.csv`                                          | raw SUMAL      |
+| 10b. Export PP                   | `expediat pp export.csv`                                            | raw SUMAL      |
+| 11a. Import aviz                 | `VOLUM IMPORT extra din aviz 2024.csv`                              | raw SUMAL      |
+| 11b. Import rulaj                | `VOLUM IMPORT intra-extra din rulaj 2024.csv`                       | raw SUMAL      |
+| 12. Mișcări inter-depozit        | `expediat depozit spre depozit (sumal).csv` (filtrat 2024)          | raw SUMAL      |
+| ref. Coduri fiscale              | `coduri_fiscale.xlsx`                                               | reference      |
+
+**24 de fișiere canonice 2024** (17 raw SUMAL + 6 BLR-procesate + 1 reference).
+
+`BLR autorizat 2024.csv` **eliminat din pipeline** (duplicat BLR-procesat al
+canonicului). Folosit doar ca cross-check anual.
 
 ---
 
-## Schema flowului conceptual (propunere)
+## Schema flowului conceptual (revizuit 2026-05-15)
 
 ```
                         ┌───────────────────────────────┐
                         │  AUTORIZARE (volum aprobat)   │
-                        │  ─ APV (act punere valoare)   │
+                        │  APV (act de punere în valoare)│
                         └───────────────┬───────────────┘
                                         │ exploatare (implicită)
-                                        │
-                            ┌───────────┼────────────┐
-                            │           │            │
-                            ▼           ▼            ▼
-                     [APV→PF-PJ] [APV→DEPOZIT]  [APV→EXPORT]
-                            │           │
-                            │           ▼
-                            │    ┌────────────────┐
-                            │    │  DEPOZIT BLR   │◄────[inter-depozit]
-                            │    │  - sortare     │
-                            │    │  - debitare    │
-                            │    │  - tocare      │
-                            │    └────┬───────────┘
-                            │         │
-                            │         ▼
-                            │   ┌──────────────┐
-                            │   │ PRODUS FINIT │
-                            │   └────┬─────────┘
-                            │        │
-                            │        ├────► COMERCIALIZARE depozit
-                            │        ├────► CONSUM PROPRIU
-                            │        ├────► PIERDERI
-                            │        ├────► EXPORT
-                            │        └────► STOC depozit
-                            │
-                            ▼
-                    [PLATFORMĂ BLR]
-                     - sortare primară
-                     - tocare
-                          │
-                          ├────► COMERCIALIZARE platformă
-                          └────► (rest → depozit?)
+                                        ▼
+                     ┌──────────────────┴───────────────────┐
+                     │                  │                   │
+                     ▼                  ▼                   ▼
+              [APV → PF-PJ]    [APV → PP (PP-DEPOZT)]  [APV → DEPOZIT direct]
+              vânzare direct          │                       │
+                                      ▼                       │
+                              ┌──────────────────┐            │
+                              │ PLATFORMĂ PRIMARĂ│            │
+                              │  (PP)            │            │
+                              │  sortare primară │            │
+                              │  + tocare        │            │
+                              └────┬─────────────┘            │
+                                   │                          │
+                          ┌────────┼──────────┐               │
+                          ▼        ▼          ▼               │
+                  [PP → PF-PJ] [PP→EXPORT] [PP → DEPOZIT]◄────┘
+                                                  │
+                                                  ▼
+                              ┌───────────────────────────┐
+                              │       DEPOZIT             │◄──[inter-depozit]
+                              │  sortare + debitare       │
+                              │  tocare                   │
+                              └────┬──────────────────────┘
+                                   │
+                                   ▼
+                            ┌──────────────┐
+                            │ PRODUS FINIT │
+                            └────┬─────────┘
+                                 ├────► COMERCIALIZARE (depozit / platformă / APV / cu certificare LR)
+                                 ├────► CONSUM PROPRIU
+                                 ├────► PIERDERI
+                                 ├────► EXPORT
+                                 └────► STOC (snapshot)
 
-                    [IMPORT extern] ────► DEPOZIT
+                    [IMPORT extern (aviz / rulaj)] ────► DEPOZIT
 ```
 
-> **Notă**: relația dintre platformă și depozit (lemnul trece prin
-> platformă, apoi merge la depozit? sau platforma e o cale alternativă?)
-> nu este 100% clară. De confirmat (vezi `04-open-questions.md`).
+> **Notă**: relația PP (Platformă Primară) ↔ DEPOZIT e acum modelată
+> explicit ca **serial cu by-pass posibil** (există fluxuri care sar peste
+> PP). Ramura `APV → DEPOZIT direct` și `APV → PP → DEPOZIT` pot fi
+> disjuncte sau suprapuse — test rămas deschis în `04-open-questions.md`.
 
 ---
 

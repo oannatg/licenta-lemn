@@ -6,24 +6,35 @@ deschise, `[x]` dacă închise (cu link la `03-decisions/`).
 
 ## Despre date
 
-- [x] **Ce înseamnă „BLR” din numele fișierelor?** Răspuns parțial confirmat:
-  `BLR` ≠ județ și ≠ firmă (toate fișierele „BLR” conțin toate 42 de
-  județe). Ipoteză HIGH: `BLR` = **„Balanța Lemnului Rotund”**, o
-  metodologie națională de raportare cu 3 restricții (fond forestier
-  doar, 2 sortimente, rollup anual). Vezi
-  [decizia 2026-05-14](03-decisions/2026-05-14-autorizare-canonical-and-blr-meaning.md).
-  **Rămas de confirmat**: acronimul oficial (cu coordonator sau cu SUMAL),
-  și dacă în context operațional (platformă/depozit) „BLR” tot e
-  metodologie sau simplu prefix.
+- [x] **Ce înseamnă „BLR” din numele fișierelor?** **REZOLVAT 2026-05-15**:
+  `BLR` = platforma **„Balanța Lemnului în România"** (parteneriat cu MMAP).
+  Fișierele cu prefix BLR sunt **dataset-uri deja prelucrate** pentru logica
+  acelei platforme — NU exporturi brute SUMAL. Implicații: scopul acestui
+  proiect NU este reproducerea logicii BLR; se preferă datele raw SUMAL
+  oriunde sunt disponibile, iar pentru etape unde există doar BLR
+  (platformă/depozit transformări) se folosesc cu caveat documentat.
+  Detalii: [decizia 2026-05-15](03-decisions/2026-05-15-blr-pp-clarifications-and-raw-first-principle.md).
 
-- [ ] **Ce înseamnă „PP” în `expediat pp - depozit 2024.csv` și
-  `EXPEDIAT DIN APV CU NATURA PP-DEPOZT 2023-2024.csv`?** (BLOCANT pt. săpt. 1)
-  Ipoteze: Persoană Particulară / Proprietate Privată / Punct Postare.
-  Test: enumerează valorile distincte din `Nume Proprietate Tip` în file.
+- [x] **Ce înseamnă „PP” în `expediat pp - depozit 2024.csv` și
+  `EXPEDIAT DIN APV CU NATURA PP-DEPOZT 2023-2024.csv`?**
+  **REZOLVAT 2026-05-15**: `PP` = **Platformă Primară**.
+  Motivație: în alte flow-uri există explicit fișiere `platforma BLR`,
+  dar în flow-urile de expediere nu apare cuvântul „platformă" deși
+  logistic acolo trece lemnul post-sortare primară. Semantic, „expediat
+  pp → depozit" = Platformă Primară → Depozit. Datele și sortimentele
+  (8 distincte vs. 2 în BLR-procesate) confirmă fluxul intermediar.
+  Confidence: MEDIUM-HIGH — eticheta literală „Platformă Primară" nu
+  apare ca valoare în nicio coloană, inferența rămâne semantică.
+  Detalii: [decizia 2026-05-15](03-decisions/2026-05-15-blr-pp-clarifications-and-raw-first-principle.md).
 
 - [ ] **Relația dintre `EXPEDIAT DIN APV ... PP-DEPOZT` și
-  `expediat APV - depozit ... categorie proprietar`** (BLOCANT pt. săpt. 1)
-  Sunt seturi disjuncte (de unit) sau două proiecții ale aceluiași set?
+  `expediat APV - depozit ... categorie proprietar`** (rămâne deschis)
+  Cu PP = Platformă Primară clarificat, întrebarea devine:
+  - `EXPEDIAT DIN APV ... PP-DEPOZT` = lemne care trec APV → PP → DEPOZIT
+    (cu PP intermediar);
+  - `expediat APV - depozit ...` = lemne care merg APV → DEPOZIT direct
+    (sărind PP)?
+  Sau sunt suprapuneri (același eveniment, două proiecții)?
   Test: compară sumele de volum pe (lună, județ, specie).
 
 - [ ] **`comparatii_output/` și `produse : output/` sunt cu adevărat outputuri
@@ -32,9 +43,9 @@ deschise, `[x]` dacă închise (cu link la `03-decisions/`).
   inspecție: dacă există rânduri „brute” inexistente în `data/raw/`, atunci
   greșit clasificate.
 
-- [ ] **Anul exact al datelor.**
-  `flow.md` zice 2024. `BLR autorizat 2023.csv` indică și 2023. Acoperim
-  ambii ani sau doar 2024?
+- [x] **Anul exact al datelor.** **REZOLVAT 2026-05-15**: Acoperim doar 2024.
+  Fișierele care conțin 2023 sau combinați 2023-2024 sunt filtrate la
+  ingestie pe an = 2024.
 
 - [ ] **Granularitate temporală pe etapele 2 și 3.**
   Etapa 1 este lunar. La 2 și 3 nu am verificat. Dacă au alte granularități,
@@ -69,13 +80,13 @@ deschise, `[x]` dacă închise (cu link la `03-decisions/`).
 
 ## Despre flux & semantică (adăugate 2026-05-14)
 
-- [ ] **Diferența numerică 308,656 m³ (1.7%) între `BLR autorizat 2024` și
-  `volum autorizat 2024 cu natura produs`**: distribuită uniform peste toate
-  cele 12 categorii NATURA PRODUS (raport per categorie 0.96–0.99). NU e
-  explicată de o categorie absentă. Ipoteze: (a) versionare temporală — BLR
-  exportat înainte ca toate autorizările 2024 să fie finalizate; (b) reguli
-  de agregare cu rotunjire sau filtru prag; (c) filtrări neidentificate.
-  De clarificat dacă contează pentru lucrare.
+- [x] **Diferența numerică 308,656 m³ (1.7%) între `BLR autorizat 2024` și
+  `volum autorizat 2024 cu natura produs`**: **NU mai investigăm**.
+  Cauza e o consecință a transformărilor BLR (vezi clarificarea 2026-05-15
+  că BLR e dataset pre-procesat). Pentru canonical-ul AUTORIZARE folosim
+  `volum autorizat 2024 cu natura produs.csv` (raw SUMAL), iar `BLR
+  autorizat 2024.csv` rămâne doar cross-check anual cu toleranță ±1.7%
+  acceptată.
 
 - [ ] **Relația platformă BLR ↔ depozit BLR**: lemnul trece *prin* platformă
   spre depozit (serial), sau platforma e o destinație *alternativă*
