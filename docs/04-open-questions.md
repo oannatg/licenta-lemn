@@ -80,6 +80,16 @@ deschise, `[x]` dacă închise (cu link la `03-decisions/`).
 
 ## Despre flux & semantică (adăugate 2026-05-14)
 
+- [ ] **Flow-ul conceptual e încă ipoteză operațională, nu adevăr SUMAL**
+  (adăugat 2026-05-15). Diagrama din `05-semantic-analysis.md` cu APV →
+  PP → Depozit etc. e bazată pe inferență din numele fișierelor. Validarea
+  incrementală a relațiilor (în special platforma ↔ depozit, suprapunere
+  APV→DEPOZIT direct vs. APV→PP→DEPOZIT) se face prin queries pe date,
+  nu prin schema DB. Nu hardcodăm aceste presupuneri în normalizarea
+  tabelelor. Vezi
+  [decizia 2026-05-15-architectural-principles](03-decisions/2026-05-15-architectural-principles.md).
+
+
 - [x] **Diferența numerică 308,656 m³ (1.7%) între `BLR autorizat 2024` și
   `volum autorizat 2024 cu natura produs`**: **NU mai investigăm**.
   Cauza e o consecință a transformărilor BLR (vezi clarificarea 2026-05-15
@@ -97,10 +107,22 @@ deschise, `[x]` dacă închise (cu link la `03-decisions/`).
   totalul 2024 din al doilea = totalul din primul? Dacă nu, „corect" indică
   o corecție de date (preferăm „corect").
 
-- [ ] **`PRODUS FINIT 2024.csv` (perspectivă firmă/COD FISCAL) vs.
-  `rezultat din produs finit 2024.csv` (perspectivă operațională)**:
-  reprezintă același eveniment din unghiuri diferite, sau procese
-  diferite? Test: Σ volum per (luna, sortiment) trebuie să fie egală.
+- [ ] **`PRODUS FINIT 2024.csv` vs. `rezultat din produs finit 2024.csv`**
+  (parțial clarificat 2026-05-15): NU sunt aceleași evenimente din
+  perspective diferite. Sunt obiecte semantice distincte:
+  - `PRODUS FINIT` (35,210 rânduri) = inventar per firmă (COD FISCAL),
+    o coloană sortiment, mix de primare și byproducts.
+  - `rezultat din produs finit` (5,294 rânduri) = jurnal operațiuni de
+    procesare cu DOUĂ perechi sortiment/subsortiment (probabil primar
+    + byproduct/biomasă), fără COD FISCAL, luni în engleză (export
+    diferit?).
+  **Rămas de confirmat**:
+  - Interpretarea perechii sortiment/sortiment ca primar+byproduct
+    (alternativă: re-clasificare după proces).
+  - Motivul lipsei COD FISCAL în `rezultat` (intenționat sau export
+    incomplet?).
+  Detalii: [decizia 2026-05-15-architectural-principles](03-decisions/2026-05-15-architectural-principles.md)
+  și [05-semantic-analysis](05-semantic-analysis.md) (secțiunea Etapa 5).
 
 - [ ] **`COMERCIALIZAT CU CERTIFICARE LR 2024.csv` overlap cu celelalte
   „comercializat *.csv"**: certificarea LR e un *flag adițional* (sumă =

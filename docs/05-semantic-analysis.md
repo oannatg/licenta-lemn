@@ -208,33 +208,90 @@ platformă (model unic posibil).
 
 ---
 
-## Etapa 5 — PRODUS FINIT și REZULTAT DIN PRODUS FINIT
+## Etapa 5 — PRODUS FINIT și REZULTAT DIN PRODUS FINIT (revizuit 2026-05-15)
 
-**Semantic**: output-ul final al procesării industriale (de regulă cherestea
-și subproduse). Este *rezultat*, nu *intrare*. Dacă vom modela un grafh de
-flow, e ultimul nod operational înainte de comercializare.
+> **Atenție**: interpretarea inițială că „ambele descriu același eveniment
+> din perspective diferite" este **respinsă**. Analiza ulterioară (vezi
+> mai jos) arată că sunt **obiecte semantice distincte** și trebuie
+> tratate ca atare. Nu vor fi unite într-un singur tabel.
 
-### Fișiere 2024
+### Fișiere 2024 — analiză detaliată
 
-| Fișier                                  | Rânduri | Coloane cheie                                          | Notă |
-|----------------------------------------|---------|--------------------------------------------------------|------|
-| `PRODUS FINIT 2024.csv`                | 68k     | luna, COD FISCAL, specie, sortiment, subsortiment, judet | listează produse finite per firmă (COD FISCAL) |
-| `rezultat din produs finit 2024.csv`   | 11k     | proprietate tip, judet, luna, tip operatiune, categorie procesare | flowul invers? sau produsele rezultate per operațiune |
+#### `PRODUS FINIT 2024.csv` (35,210 rânduri)
 
-### Concluzie (încredere: MEDIUM)
+Coloane: `Month of Data Rulaj` | `COD FISCAL` | `SPECIE` | `Nume Sortiment` |
+`Nume Subsortiment` | `JUDET DEPOZIT` | volum.
 
-Două perspective complementare:
-- `PRODUS FINIT 2024.csv` = inventar pe firmă (perspectivă deținător).
-- `rezultat din produs finit 2024.csv` = perspectivă operațională
-  (rezultate ale procesării).
+Caracteristici:
+- O singură coloană sortiment.
+- Organizat per **firmă** (COD FISCAL).
+- Sortimente: atât produse primare (Cherestele 26,149) cât și byproducts
+  (Rumeguș 3,735, Tocătură 2,435, etc.).
+- Luna în română (`octombrie`, `iulie`...).
 
-Pentru flow, ambele sunt utile. Cea cu inventar e ușor de comercializat cu
-`COD FISCAL`-ul firmei (poate fi legată de `coduri_fiscale.xlsx`).
+**Interpretare (MEDIUM confidence)**: inventar de produse finite declarate
+per firmă, pentru perioada fiscală. Listă tip „ce produse a raportat
+firma X în luna Y".
 
-### Incertitudini
+#### `rezultat din produs finit 2024.csv` (5,294 rânduri)
 
-- Există overlap între cele două? Sumele pe (luna, sortiment) ar trebui să
-  fie egale dacă reprezintă același eveniment din unghiuri diferite.
+Coloane: `Nume Proprietate Tip` | `JUDET DEPOZIT` | `Month of Data Rulaj` |
+`Nume Tip Operatiune` | `Nume Categorie Procesare` | `Nume Categorie
+Procesare.1` | `Nume Specie (Specie1)` | **`Nume Sortiment`** |
+`Nume Subsortiment` | **`Sortiment`** | `Subsortiment` | volum.
+
+Caracteristici:
+- **DOUĂ perechi sortiment/subsortiment** (probabil intrare-ieșire sau
+  primar-secundar).
+- `Nume Tip Operatiune` = `Procesare` (toate).
+- `Nume Categorie Procesare` = `Produs finit` (toate).
+- Distribuții foarte diferite între cele două coloane sortiment:
+  - `Nume Sortiment`: Cherestele (4,209), Lemn rotund (437), Tocătură (260),
+    Rumeguș (192) — predominant produse primare.
+  - `Sortiment`: Rumeguș (2,376), Resturi de lemn (2,017), Tocătură (863) —
+    predominant byproducts/biomasa.
+- Luna în engleză (`October`, `July`...).
+
+**Interpretare (MEDIUM confidence)**: jurnal de operațiuni de procesare
+unde fiecare rând leagă un produs primar cu un byproduct rezultat din
+aceeași operațiune. Exemplu probabil: o operațiune de debitare a unui
+buștean (`Nume Sortiment = Cherestele`) generează un byproduct
+(`Sortiment = Rumeguș`).
+
+### Diferențe cheie
+
+| Aspect              | PRODUS FINIT 2024              | rezultat din produs finit 2024     |
+|---------------------|--------------------------------|------------------------------------|
+| Rânduri             | 35,210                         | 5,294                              |
+| Perspectivă         | per firmă (COD FISCAL)         | per operațiune (proprietate, județ)|
+| Coloane sortiment   | 1                              | 2 (primar + secundar)              |
+| Conține COD FISCAL  | DA                             | NU                                 |
+| Luni                | română                         | engleză                            |
+| Granularitate       | inventar lunar                 | operațional                        |
+
+### Concluzie (MEDIUM confidence — necesită confirmare suplimentară)
+
+Cele două fișiere acoperă **realități semantice distincte**, nu același
+eveniment din perspective diferite:
+
+- `PRODUS FINIT` răspunde la întrebarea **„ce produse a raportat
+  firma X în luna Y"** → util pentru analiza pieței și a producătorilor.
+- `rezultat din produs finit` răspunde la întrebarea **„ce a rezultat
+  dintr-o operațiune de procesare (primar + byproduct)"** → util pentru
+  analiza randamentului procesării și a fluxului materialelor.
+
+**Nu vom uni** cele două într-un singur tabel. Vor avea modele DB
+separate.
+
+### Incertitudini rămase
+
+- Confirmare ipoteză că pereche `Nume Sortiment` (primar) ↔ `Sortiment`
+  (byproduct). E o ipoteză bazată pe distribuții; nu e confirmată
+  semantic. Alternative: poate `Sortiment` e re-clasificare după proces.
+- Lipsa `COD FISCAL` în `rezultat` înseamnă că nu putem urmări care firmă
+  a generat byproductul — limită pentru cross-reference.
+- De ce diferența de format luni (română vs. engleză)? Sugerează surse de
+  export diferite.
 
 ---
 
@@ -430,7 +487,20 @@ canonicului). Folosit doar ca cross-check anual.
 
 ---
 
-## Schema flowului conceptual (revizuit 2026-05-15)
+## Schema flowului conceptual — IPOTEZĂ OPERAȚIONALĂ (revizuit 2026-05-15)
+
+> ⚠ **Statut: ipoteză de lucru, NU adevăr confirmat SUMAL.**
+>
+> Diagrama de mai jos este o **reprezentare provizorie** a fluxului
+> conceptual, bazată pe analiza numelor de fișiere și a structurii de
+> coloane. Relațiile specifice (APV → PP → depozit vs. APV → depozit
+> direct, platformă vs. depozit, fluxul produs finit) trebuie validate
+> incremental prin analiză de date înainte de a fi tratate ca adevăr.
+>
+> **Nu hardcodăm aceste presupuneri în schema DB.** Tabelele normalizate
+> per etapă vor reflecta ceea ce există efectiv în fișierele canonice;
+> relațiile inter-etape rămân vizibile în date (FK-uri opționale) și se
+> validează prin queries, nu prin schema.
 
 ```
                         ┌───────────────────────────────┐
