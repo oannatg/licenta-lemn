@@ -66,7 +66,13 @@ pattern replicat pe baza pilot-ului AUTORIZARE.
     - [x] export (2 fișiere → norm_export cu sursa) — 11k rânduri, 1.78M m³.
     - [x] import (2 fișiere → norm_import cu tip) — 2,826 rânduri, 1.44M m³.
     - [x] miscare_inter_depozit — 113k rânduri, 13.8M m³.
-- [ ] **Tier 3** — `ref_cod_fiscal` din XLSX (mic, lookup table).
+- [x] **Tier 3** — `ref_cod_fiscal` (DONE 2026-05-15 sesiunea 2):
+    - 386 coduri fiscale încărcate din XLSX. Doar 1 coloană (`cod fiscal`),
+      fără denumire firmă. Funcționează ca **listă de membership** (filter
+      opțional), nu lookup universal. Coverage 17.9% vs. PRODUS FINIT
+      (341/1904 coduri). Vezi `docs/07-schema.md` secțiunea ref_cod_fiscal.
+
+**SĂPT. 2 STATUS: COMPLET** — 24/24 fișiere canonice procesate.
 - [ ] **Livrabil săpt. 2**: 24/24 tabele staging + normalized populate;
       `docs/09-etl-coverage.md` cu mapping CSV → staging → normalized per etapă
       + rate de respingere.

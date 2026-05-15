@@ -421,16 +421,30 @@ CREATE TABLE norm_miscare_inter_depozit (
 
 ### 14. `ref_cod_fiscal`
 
-Reference table pentru join cu nume firme.
+**Schema** (păstrată ca proiectată; surpriză: doar 1 coloană utilă din XLSX):
 
 ```sql
 CREATE TABLE ref_cod_fiscal (
     cod_fiscal     TEXT PRIMARY KEY,
-    denumire_firma TEXT,
-    -- alte coloane după inspecție
+    denumire_firma TEXT,   -- NULL — XLSX-ul nu conține nume
     source_file    TEXT
 );
 ```
+
+**Descoperire 2026-05-15**: `coduri_fiscale.xlsx` are doar coloana `cod fiscal`
+cu **386 valori distincte** — NU conține nume de firme. Este o **listă de
+membership** (probabil firme abonate la platforma BLR, sau monitorizate
+specific), NU un lookup universal.
+
+**Coverage vs. norm_produs_finit_inventar**: PRODUS FINIT are **1,904 coduri
+fiscale distincte** — doar **341 (17.9%) coincid cu ref**. Marii producători
+(top 5 cu 1.7M / 1.3M / 0.5M m³) NU sunt în ref. Cu strip prefix RO, match
+crește la 367 (~19.3%) — marginal.
+
+**Concluzie**: `ref_cod_fiscal` se folosește ca **filter opțional** ("arată
+doar firmele acreditate BLR"), NU ca JOIN universal pentru denumiri.
+`denumire_firma` rămâne NULL — poate fi completată ulterior din ANAF sau
+listing public dacă apare nevoia.
 
 ## Numărarea finală
 
