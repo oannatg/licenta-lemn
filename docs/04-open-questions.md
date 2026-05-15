@@ -142,7 +142,16 @@ deschise, `[x]` dacă închise (cu link la `03-decisions/`).
 - [ ] **`COMERCIALIZAT CU CERTIFICARE LR 2024.csv` overlap cu celelalte
   „comercializat *.csv"**: certificarea LR e un *flag adițional* (sumă =
   comercializat total) sau o *categorie separată* (sumă = total +
-  certificat)?
+  certificat)? Volum certificat_lr = 17.8M m³ vs. suma celorlalte 3
+  contexte = 14.7M m³. Σ tot = 32.5M m³, dar autorizat e doar 18.5M.
+  Diferența mare sugerează că `certificat_lr` re-numără volume care apar
+  și în alte contexte. **De testat empiric**.
+
+- [x] **Relația expediere apv_pf_pj vs comercializare apv_pf_pj**
+  REZOLVAT 2026-05-15 (sesiunea 2): aceleași evenimente — Σ identice
+  (4,805,318 m³ ambele, diff <0.001%). Pentru fluxul APV→PF-PJ direct,
+  „expediere" și „comercializare" sunt sinonime. Pentru balanță numărăm
+  o singură dată.
 
 - [ ] **`expediat depozit spre depozit (sumal).csv` — fără an în nume**:
   acoperă doar 2024 sau combinat? De filtrat pe `Year of Data Emitere`.

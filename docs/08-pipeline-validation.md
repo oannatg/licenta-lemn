@@ -1,4 +1,4 @@
-# 08 — Validare pipeline (AUTORIZARE + EXPEDIERE)
+# 08 — Validare pipeline (Tier 0+1 done)
 
 > Status la sfârșitul sesiunii 2026-05-15: pipeline-ul end-to-end pentru
 > etapa AUTORIZARE este funcțional și validat numeric.
@@ -173,6 +173,78 @@ explicații:
 - Pierderi/diferențe procesate separat.
 
 De rafinat în săptămâna 3 (validare cross-stage).
+
+## TRANSFORMARE pipeline (2026-05-15, sesiunea 2)
+
+4 fișiere → 2 tabele normalizate (separate per principiul user: platforma și depozit nu se unifică).
+
+### Bug găsit și corectat
+
+În `etl/load_staging_transformare.py`, helper-ul `_find_volume_col` era apelat
+**după** ce `df["_luna"]` fusese adăugat la DataFrame. Fallback-ul „last column"
+returna `_luna` (number) în loc de coloana de volum reală.
+
+Rezultatul inițial buggy: 3 din 4 fișiere au sumat numerele de lună în loc de
+volum. Reparat prin mutarea apelului `_find_volume_col` ÎNAINTE de orice
+coloană helper. Acum sumele sunt corecte.
+
+### Cifre validate
+
+| Tabel norm | Operațiune | Rânduri | Σ volum_mc |
+|---|---|---|---|
+| `norm_transformare_platforma` | Sortare | 43,775 | 3,435,557 |
+| `norm_transformare_platforma` | Tocare | 1,725 | 50,439 |
+| **Total platformă** | | **45,500** | **3,485,997** |
+| `norm_transformare_depozit` | Debitare | 88,188 | 10,178,342 |
+| `norm_transformare_depozit` | Sortare | 40,751 | 7,700,234 |
+| `norm_transformare_depozit` | Tocare | 11,340 | 2,947,243 |
+| **Total depozit** | | **140,279** | **20,825,818** |
+
+Observație: la depozit, **același lemn** poate trece prin Sortare + Debitare —
+suma totală 20.8M e o agregare a evenimentelor, NU o cantitate fizică unică.
+
+## COMERCIALIZARE pipeline (2026-05-15, sesiunea 2)
+
+4 fișiere → `norm_comercializare` cu coloana `context`.
+
+### Cifre validate
+
+| Context | Rânduri | Σ volum_mc |
+|---|---|---|
+| `apv_pf_pj` | 276,323 | 4,805,318 |
+| `platforma_blr` | 108,817 | 4,658,383 |
+| `depozit_blr` | 163,063 | 5,246,770 |
+| `certificat_lr` | 478,252 | 17,845,124 |
+| **Total** | **1,026,455** | **32,555,595** |
+
+### Descoperire semantică: apv_pf_pj = expediere apv_pf_pj
+
+```
+Σ expediere apv_pf_pj      = 4,805,318 m³
+Σ comercializare apv_pf_pj = 4,805,318 m³  (diff = 0.42 m³, < 0.001%)
+```
+
+Pentru fluxul **APV → PF-PJ direct**, „expediere" și „comercializare" sunt
+**același eveniment**. Lemnul iese din APV vândut direct la o persoană —
+e și expediat, și comercializat simultan. Pentru balanță îl numărăm **o
+singură dată** (e.g., îl folosim ca „comercializare" iar la „expediere"
+îl excludem, sau invers).
+
+`certificat_lr` (17.8M m³) este o categorie distinctă cu metodologie proprie
+(certificat de lemn rotund). Overlap cu celelalte 3 contexte = open question.
+
+## Status Tier 0+1 — Tabele populate (5 normalized)
+
+| Tabel | Rânduri | Σ volum_mc |
+|---|---|---|
+| `norm_volum_autorizat` | 220,020 | 18,536,180 |
+| `norm_expediere` (4 trasee) | 787,961 | 44,286,439 |
+| `norm_transformare_platforma` | 45,500 | 3,485,997 |
+| `norm_transformare_depozit` | 140,279 | 20,825,818 |
+| `norm_comercializare` (4 contexte) | 1,026,455 | 32,555,595 |
+
+**~2.2M rânduri** în 5 tabele normalizate. ETL-ul a procesat 12 fișiere din
+24 canonice. Tier 2 are 11 fișiere rămase, Tier 3 are 1.
 
 ## Comenzi de referință (pentru sesiuni viitoare)
 

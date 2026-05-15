@@ -46,15 +46,19 @@ pattern replicat pe baza pilot-ului AUTORIZARE.
 
 **Prioritizare TIER-uri** (decizia 2026-05-15 — sesiune încheiată după Tier 0):
 
-- [x] **Tier 0** — AUTORIZARE (1/24) — pilot validat.
-- [ ] **Tier 1** — fluxul de bază (3 etape semantice, ~6 fișiere):
-    - `expediere` (4 fișiere → un tabel cu `traseu`)
-    - `transformare_platforma` + `transformare_depozit` (2+2 fișiere, separate)
-    - `comercializare` (4 fișiere → un tabel cu `context`)
-  După Tier 1: putem rula primele balanțe (autorizat → expediat → comercializat)
-  și avem material pentru 2-3 insight-uri.
-- [ ] **Tier 2** — completare flow: stoc, pierderi, consum_propriu, export,
-  import, miscare, procesare_rezultat, produs_finit (~12 fișiere).
+- [x] **Tier 0** — AUTORIZARE (1/24) — pilot validat (220k rânduri, 18.5M m³).
+- [x] **Tier 1** — fluxul de bază (DONE 2026-05-15 sesiunea 2):
+    - [x] `expediere` (4 fișiere → norm_expediere cu `traseu`) — 787k rânduri.
+          **Descoperire**: 3 din 4 trasee APV→DEPOZIT sunt aceleași evenimente
+          (3 proiecții, sume identice). Folosim doar `apv_depozit_direct`.
+    - [x] `transformare_platforma` (2 fișiere) — 45k rânduri, 3.5M m³.
+    - [x] `transformare_depozit` (2 fișiere) — 140k rânduri, 20.8M m³.
+    - [x] `comercializare` (4 fișiere → norm_comercializare cu `context`) —
+          1M rânduri. **Descoperire**: expediere apv_pf_pj = comercializare
+          apv_pf_pj (same events).
+- [ ] **Tier 2** — completare flow (11 fișiere): stoc (2), pierderi (1),
+  consum_propriu (1), export (2), import (2), miscare (1),
+  procesare_rezultat (1), produs_finit (1).
 - [ ] **Tier 3** — `ref_cod_fiscal` din XLSX (mic, lookup table).
 - [ ] **Livrabil săpt. 2**: 24/24 tabele staging + normalized populate;
       `docs/09-etl-coverage.md` cu mapping CSV → staging → normalized per etapă
