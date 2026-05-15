@@ -1,0 +1,328 @@
+
+### autorizare
+FILE: volum autorizat 2024 cu natura produs.csv
+COLUMNS (9):
+  [0] 'Nume Judet'  →  'ALBA' | 'ALBA'
+  [1] 'Month of Data Autorizarii'  →  'January' | 'January'
+  [2] 'Nume Proprietar Categorie'  →  'Tăieri în vegetație din afara f.f.' | 'Tăieri în vegetație din afara f.f.'
+  [3] 'Nume Proprietate Tip'  →  'Tăieri în vegetație din afara f.f.' | 'Tăieri în vegetație din afara f.f.'
+  [4] 'NATURA PRODUS'  →  'Tăieri în vegetație din afara f.f.' | 'Tăieri în vegetație din afara f.f.'
+  [5] 'FEL TAIERE'  →  'T. în vegetația din afara fondului fore | 'T. în vegetația din afara fondului fore
+  [6] 'Nume Specie (Specie1)'  →  'Alun' | 'Alun'
+  [7] 'sortiment'  →  'LEMN ROTUND' | 'Volum Foc Total'
+  [8] 'volum autorizat'  →  1.04 | 0.25
+
+### expediere_apv_pf_pj
+FILE: expediat APV - PF-PJ CU NATURA si categorie proprietar 2023-2024.csv
+COLUMNS (13):
+  [0] 'Nume Proprietate Tip'  →  'Proprietate in afara fondului forestier | 'Proprietate in afara fondului forestier
+  [1] 'Nume Proprietar Categorie'  →  
+  [2] 'JUDET EMITERE'  →  'ALBA' | 'ALBA'
+  [3] 'JUDET DETINATIE'  →  'ALBA' | 'ALBA'
+  [4] 'Nume Delegatie Proprietate Natura Produs'  →  'Tăieri în vegetație din afara f.f.' | 'Tăieri în vegetație din afara f.f.'
+  [5] 'Nume Lucrari Propuse'  →  'Tăieri în vegetație din afara f.f.' | 'Tăieri în vegetație din afara f.f.'
+  [6] 'Nume Tip Persoana'  →  'T. în vegetația din afara fondului fore | 'FIZICA'
+  [7] 'Month of Data Emitere'  →  'September' | 'September'
+  [8] 'GRUPA SECIE DIN AVIZ'  →  'Fag' | 'Mesteacăn'
+  [9] 'SORTIMENT DIN AVIZ'  →  'Lemn rotund' | 'Lemn rotund'
+  [10] 'Nume Subsortiment (Subsortiment1)'  →  
+  [11] '2023'  →  
+  [12] '2024'  →  1.0044 | 1.0044
+
+### expediere_apv_depozit
+FILE: expediat  APV - depozit CU NATURA si categorie proprietar 2023-2024.csv
+COLUMNS (13):
+  [0] 'Nume Proprietate Tip'  →  'Proprietate in afara fondului forestier | 'Proprietate in afara fondului forestier
+  [1] 'Nume Proprietar Categorie'  →  
+  [2] 'JUDET EMITERE'  →  'ALBA' | 'ALBA'
+  [3] 'JUDET DETINATIE'  →  'ALBA' | 'ALBA'
+  [4] 'Nume Delegatie Proprietate Natura Produs'  →  'Tăieri în vegetație din afara f.f.' | 'Tăieri în vegetație din afara f.f.'
+  [5] 'Nume Lucrari Propuse'  →  'T. în vegetația din afara fondului fore | 'T. în vegetația din afara fondului fore
+  [6] 'Nume Tip Persoana'  →  'SUMAL' | 'SUMAL'
+  [7] 'Month of Data Emitere'  →  'September' | 'September'
+  [8] 'GRUPA SECIE DIN AVIZ'  →  'Molid ' | 'Molid '
+  [9] 'SORTIMENT DIN AVIZ'  →  'Lemn de foc' | 'Lemn rotund'
+  [10] 'Nume Subsortiment (Subsortiment1)'  →  
+  [11] '2023'  →  1.7322
+  [12] '2024'  →  21.4784 | 45.4279
+
+### expediere_apv_pp_depozit
+FILE: EXPEDIAT DIN  APV CU NATURA PP-DEPOZT 2023-2024.csv
+COLUMNS (12):
+  [0] 'Nume Proprietate Tip'  →  'Proprietate neamenajata' | 'Proprietate neamenajata'
+  [1] 'JUDET EMITERE'  →  'ALBA' | 'ALBA'
+  [2] 'JUDET DETINATIE'  →  'ALBA' | 'ALBA'
+  [3] 'Nume Delegatie Proprietate Natura Produs'  →  'Tăieri în fond forestier neamenajat (S  | 'Tăieri în fond forestier neamenajat (S 
+  [4] 'Nume Lucrari Propuse'  →  'T. în fondul forestier național pentru  | 'T. în fondul forestier național pentru 
+  [5] 'Nume Tip Persoana'  →  'SUMAL' | 'SUMAL'
+  [6] 'Month of Data Emitere'  →  'September' | 'September'
+  [7] 'GRUPA SECIE DIN AVIZ'  →  'Molid ' | 'Molid '
+  [8] 'SORTIMENT DIN AVIZ'  →  'Lemn de foc' | 'Lemn rotund'
+  [9] 'Nume Subsortiment (Subsortiment1)'  →  
+  [10] '2023'  →  1.7322
+  [11] '2024'  →  21.4784 | 45.4279
+
+### expediere_pp_depozit
+FILE: expediat pp - depozit 2024.csv
+COLUMNS (11):
+  [0] 'Year of Data Emitere'  →  2024 | 2024
+  [1] 'Tip Cumparator'  →  'SUMAL' | 'SUMAL'
+  [2] 'Month of Data Emitere'  →  'January' | 'January'
+  [3] 'SECIE DIN AVIZ'  →  'Alte foioase moi' | 'Alte foioase moi'
+  [4] 'SORTIMENT DIN AVIZ'  →  'Lemn de foc' | 'Lemn rotund'
+  [5] 'Nume Subsortiment (Subsortiment1)'  →  
+  [6] 'Judet emitere'  →  'BISTRIȚA-NĂSĂUD' | 'BISTRIȚA-NĂSĂUD'
+  [7] 'Judet destinatar'  →  'BISTRIȚA-NĂSĂUD' | 'BISTRIȚA-NĂSĂUD'
+  [8] 'Nume Proprietate Tip'  →  'Proprietate neamenajata' | 'Proprietate neamenajata'
+  [9] 'Nume Proprietar Categorie'  →  'Persoana fizica romana' | 'Persoana fizica romana'
+  [10] 'volum'  →  0.1299 | 0.1384
+
+### transformare_platforma_sortare
+FILE: transformat platforma BLR 2024 SORTARE corect.csv
+COLUMNS (11):
+  [0] 'Nume Proprietate Tip'  →  'Proprietate amenajata' | 'Proprietate amenajata'
+  [1] 'JUDET DEPOZIT '  →  'ALBA' | 'ALBA'
+  [2] 'Month of Data Rulaj'  →  'January' | 'January'
+  [3] 'Nume Tip Operatiune'  →  'Sortare' | 'Sortare'
+  [4] 'Nume Categorie Procesare'  →  
+  [5] 'Nume Specie (Specie1)'  →  'Anin negru' | 'Carpen'
+  [6] 'Nume Sortiment'  →  'Lemn rotund' | 'Lemn rotund'
+  [7] 'Nume Subsortiment'  →  
+  [8] 'Sortiment'  →  'Lemn de foc' | 'Lemn de foc'
+  [9] 'Subsortiment'  →  'Lemn pentru construcții rurale'
+  [10] 'volum'  →  5.31 | 25.5599
+
+### transformare_platforma_tocare
+FILE: transformat platforma BLR 2024 tocare.csv
+COLUMNS (10):
+  [0] 'Nume Proprietate Tip'  →  'Proprietate amenajata' | 'Proprietate amenajata'
+  [1] 'JUDET DEPOZIT '  →  'ALBA' | 'ALBA'
+  [2] 'Month of Data Rulaj'  →  'January' | 'January'
+  [3] 'Nume Tip Operatiune'  →  'Tocare' | 'Tocare'
+  [4] 'Nume Categorie Procesare'  →  
+  [5] 'Nume Specie (Specie1)'  →  'Arțar tătăresc' | 'Arțar tătăresc'
+  [6] 'Nume Sortiment'  →  'Lemn de foc' | 'Lemn rotund'
+  [7] 'Nume Subsortiment'  →  
+  [8] 'Sortiment'  →  'Tocătură necertificabilă' | 'Tocătură necertificabilă'
+  [9] 'Unnamed: 9'  →  25.18 | 10.75
+
+### transformare_depozit_sortare
+FILE: transformat DEPOZIT BLR 2024 SORTARE_DEBITARE.csv
+COLUMNS (11):
+  [0] 'Nume Proprietate Tip'  →  
+  [1] 'JUDET DEPOZIT '  →  'ALBA' | 'ALBA'
+  [2] 'Month of Data Rulaj'  →  'January' | 'January'
+  [3] 'Nume Tip Operatiune'  →  'Debitare' | 'Debitare'
+  [4] 'Nume Categorie Procesare'  →  
+  [5] 'Nume Specie (Specie1)'  →  'Brad ' | 'Brad '
+  [6] 'Nume Sortiment'  →  'Cherestele' | 'Cherestele'
+  [7] 'Nume Subsortiment'  →  'Cherestea tivită'
+  [8] 'Sortiment'  →  'Cherestele' | 'Resturi de lemn'
+  [9] 'Subsortiment'  →  'Cherestea tivită' | 'Cherestea tivită'
+  [10] 'Unnamed: 10'  →  12.0 | 0.76
+
+### transformare_depozit_tocare
+FILE: transformat depozit BLR tocare 2024.csv
+COLUMNS (10):
+  [0] 'Nume Proprietate Tip'  →  
+  [1] 'JUDET DEPOZIT '  →  'ALBA' | 'ALBA'
+  [2] 'Month of Data Rulaj'  →  'January' | 'January'
+  [3] 'Nume Tip Operatiune'  →  'Tocare' | 'Tocare'
+  [4] 'Nume Categorie Procesare'  →  
+  [5] 'Nume Specie (Specie1)'  →  'Anin alb' | 'Anin negru'
+  [6] 'Nume Sortiment'  →  'Resturi de lemn' | 'Coajă'
+  [7] 'Nume Subsortiment'  →  
+  [8] 'Sortiment'  →  'Tocătură certificabilă' | 'Tocătură certificabilă'
+  [9] 'Unnamed: 9'  →  0.23 | 9.0
+
+### produs_finit_inventar
+FILE: PRODUS FINIT 2024.csv
+COLUMNS (7):
+  [0] 'Month of Data Rulaj'  →  'ianuarie' | 'ianuarie'
+  [1] 'COD FISCAL'  →  12919 | 12919
+  [2] 'SPECIE'  →  'Molid ' | 'Molid '
+  [3] 'Nume Sortiment'  →  'Cherestele' | 'Cherestele'
+  [4] 'Nume Subsortiment'  →  'Cherestea tivită' | 'Dulapi tiviți'
+  [5] 'JUDET DEPOZIT '  →  'ILFOV' | 'ILFOV'
+  [6] 'Unnamed: 6'  →  1.0 | 1.2
+
+### procesare_rezultat
+FILE: rezultat din produs finit 2024.csv
+COLUMNS (12):
+  [0] 'Nume Proprietate Tip'  →  
+  [1] 'JUDET DEPOZIT '  →  'ALBA' | 'ALBA'
+  [2] 'Month of Data Rulaj'  →  'January' | 'January'
+  [3] 'Nume Tip Operatiune'  →  'Procesare' | 'Procesare'
+  [4] 'Nume Categorie Procesare'  →  'Produs finit' | 'Produs finit'
+  [5] 'Nume Categorie Procesare.1'  →  'Produs finit' | 'Produs finit'
+  [6] 'Nume Specie (Specie1)'  →  'Fag' | 'Fag'
+  [7] 'Nume Sortiment'  →  'Cherestele' | 'Cherestele'
+  [8] 'Nume Subsortiment'  →  'Cherestea netivită' | 'Cherestea netivită'
+  [9] 'Sortiment'  →  'Resturi de lemn' | 'Rumeguș'
+  [10] 'Subsortiment'  →  
+  [11] 'Unnamed: 11'  →  70.04 | 80.08
+
+### comercializare_apv_pf_pj
+FILE: comercializat APV CU NATURA PF-PJ 2023-2024.csv
+COLUMNS (12):
+  [0] 'Nume Proprietate Tip'  →  'Proprietate neamenajata' | 'Proprietate neamenajata'
+  [1] 'JUDET EMITERE'  →  'ALBA' | 'ALBA'
+  [2] 'JUDET DETINATIE'  →  'ALBA' | 'ALBA'
+  [3] 'Nume Delegatie Proprietate Natura Produs'  →  'Tăieri în fond forestier neamenajat (S  | 'Tăieri în fond forestier neamenajat (S 
+  [4] 'Nume Lucrari Propuse'  →  'T. în fondul forestier național pentru  | 'T. în fondul forestier național pentru 
+  [5] 'Nume Tip Persoana'  →  'FIZICA' | 'FIZICA'
+  [6] 'Month of Data Emitere'  →  'September' | 'September'
+  [7] 'GRUPA SECIE DIN AVIZ'  →  'Fag' | 'Mesteacăn'
+  [8] 'SORTIMENT DIN AVIZ'  →  'Lemn rotund' | 'Lemn rotund'
+  [9] 'Nume Subsortiment'  →  
+  [10] '2023'  →  
+  [11] '2024'  →  1.0044 | 1.0044
+
+### comercializare_platforma_blr
+FILE: comercializat PF-PJ platforma BLR 2024.csv
+COLUMNS (9):
+  [0] 'Year of Data Emitere'  →  2024 | 2024
+  [1] 'TIP CUMPARATOR'  →  'FIZICA' | 'FIZICA'
+  [2] 'Month of Data Emitere'  →  'January' | 'January'
+  [3] 'SECIE DIN AVIZ'  →  'Alte foioase moi' | 'Alte foioase moi'
+  [4] 'SORTIMENT DIN AVIZ'  →  'Lemn de foc' | 'Lemn de foc'
+  [5] 'Nume Subsortiment (Subsortiment1)'  →  'Lemn pentru construcții rurale'
+  [6] 'JUDET EMITERE'  →  'BISTRIȚA-NĂSĂUD' | 'BISTRIȚA-NĂSĂUD'
+  [7] 'JUDET DESTINATIE'  →  'BISTRIȚA-NĂSĂUD' | 'MUREȘ'
+  [8] 'Unnamed: 8'  →  1.0416 | 1.736
+
+### comercializare_depozit_blr
+FILE: comercializat PF-PJ DEPOZITE BLR 2024.csv
+COLUMNS (9):
+  [0] 'Year of Data Emitere'  →  2024 | 2024
+  [1] 'TIP CUMPARATOR'  →  'FIZICA' | 'FIZICA'
+  [2] 'Month of Data Emitere'  →  'January' | 'January'
+  [3] 'SECIE DIN AVIZ'  →  'Alte foioase moi' | 'Alte foioase moi'
+  [4] 'SORTIMENT DIN AVIZ'  →  'Lemn de foc' | 'Lemn de foc'
+  [5] 'Nume Subsortiment (Subsortiment1)'  →  
+  [6] 'JUDET EMITERE'  →  'IALOMIȚA' | 'IALOMIȚA'
+  [7] 'JUDET DESTINATIE'  →  'IALOMIȚA' | 'PRAHOVA'
+  [8] 'Unnamed: 8'  →  6.946 | 1.24
+
+### comercializare_certificat_lr
+FILE: COMERCIALIZAT CU CERTIFICARE LR 2024.csv
+COLUMNS (10):
+  [0] 'Year of Data Emitere'  →  2024 | 2024
+  [1] 'Month of Data Emitere'  →  'January' | 'January'
+  [2] 'JUDET EMITERE'  →  'ALBA' | 'ALBA'
+  [3] 'JUDET DETINATIE'  →  'ALBA' | 'ALBA'
+  [4] 'Tara'  →  'România' | 'România'
+  [5] 'Nume Tip Persoana'  →  'FIZICA' | 'FIZICA'
+  [6] 'SPECIE DIN AVIZ'  →  'Alun' | 'Alun'
+  [7] 'SORTIMENT DIN AVIZ'  →  'Lemn de foc' | 'Lemn rotund'
+  [8] 'Fsc'  →  'NECERTIFICAT' | 'NECERTIFICAT'
+  [9] 'VOLUM'  →  1.86 | 0.98
+
+### stoc_apv
+FILE: stoc apv 2024.csv
+COLUMNS (8):
+  [0] 'Nume Judet'  →  'ALBA' | 'ALBA'
+  [1] 'Luna'  →  12 | 12
+  [2] 'Nume Specie'  →  'Alte foioase moi' | 'Alte foioase moi'
+  [3] 'Nume Sortiment'  →  'Lemn de foc' | 'Lemn rotund'
+  [4] 'Nume Subsortiment'  →  
+  [5] 'Nume Proprietate Tip'  →  'Proprietate in afara fondului forestier | 'Proprietate in afara fondului forestier
+  [6] 'Nume Proprietar Categorie'  →  
+  [7] 'volum'  →  14 | 117
+
+### stoc_depozit
+FILE: stoc depozit 2024 refacut.csv
+COLUMNS (6):
+  [0] 'Nume Judet'  →  'ALBA' | 'ALBA'
+  [1] 'Luna'  →  1 | 1
+  [2] 'Nume Specie'  →  'Alte foioase moi' | 'Alte foioase tari'
+  [3] 'Nume Sortiment'  →  'Tocătură necertificabilă' | 'Cherestele'
+  [4] 'Nume Subsortiment'  →  'Cherestea tivită'
+  [5] 'Unnamed: 5'  →  3900 | 9
+
+### pierderi
+FILE: PIERDERI 2024.csv
+COLUMNS (6):
+  [0] 'Month of Data Rulaj'  →  'January' | 'January'
+  [1] 'SPECIE'  →  'Alte foioase tari' | 'Anin alb'
+  [2] 'Nume Sortiment'  →  'Lemn de foc' | 'Lemn de foc'
+  [3] 'Nume Subsortiment'  →  
+  [4] 'JUDET DEPOZIT '  →  'IALOMIȚA' | 'BUZĂU'
+  [5] 'Unnamed: 5'  →  0.012696 | 0.2932
+
+### consum_propriu
+FILE: CONSUM PROPRIU 2024.csv
+COLUMNS (6):
+  [0] 'Month of Data Rulaj'  →  'January' | 'January'
+  [1] 'SPECIE'  →  'Alte foioase moi' | 'Alte foioase moi'
+  [2] 'Nume Sortiment'  →  'Tocătură certificabilă' | 'Tocătură certificabilă'
+  [3] 'Nume Subsortiment'  →  
+  [4] 'JUDET DEPOZIT '  →  'COVASNA' | 'SUCEAVA'
+  [5] 'volum'  →  4.8 | 90.0
+
+### export_depozit
+FILE: expediat export 2024.csv
+COLUMNS (9):
+  [0] 'Year of Data Emitere'  →  2024 | 2024
+  [1] 'Tip Cumparator'  →  'FIZICA' | 'FIZICA'
+  [2] 'Month of Data Emitere'  →  'January' | 'January'
+  [3] 'SECIE DIN AVIZ'  →  'Brad ' | 'Brad '
+  [4] 'SORTIMENT DIN AVIZ'  →  'Cherestele' | 'Cherestele'
+  [5] 'Nume Subsortiment (Subsortiment1)'  →  'Cherestea tivită' | 'Cherestea tivită'
+  [6] 'Judet emitere'  →  'ARAD' | 'SATU MARE'
+  [7] 'Tara'  →  'Ungaria' | 'Ungaria'
+  [8] 'Unnamed: 8'  →  2.025 | 5.889
+
+### export_pp
+FILE: expediat pp export.csv
+COLUMNS (12):
+  [0] 'Year of Data Emitere'  →  2024 | 2024
+  [1] 'Tip Cumparator'  →  'FIZICA' | 'FIZICA'
+  [2] 'Month of Data Emitere'  →  'January' | 'January'
+  [3] 'SECIE DIN AVIZ'  →  'Anin negru' | 'Carpen'
+  [4] 'SORTIMENT DIN AVIZ'  →  'Lemn de foc' | 'Lemn de foc'
+  [5] 'Nume Subsortiment (Subsortiment1)'  →  
+  [6] 'Judet emitere'  →  'ARAD' | 'ARAD'
+  [7] 'Judet destinatar'  →  
+  [8] 'Tara'  →  'Ungaria' | 'Ungaria'
+  [9] 'Nume Proprietate Tip'  →  'Proprietate in afara fondului forestier | 'Proprietate amenajata'
+  [10] 'Nume Proprietar Categorie'  →  'Asociatii in indiviziune' | 'Persoana fizica romana'
+  [11] 'Unnamed: 11'  →  1.827 | 2.8768
+
+### import_aviz
+FILE: VOLUM IMPORT extra din aviz 2024.csv
+COLUMNS (8):
+  [0] 'Nume Judet (Judet1)'  →  'ALBA' | 'ALBA'
+  [1] 'Month of Data Emitere'  →  'January' | 'February'
+  [2] 'Grupa specie aviz'  →  'RĂȘINOASE' | 'RĂȘINOASE'
+  [3] 'specie aviz'  →  'Molid ' | 'Molid '
+  [4] 'SORTIMENT DIN AVIZ'  →  'Cherestele' | 'Cherestele'
+  [5] 'Nume Subsortiment (Subsortiment1)'  →  'Cherestea netivită' | 'Cherestea netivită'
+  [6] 'Nume Tara'  →  
+  [7] 'Unnamed: 7'  →  58.007561 | 171.900617
+
+### import_rulaj
+FILE: VOLUM IMPORT intra-extra din rulaj 2024.csv
+COLUMNS (8):
+  [0] 'Month of Data Rulaj'  →  'January' | 'January'
+  [1] 'Nume Specie'  →  'DIVERSE MOI' | 'DIVERSE MOI'
+  [2] 'Nume Specie (Specie1)'  →  'Anin negru' | 'Anin negru'
+  [3] 'Nume Sortiment'  →  'Lemn de foc' | 'Tocătură necertificabilă'
+  [4] 'Nume Subsortiment'  →  'Dulapi tiviți'
+  [5] 'Nume Tara'  →  'Ucraina' | 'Ucraina'
+  [6] 'Judet destinatie'  →  'SUCEAVA' | 'SUCEAVA'
+  [7] 'Unnamed: 7'  →  1026.97 | 335.22
+
+### miscare_inter_depozit
+FILE: expediat depozit spre depozit (sumal).csv
+COLUMNS (10):
+  [0] 'Year of Data Emitere'  →  2024 | 2024
+  [1] 'Tip Cumparator'  →  'SUMAL' | 'SUMAL'
+  [2] 'Month of Data Emitere'  →  'January' | 'January'
+  [3] 'SECIE DIN AVIZ'  →  'Alte foioase moi' | 'Alte foioase moi'
+  [4] 'SORTIMENT DIN AVIZ'  →  'Tocătură certificabilă' | 'Tocătură necertificabilă'
+  [5] 'Nume Subsortiment (Subsortiment1)'  →  
+  [6] 'Judet emitere'  →  'SUCEAVA' | 'ALBA'
+  [7] 'Judet destinatar'  →  'SUCEAVA' | 'ALBA'
+  [8] 'Tara'  →  'România' | 'România'
+  [9] 'Unnamed: 9'  →  26.0 | 39.0
