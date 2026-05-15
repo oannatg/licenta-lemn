@@ -67,6 +67,14 @@ deschise, `[x]` dacă închise (cu link la `03-decisions/`).
 
 - [ ] **Unitățile de măsură** sunt explicit `m³` (metru cub) peste tot, sau
   unele coloane sunt în alte unități (tone, bucăți, mc plin vs. mc steril)?
+  **Suspiciune activată 2026-05-15 (sesiunea 2)**: `stoc depozit 2024 refacut.csv`
+  produce Σ = 1.4 miliarde m³ în staging (avg ~6,000 m³ per rând —
+  combinația județ × lună × specie × sortiment × subsortiment). Excesiv
+  față de volumul autorizat anual de 18.5M. Posibile explicații:
+  (a) altă unitate (kg, mp, dam³); (b) snapshot lunar dublu-numărat
+  (lemnul în stoc luna X apare și luna X+1 etc.); (c) includere stocuri
+  comerciale finite (cherestea în stocul de tip "Cherestele" inclus în
+  total). **De investigat înainte de a folosi stocurile în viz.**
 
 ## Despre pipeline
 

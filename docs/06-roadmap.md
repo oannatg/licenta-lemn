@@ -56,9 +56,16 @@ pattern replicat pe baza pilot-ului AUTORIZARE.
     - [x] `comercializare` (4 fișiere → norm_comercializare cu `context`) —
           1M rânduri. **Descoperire**: expediere apv_pf_pj = comercializare
           apv_pf_pj (same events).
-- [ ] **Tier 2** — completare flow (11 fișiere): stoc (2), pierderi (1),
-  consum_propriu (1), export (2), import (2), miscare (1),
-  procesare_rezultat (1), produs_finit (1).
+- [x] **Tier 2** — completare flow (DONE 2026-05-15 sesiunea 2):
+    - [x] stoc (2 fișiere → norm_stoc cu nivel) — 261k rânduri. **Anomalie**:
+          Σ 1.58B m³ (suspiciune unități / dublu-count snapshots).
+    - [x] pierderi — 11,713 rânduri, 62k m³.
+    - [x] consum_propriu — 36,122 rânduri, 1.67M m³.
+    - [x] produs_finit_inventar — 35,209 rânduri, 5.96M m³.
+    - [x] procesare_rezultat — 5,293 rânduri, 149k m³.
+    - [x] export (2 fișiere → norm_export cu sursa) — 11k rânduri, 1.78M m³.
+    - [x] import (2 fișiere → norm_import cu tip) — 2,826 rânduri, 1.44M m³.
+    - [x] miscare_inter_depozit — 113k rânduri, 13.8M m³.
 - [ ] **Tier 3** — `ref_cod_fiscal` din XLSX (mic, lookup table).
 - [ ] **Livrabil săpt. 2**: 24/24 tabele staging + normalized populate;
       `docs/09-etl-coverage.md` cu mapping CSV → staging → normalized per etapă
