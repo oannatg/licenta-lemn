@@ -57,8 +57,9 @@ pattern replicat pe baza pilot-ului AUTORIZARE.
           1M rânduri. **Descoperire**: expediere apv_pf_pj = comercializare
           apv_pf_pj (same events).
 - [x] **Tier 2** — completare flow (DONE 2026-05-15 sesiunea 2):
-    - [x] stoc (2 fișiere → norm_stoc cu nivel) — 261k rânduri. **Anomalie**:
-          Σ 1.58B m³ (suspiciune unități / dublu-count snapshots).
+    - [x] stoc (2 fișiere → norm_stoc cu nivel) — 272k rânduri,
+          Σ 88.5M m³ după fix format (apv 8.2M + depozit 80.3M). Vezi
+          [decizia 2026-05-15-stoc-anomaly-romanian-format](03-decisions/2026-05-15-stoc-anomaly-romanian-format.md).
     - [x] pierderi — 11,713 rânduri, 62k m³.
     - [x] consum_propriu — 36,122 rânduri, 1.67M m³.
     - [x] produs_finit_inventar — 35,209 rânduri, 5.96M m³.

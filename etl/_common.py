@@ -62,8 +62,24 @@ def parse_month(value: Any) -> int | None:
     return MONTH_MAP.get(s)
 
 
-def read_sumal_csv(path: Path) -> pd.DataFrame:
-    """Citește un CSV SUMAL: UTF-16 LE + thousands US-English + sep auto."""
+def read_sumal_csv(path: Path, number_format: str = "us") -> pd.DataFrame:
+    """Citește un CSV SUMAL: UTF-16 LE + sep auto + format numeric configurabil.
+
+    Format numeric:
+    - "us" (default, 22 din 24 fișiere canonice):
+      thousands=',' decimal='.'  → '1,064.72' = 1064.72
+    - "ro" (doar pt stoc apv + stoc depozit refacut):
+      thousands='.' decimal=','  → '1.064,72' = 1064.72, '39,00' = 39.00
+
+    Bug istoric (2026-05-15 sesiunea 2): fără opțiunea "ro", stoc.depozit
+    ajungea la Σ 1.58 miliarde m³ (interpretare greșită a virgulei ca
+    thousands în loc de decimal).
+    """
+    if number_format == "ro":
+        return pd.read_csv(
+            path, encoding="utf-16", sep=None, engine="python",
+            decimal=",", thousands=".",
+        )
     return pd.read_csv(
         path, encoding="utf-16", sep=None, engine="python", thousands=",",
     )

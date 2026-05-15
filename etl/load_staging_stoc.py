@@ -32,7 +32,7 @@ def load_apv(conn) -> None:
     staging_table = "staging_stoc_apv"
     path = FOLDER_CSV / source_file
     print(f"\n=== {source_file} → {staging_table} ===")
-    df = read_sumal_csv(path)
+    df = read_sumal_csv(path, number_format="ro")
     print(f"  raw shape: {df.shape}")
     df = drop_total_rows(df, "Nume Judet")
     vol_col = "volum" if "volum" in df.columns else df.columns[-1]
@@ -67,7 +67,7 @@ def load_depozit(conn) -> None:
     staging_table = "staging_stoc_depozit"
     path = FOLDER_CSV / source_file
     print(f"\n=== {source_file} → {staging_table} ===")
-    df = read_sumal_csv(path)
+    df = read_sumal_csv(path, number_format="ro")
     print(f"  raw shape: {df.shape}")
     df = drop_total_rows(df, "Nume Judet")
     vol_col = df.columns[-1]

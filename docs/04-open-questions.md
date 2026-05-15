@@ -65,16 +65,16 @@ deschise, `[x]` dacă închise (cu link la `03-decisions/`).
 - [ ] **Există un dicționar de date** (semnificația fiecărei coloane) primit
   de la firmă? Sau trebuie reconstruit prin inspecție?
 
-- [ ] **Unitățile de măsură** sunt explicit `m³` (metru cub) peste tot, sau
-  unele coloane sunt în alte unități (tone, bucăți, mc plin vs. mc steril)?
-  **Suspiciune activată 2026-05-15 (sesiunea 2)**: `stoc depozit 2024 refacut.csv`
-  produce Σ = 1.4 miliarde m³ în staging (avg ~6,000 m³ per rând —
-  combinația județ × lună × specie × sortiment × subsortiment). Excesiv
-  față de volumul autorizat anual de 18.5M. Posibile explicații:
-  (a) altă unitate (kg, mp, dam³); (b) snapshot lunar dublu-numărat
-  (lemnul în stoc luna X apare și luna X+1 etc.); (c) includere stocuri
-  comerciale finite (cherestea în stocul de tip "Cherestele" inclus în
-  total). **De investigat înainte de a folosi stocurile în viz.**
+- [x] **Unitățile de măsură** sunt explicit `m³` (metru cub) peste tot?
+  **REZOLVAT 2026-05-15** parțial: ambele fișiere de stoc folosesc
+  format numeric **românesc** (decimal=',', thousands='.') în loc de
+  US English ca restul fișierelor. `pd.read_csv(thousands=",")` (folosit
+  uniform) le-a citit greșit, inflație ×17-21. După fix: stoc_apv =
+  8.2M m³, stoc_depozit = 80.3M m³. Vezi
+  [decizia 2026-05-15-stoc-anomaly-romanian-format](03-decisions/2026-05-15-stoc-anomaly-romanian-format.md).
+  **Rămas deschis pentru investigare**: valori negative -98k m³ în stoc
+  depozit (ajustări retroactive?) și max 5.5M m³ la IALOMIȚA luna 11-12
+  (suspect dar nu imposibil).
 
 ## Despre pipeline
 
