@@ -27,15 +27,26 @@ deschise, `[x]` dacă închise (cu link la `03-decisions/`).
   apare ca valoare în nicio coloană, inferența rămâne semantică.
   Detalii: [decizia 2026-05-15](03-decisions/2026-05-15-blr-pp-clarifications-and-raw-first-principle.md).
 
-- [ ] **Relația dintre `EXPEDIAT DIN APV ... PP-DEPOZT` și
-  `expediat APV - depozit ... categorie proprietar`** (rămâne deschis)
-  Cu PP = Platformă Primară clarificat, întrebarea devine:
-  - `EXPEDIAT DIN APV ... PP-DEPOZT` = lemne care trec APV → PP → DEPOZIT
-    (cu PP intermediar);
-  - `expediat APV - depozit ...` = lemne care merg APV → DEPOZIT direct
-    (sărind PP)?
-  Sau sunt suprapuneri (același eveniment, două proiecții)?
-  Test: compară sumele de volum pe (lună, județ, specie).
+- [x] **Relația dintre `EXPEDIAT DIN APV ... PP-DEPOZT` și
+  `expediat APV - depozit ... categorie proprietar` și `expediat pp - depozit`**
+  REZOLVAT 2026-05-15 (sesiunea a doua): **toate trei sunt proiecții ale
+  aceluiași flux**, NU fluxuri distincte. Sume per (lună × județ) identice
+  la <0.01% — diferențele sunt rounding/edge cases. Diferă doar
+  granularitatea agregării (rânduri 194k / 152k / 107k pentru același total
+  ~13.16M m³). Vezi `docs/08-pipeline-validation.md` secțiunea expediere.
+
+  **Implicație pentru queries**: pentru balanțe (autorizat vs. expediat),
+  folosim DOAR UN SINGUR traseu din {apv_depozit_direct, apv_pp_depozit,
+  pp_depozit} ca să nu triplicăm. Recomandat: `apv_depozit_direct` (cel mai
+  granular, cele mai multe coloane). Datele celorlalte 2 rămân în
+  norm_expediere pentru transparență, dar marcate clar.
+
+  **Implicație semantică**: ipoteza că „PP = etapă fizică intermediară
+  (Platformă Primară)" e probabil greșită — PP pare să fie un concept de
+  raportare SUMAL, nu o etapă logistică separată. ALTERNATIV: TOATE
+  expedițiile APV→DEPOZIT trec prin PP, deci cele 3 fișiere sunt aceleași
+  evenimente văzute la diferite niveluri. Vezi
+  [decizia 2026-05-15-expediere-3-files-same-data](03-decisions/2026-05-15-expediere-3-files-same-data.md).
 
 - [ ] **`comparatii_output/` și `produse : output/` sunt cu adevărat outputuri
   generate, sau conțin date primite ca atare?**

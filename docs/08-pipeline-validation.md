@@ -1,4 +1,4 @@
-# 08 — Validare pipeline (pilot AUTORIZARE)
+# 08 — Validare pipeline (AUTORIZARE + EXPEDIERE)
 
 > Status la sfârșitul sesiunii 2026-05-15: pipeline-ul end-to-end pentru
 > etapa AUTORIZARE este funcțional și validat numeric.
@@ -116,6 +116,63 @@ rulare.
   buggy (latin1). Sunt date corupte la diacritice. Pipeline-ul actual nu
   le folosește. Decizie deschisă: TRUNCATE acum sau lăsate ca artefact
   istoric? Vezi `04-open-questions.md`.
+
+## EXPEDIERE pipeline (2026-05-15, sesiunea 2)
+
+### Stack validat
+
+```
+4 CSV-uri SUMAL (3 cu pivot 2023/2024, 1 cu year+volum separate)
+            │
+            │ etl/load_staging_expediere.py
+            ▼
+4 staging tables (staging_expediere_*)
+            │
+            │ etl/normalize_expediere.py (INSERT...SELECT cu traseu discriminator)
+            ▼
+norm_expediere (787,961 rânduri, Σ 44,286,438.63 m³ — vezi notă overlap)
+```
+
+### Cifre per traseu
+
+| Traseu               | Rânduri  | Σ volum_mc       |
+|----------------------|----------|------------------|
+| `apv_pf_pj`          | 333,579  | 4,805,318.27 m³  |
+| `apv_depozit_direct` | 194,905  | 13,160,467.60 m³ |
+| `apv_pp_depozit`     | 152,081  | 13,160,467.51 m³ |
+| `pp_depozit`         | 107,396  | 13,160,185.25 m³ |
+
+### Descoperire majoră: 3 traseuri = același flux
+
+Cele 3 traseuri APV→DEPOZIT au sume **identice până la 0.01%**, dar
+număr de rânduri diferit. **NU sunt 3 fluxuri distincte** — sunt 3
+proiecții ale aceluiași set, la niveluri diferite de granularitate.
+
+Detalii:
+[03-decisions/2026-05-15-expediere-3-files-same-data.md](03-decisions/2026-05-15-expediere-3-files-same-data.md).
+
+**Pentru queries de balanță**: folosim `WHERE traseu IN ('apv_pf_pj',
+'apv_depozit_direct')` ca să evităm triple-counting.
+
+### Primul insight cantitativ: coverage autorizat → expediat
+
+```
+Σ autorizat 2024              = 18,536,180.23 m³
+Σ expediat APV → PF-PJ        =  4,805,317.74 m³
+Σ expediat APV → DEPOZIT      = 13,160,467.60 m³
+─────────────────────────────────────────────────
+Σ expediat total APV          = 17,965,785.34 m³
+Coverage                      = 96.9%
+Gap (autorizat - expediat)    =    570,395 m³ (3.1%)
+```
+
+**Acest gap de 3.1% este material narativ pentru lucrare.** Posibile
+explicații:
+- Autorizări nefolosite la momentul exportului datelor;
+- Categorii care nu trec prin „expediere" oficială (consum local imediat?);
+- Pierderi/diferențe procesate separat.
+
+De rafinat în săptămâna 3 (validare cross-stage).
 
 ## Comenzi de referință (pentru sesiuni viitoare)
 
