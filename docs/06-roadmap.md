@@ -74,7 +74,7 @@ pattern replicat pe baza pilot-ului AUTORIZARE.
       (341/1904 coduri). Vezi `docs/07-schema.md` secțiunea ref_cod_fiscal.
 
 **SĂPT. 2 STATUS: COMPLET** — 24/24 fișiere canonice procesate.
-- [ ] **Livrabil săpt. 2**: 24/24 tabele staging + normalized populate;
+- [x] **Livrabil săpt. 2**: 24/24 tabele staging + normalized populate;
       `docs/09-etl-coverage.md` cu mapping CSV → staging → normalized per etapă
       + rate de respingere.
 
