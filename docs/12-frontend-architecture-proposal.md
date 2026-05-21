@@ -219,6 +219,6 @@ frontend/
 2. ✅ **Narațiune**: prolog + 5 acte + epilog (structura revizuită §C).
 3. ✅ **Desktop-first** (mobil simplificat).
 4. ✅ **Transparența = parte din experiență** (Actul 4 e dedicat anomaliilor).
-5. ⏳ **Sankey**: dacă includem unul, locul natural e **Actul 4** (ca exemplu
-   „cum face BLR" + de ce e înșelător), NU prologul. De confirmat.
+5. ⏳ **Sankey**: decizie amânată până la construirea **Actului 4** (locul
+   natural dacă îl includem — ca exemplu „cum face BLR" + de ce e înșelător).
 6. ⏳ **Stack** (Recharts + react-simple-maps + intersection-observer) — de confirmat.

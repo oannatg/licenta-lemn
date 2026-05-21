@@ -35,6 +35,7 @@ Rezultate la un moment dat. Valoare de referință + material pentru lucrare.
 | [`09-insights.md`](09-insights.md) | 10 insighturi cross-stage (material narativ) |
 | [`11-balr-conceptual-analysis.md`](11-balr-conceptual-analysis.md) | Reverse-engineering conceptual al platformei BLR + validări |
 | [`12-frontend-architecture-proposal.md`](12-frontend-architecture-proposal.md) | Propunere arhitectură frontend + structură scrollytelling |
+| [`13-scrollytelling-research.md`](13-scrollytelling-research.md) | Best practices scrollytelling/data storytelling, aplicate (ritm, pacing, tranziții, layout) |
 | [`reference/canonical-headers.txt`](reference/canonical-headers.txt) | Coloanele reale per fișier canonic |
 
 ### 🔄 Living (se actualizează continuu)
