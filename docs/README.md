@@ -33,6 +33,8 @@ Rezultate la un moment dat. Valoare de referință + material pentru lucrare.
 |---|---|
 | [`08-pipeline-validation.md`](08-pipeline-validation.md) | Cifre validate ale ETL-ului per etapă |
 | [`09-insights.md`](09-insights.md) | 10 insighturi cross-stage (material narativ) |
+| [`11-balr-conceptual-analysis.md`](11-balr-conceptual-analysis.md) | Reverse-engineering conceptual al platformei BLR + validări |
+| [`12-frontend-architecture-proposal.md`](12-frontend-architecture-proposal.md) | Propunere arhitectură frontend + structură scrollytelling |
 | [`reference/canonical-headers.txt`](reference/canonical-headers.txt) | Coloanele reale per fișier canonic |
 
 ### 🔄 Living (se actualizează continuu)
@@ -73,7 +75,8 @@ Sugestie de structură (din `09-insights.md` §Concluzii):
 | 2. Datele și sursele | `01-data-sources`, `05-semantic-analysis` |
 | 3. Metodologie & pipeline | `02-pipeline`, `07-schema`, `10-reconciliation-audit` (discovery trail) |
 | 4. Validare și insighturi | `08-pipeline-validation`, `09-insights` |
-| 5. Vizualizare | (urmează — frontend) |
+| 5. Vizualizare | `12-frontend-architecture-proposal` + (frontend, urmează) |
+| 5b. Comparație cu BLR | `11-balr-conceptual-analysis` (diferențiator academic) |
 | 6. Concluzii și limite | `04-open-questions`, `10-reconciliation-audit` §C |
 | Anexă: deciziile tehnice | `03-decisions/*` |
 
