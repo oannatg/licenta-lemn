@@ -1,81 +1,74 @@
 # 01 — Surse de date
 
+> **Reconciliat 2026-05-21**. Versiunea inițială (2026-05-14) presupunea că
+> BLR este un județ și că datele provin de la o singură firmă, în 3 etape.
+> Ambele s-au dovedit greșite. Vezi
+> [`10-reconciliation-audit.md`](10-reconciliation-audit.md) pentru discovery
+> trail.
+
 ## Origine
 
-Datele provin din evidențele unei firme reale care exploatează și procesează
-lemn în județul BLR (Bistrița? Brașov? — **de confirmat în
-[`04-open-questions.md`](04-open-questions.md)**). An de referință: 2024,
-parțial și 2023.
+Datele provin din **SUMAL** (Sistemul național de urmărire a materialelor
+lemnoase din România), acoperind **toate cele 42 de județe** pentru anul
+**2024** (unele fișiere conțin și 2023, filtrate la ingestie).
 
-Formatele primite sunt amestec de CSV și XLSX, cu probleme tehnice tipice:
-- encoding `latin1` (nu UTF-8),
-- caractere NUL (`\x00`) presărate în fișiere CSV,
-- coloane fără nume (`Unnamed: N`) sau cu antet duplicat,
-- separator inconsistent (uneori `,`, uneori `;`, detectat automat în
-  `pd.read_csv(sep=None, engine="python")`).
+NU sunt datele unei singure firme — sunt evidențe naționale agregate.
 
-## Etapele lanțului forestier
+### Ce înseamnă „BLR" în numele fișierelor
 
-### Etapa 1 — Autorizare (pre-exploatare)
+`BLR` = platforma **„Balanța Lemnului în România"** (parteneriat cu MMAP —
+Ministerul Mediului, Apelor și Pădurilor). Fișierele cu prefix BLR sunt
+**dataset-uri deja pre-procesate** pentru logica acelei platforme (sortimente
+reduse, agregări), NU exporturi brute SUMAL. Vezi
+[`03-decisions/2026-05-15-blr-pp-clarifications-and-raw-first-principle.md`](03-decisions/2026-05-15-blr-pp-clarifications-and-raw-first-principle.md).
 
-- **Fișier canonic**: `volum autorizat 2024 cu natura produs.csv`
-- **Ce reprezintă**: volumul autorizat oficial pentru exploatare.
-- **Granularitate**: lună × județ × specie × sortiment × natura produsului ×
-  felul tăierii.
-- **Observații**: deja agregat. Nu există rânduri per autorizație individuală,
-  doar sume.
+Acolo unde există alternativă raw SUMAL, o preferăm (principiul „raw-first").
 
-### Etapa 2 — Platforma forestieră
+## Probleme tehnice ale fișierelor (toate confirmate)
 
-- **Fișier canonic**: `transformat platforma BLR 2024 SORTARE corect.csv`
-- **Ce reprezintă**: sortarea primară a lemnului brut după exploatare.
-- **Input**: lemn brut exploatat.
-- **Output sortare**:
-  - lemn de foc,
-  - buștean gater,
-  - lemn pentru construcții rurale.
-- **Observații**: nu include rezultate industriale complexe (acelea sunt în
-  etapa 3).
+- **Encoding UTF-16 LE** (nu latin1) — BOM `0xFF 0xFE`, caractere pe 2 bytes.
+- **Format numeric mixt**: 22 din 24 fișiere folosesc format US (`1,064.72`),
+  iar 2 (ambele de stoc) folosesc format românesc (`1.064,72`). Vezi
+  [`03-decisions/2026-05-15-stoc-anomaly-romanian-format.md`](03-decisions/2026-05-15-stoc-anomaly-romanian-format.md).
+- **Coloane fără nume** (`Unnamed: N`), uneori coloana de volum.
+- **Separator auto-detectat** (`pd.read_csv(sep=None)`).
+- **Rânduri „Grand Total"/„Total"** incluse — excluse la ingestie.
 
-### Etapa 3 — Depozit / procesare
+## Etapele lanțului forestier (24 fișiere canonice 2024)
 
-- **Fișier canonic**: `depozit_BLR_2024_sortare_debitare.csv`
-- **Ce reprezintă**: procesarea industrială downstream.
-- **Input**: lemn din platforme/depozite.
-- **Output procesare**:
-  - cherestea,
-  - rumeguș,
-  - coajă,
-  - lăturoaie,
-  - tocătură.
+Maparea completă fișier → etapă, cu nivel de încredere, este în
+[`05-semantic-analysis.md`](05-semantic-analysis.md). Pe scurt:
 
-## Folderele de date (după restructurare)
+| Etapă | Fișier canonic 2024 | Tip |
+|---|---|---|
+| Autorizare | `volum autorizat 2024 cu natura produs.csv` | raw SUMAL |
+| Expediere (4 trasee) | `expediat APV - PF-PJ ...`, `expediat APV - depozit ...`, `EXPEDIAT DIN APV ... PP-DEPOZT ...`, `expediat pp - depozit 2024.csv` | raw SUMAL |
+| Transformare platformă | `transformat platforma BLR 2024 SORTARE corect.csv` + tocare | BLR-procesate |
+| Transformare depozit | `transformat DEPOZIT BLR 2024 SORTARE_DEBITARE.csv` + tocare | BLR-procesate |
+| Produs finit | `PRODUS FINIT 2024.csv` | raw SUMAL |
+| Procesare rezultat | `rezultat din produs finit 2024.csv` | raw SUMAL |
+| Comercializare (4 contexte) | `comercializat APV ...`, `... platforma BLR ...`, `... DEPOZITE BLR ...`, `COMERCIALIZAT CU CERTIFICARE LR ...` | mixt |
+| Stoc (2 niveluri) | `stoc apv 2024.csv`, `stoc depozit 2024 refacut.csv` | raw SUMAL (format RO) |
+| Pierderi | `PIERDERI 2024.csv` | raw SUMAL |
+| Consum propriu | `CONSUM PROPRIU 2024.csv` | raw SUMAL |
+| Export (2 surse) | `expediat export 2024.csv`, `expediat pp export.csv` | raw SUMAL |
+| Import (2 tipuri) | `VOLUM IMPORT extra din aviz 2024.csv`, `... intra-extra din rulaj 2024.csv` | raw SUMAL |
+| Mișcare inter-depozit | `expediat depozit spre depozit (sumal).csv` | raw SUMAL |
+| Referință | `coduri_fiscale.xlsx` (386 coduri — listă membership) | reference |
 
-Sub `data/raw/` (gitignored):
+> **Important**: numele canonice exacte (cu spațiile duble din unele
+> fișiere) sunt în `reference/canonical-headers.txt`.
 
-| Folder              | Conținut (interpretare provizorie)                          |
-|---------------------|-------------------------------------------------------------|
-| `folder_csv/`       | Master dump cu toate CSV-urile primite (~1.2 GB)            |
-| `intrari/`          | Intrări de lemn brut                                        |
-| `stocuri/`          | Stocuri pe perioade                                         |
-| `transformari/`     | Date despre transformări (probabil etapa 2 → 3)             |
-| `pierderi/`         | Pierderi tehnologice                                        |
-| `miscare_transport/`| Mișcări / transport între platforme și depozite             |
-| `comercial_utilizare/` | Date comerciale / utilizare finală                       |
+## Organizarea pe disc (după cleanup)
 
-Sub `outputs/` (gitignored, generat):
+`data/raw/folder_csv/` (~1.2 GB, gitignored) este **single source of truth**.
 
-| Folder              | Conținut                                                    |
-|---------------------|-------------------------------------------------------------|
-| `comparatii_output/`| Rezultate ale comparațiilor între surse (`*_ONLY.csv` etc.) |
-| `produse_output/`   | Outputuri pe categorii de produse                           |
+Folderele preliminare (`intrari/`, `stocuri/`, `transformari/`,
+`miscare_transport/`, `pierderi/`, `comercial_utilizare/`) și folderul
+`outputs/` legacy au fost **șterse** la cleanup-ul din 2026-05-14 (erau
+duplicate verificate prin md5). Vezi
+[`03-decisions/2026-05-14-initial-structure.md`](03-decisions/2026-05-14-initial-structure.md).
 
-> **Avertisment**: clasificarea raw vs. output de mai sus este interpretarea
-> mea pe baza numelor de folder și a câtorva fișiere inspectate. **Trebuie
-> confirmată** prin inspecție atentă a conținutului. Vezi
-> [`04-open-questions.md`](04-open-questions.md).
+## Volum
 
-## Volum aproximativ
-
-Total ~2.1 GB. Cel mai mare folder: `folder_csv/` (~1.2 GB). Din acest motiv
-**niciun fișier raw nu se urcă pe GitHub** (vezi `.gitignore`).
+`folder_csv/` ≈ 1.2 GB. Niciun fișier raw nu se urcă pe GitHub (gitignored).

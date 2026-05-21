@@ -1,115 +1,105 @@
 # 02 — Pipeline ETL
 
-## Stare la 2026-05-14
+> **Reconciliat 2026-05-21**. Versiunea inițială (2026-05-14) descria doar
+> scriptul de ingestie raw și marca normalizarea ca „neînceput". Între timp
+> pipeline-ul e complet (24/24 fișiere). Vezi
+> [`08-pipeline-validation.md`](08-pipeline-validation.md) pentru rezultate.
 
-Există un singur script funcțional, `etl/import_raw_csv.py` (mutat din
-rădăcină, original păstrat ca `script.py` până la prima rulare confirmată).
-Scriptul face ingestia *raw* în Postgres.
+## Arhitectura pe straturi (curentă)
 
-## Ce face scriptul de ingestie
-
-1. **Deschide conexiunea** la `licenta_lemn` pe `localhost:5432`,
-   user `postgres`. Credentialele sunt acum citite din `.env`
-   (anterior erau hardcodate).
-2. **Creează un batch** în `import_batches` (tabel meta).
-3. **Iterează** prin fișiere din `data/raw/folder_csv/` (anterior:
-   `folder csv/` în rădăcină).
-4. Pentru fiecare CSV:
-   - citește binar, șterge `\x00`, decodează `latin1`,
-   - lasă pandas să detecteze separatorul (`sep=None`),
-   - redenumește coloanele goale / `Unnamed: N` în `empty_col_N`.
-5. Pentru fiecare XLSX: `pd.read_excel`.
-6. **Salvează metadate fișier** în `import_files` (numele original, path).
-7. **Salvează fiecare rând** în `raw_rows` ca JSON (`raw_data jsonb`).
-
-Rezultatul: o copie integrală a fișierelor brute, regăsibilă în Postgres,
-fără presupuneri asupra schemei.
-
-## Schema Postgres (staging)
-
-```sql
--- exemplificat; DDL exact va fi în db/schema/ după prima dump
-CREATE TABLE import_batches (
-    id          SERIAL PRIMARY KEY,
-    description TEXT,
-    created_at  TIMESTAMPTZ DEFAULT now()
-);
-
-CREATE TABLE import_files (
-    id          SERIAL PRIMARY KEY,
-    batch_id    INT REFERENCES import_batches(id),
-    file_name   TEXT,
-    file_path   TEXT,
-    created_at  TIMESTAMPTZ DEFAULT now()
-);
-
-CREATE TABLE raw_rows (
-    id              BIGSERIAL PRIMARY KEY,
-    import_file_id  INT REFERENCES import_files(id),
-    row_number      INT,
-    raw_data        JSONB
-);
+```
+data/raw/folder_csv/*.csv
+        │  etl/load_staging_<etapa>.py   (UTF-16, format US/RO, filtru 2024,
+        ▼                                 drop Total, parse luna)
+   staging_<etapa>  (24 tabele tipate)
+        │  etl/normalize_<etapa>.py      (INSERT...SELECT, mapping semantic)
+        ▼
+   norm_<etapa>     (14 tabele normalizate, ~2.7M rânduri)
+        │  db/views/30-views-analytics.sql
+        ▼
+   v_*  (7 view-uri analitice pentru frontend)
 ```
 
-> DDL-ul de mai sus reflectă inferența din `script.py`. **DDL-ul real din
-> baza de date trebuie dump-at** cu `pg_dump --schema-only` și pus în
-> `db/schema/`.
+Detalii schemă: [`07-schema.md`](07-schema.md). Principii:
+[`03-decisions/2026-05-15-architectural-principles.md`](03-decisions/2026-05-15-architectural-principles.md).
 
-## Ce **nu** face încă
+## Scripturi ETL
 
-- Nu există *transformări tipate*: nu se citește din `raw_rows` într-un tabel
-  `volum_autorizat` cu coloane tipizate (`luna SMALLINT`, `judet TEXT`,
-  `specie TEXT`, `volum_mc NUMERIC` etc.).
-- Nu există *validare*: nicio constrângere că `luna` ∈ 1..12, că `volum_mc >= 0`,
-  că speciile sunt din enum cunoscut.
-- Nu există *idempotență*: rerularea creează un batch nou și duplică datele.
-  Pentru reimport curat: `TRUNCATE` manual.
-- Nu există *teste*.
+Per etapă semantică, două scripturi (pattern validat, vezi `etl/README.md`):
+- `etl/load_staging_<etapa>.py` — CSV → staging.
+- `etl/normalize_<etapa>.py` — staging → normalizat.
 
-## Planul minim de evoluție
+Helpers comune în `etl/_common.py`: conexiune DB, `parse_month` (engleză +
+română + int), `read_sumal_csv(path, number_format)`.
 
-1. **Dump schemă reală** din DB → `db/schema/00-staging.sql`.
-2. Adaugă **un singur** tabel tipat (de ex. `volum_autorizat_2024`) și un
-   script `etl/normalize_autorizare.py` care îl populează din `raw_rows`.
-   Aceasta este prima oară când *interpretăm* datele, nu doar le copiem.
-3. Documentează în `03-decisions/` mappingul coloană CSV → coloană tipată.
-4. Repetă pentru etapele 2 și 3.
-5. Adaugă comparații cantitative (autorizat vs. sortat vs. procesat).
+Toate scripturile sunt **idempotente** (`DELETE WHERE source_file=...` +
+INSERT) — rerularea produce același rezultat.
 
-## Avertismente tehnice
+### Stratul raw (opțional)
 
-- **Encoding (BUG IDENTIFICAT 2026-05-14)**: fișierele SUMAL sunt
-  **UTF-16 LE**, nu latin1. Toate încep cu BOM `0xFF 0xFE` și au
-  caracterele pe 2 bytes (un `\x00` între bytes pentru ASCII).
+`etl/import_raw_csv.py` (migrat din `script.py` original) încarcă fișierele
+ca JSON în `raw_rows`. Este o **plasă de siguranță**, NU obligatoriu —
+pipeline-ul staging→normalized citește direct din CSV. Există ~5.6M rânduri
+reziduale dintr-o rulare veche cu encoding buggy (vezi `04-open-questions.md`).
 
-  Scriptul actual face `content.replace(b"\x00", b"")` apoi
-  `decode("latin1")`. Asta merge accidental pentru ASCII pur (numele de
-  coloane, codurile, cifrele), dar **corupe diacriticele românești**
-  (ă, â, î, ș, ț — fiecare 2 bytes în UTF-16 LE → după strip `\x00`
-  rămâne 1 byte invalid în latin1).
+## Probleme tehnice de formatare (toate confirmate și rezolvate)
 
-  **Fix**: înlocuiește pașii cu:
-  ```python
-  df = pd.read_csv(
-      path,
-      encoding="utf-16",
-      sep=None,
-      engine="python",
-      thousands=",",   # vezi nota următoare
-  )
-  ```
-  De aplicat înainte de orice import serios. Re-ingestia datelor deja
-  încărcate este necesară (vezi `04-open-questions.md`).
+Trei bug-uri de formatare au fost descoperite iterativ. Lecția transversală:
+**datele SUMAL au inconsistențe de formatare invizibile la prima vedere**
+(vezi [`10-reconciliation-audit.md`](10-reconciliation-audit.md) secțiunea D).
 
-- **Format numeric US English (BUG GĂSIT 2026-05-14)**: valorile numerice
-  sunt scrise în format US (`1,064.72` = 1064.72), nu românesc (`1.064,72`).
-  Fără `thousands=","`, `pd.to_numeric(errors="coerce")` aruncă silent
-  toate valorile >= 1000 ca NaN. În `BLR autorizat 2024.csv` asta însemna
-  pierderea a 3,027 valori (volumele mari) → totalul calculat era 4.2M
-  în loc de 18.2M (factor ~4.3x). Vezi
-  `docs/03-decisions/2026-05-14-autorizare-canonical-and-blr-meaning.md`
-  pentru detalii.
-- **Memorie**: `pd.read_csv` încarcă tot în RAM. Pentru fișiere >1 GB,
-  trecem la `chunksize`.
-- **Sensibilitate**: datele provin de la o firmă reală. Nu se urcă pe GitHub,
-  nu se postează în servicii cloud terțe fără acord explicit.
+### 1. Encoding UTF-16 LE (nu latin1)
+
+Toate `.csv` încep cu BOM `0xFF 0xFE` = UTF-16 LE. Scriptul original făcea
+strip `\x00` + decode latin1 — mergea pentru ASCII, dar **corupea
+diacriticele** (ă â î ș ț). Fix: `pd.read_csv(encoding="utf-16")`.
+
+### 2. Format numeric mixt US / RO
+
+- **22 din 24 fișiere** = format US English: `1,064.72` = 1064.72.
+- **2 fișiere** (`stoc apv 2024.csv`, `stoc depozit 2024 refacut.csv`) =
+  format românesc: `1.064,72` = 1064.72, `39,00` = 39.00.
+
+Citirea uniformă cu `thousands=","` a produs:
+- pe BLR autorizat: aruncarea valorilor >1000 ca NaN (Σ 4.2M în loc de 18.2M);
+- pe stoc: inflație ×17 (Σ 1.4B în loc de 80M m³).
+
+Fix: `read_sumal_csv(path, number_format="ro")` pentru fișierele de stoc.
+Vezi [`03-decisions/2026-05-15-stoc-anomaly-romanian-format.md`](03-decisions/2026-05-15-stoc-anomaly-romanian-format.md).
+
+### 3. Coloane de volum „Unnamed: N"
+
+Multe fișiere au coloana de volum fără nume. ETL-ul o localizează (uneori
+explicit, uneori ca ultima coloană înainte de coloanele helper).
+
+## Schema staging raw (Layer 1)
+
+```sql
+CREATE TABLE import_batches ( id SERIAL PRIMARY KEY, description TEXT, created_at TIMESTAMPTZ DEFAULT now() );
+CREATE TABLE import_files   ( id SERIAL PRIMARY KEY, batch_id INT REFERENCES import_batches(id), file_name TEXT, file_path TEXT, created_at TIMESTAMPTZ DEFAULT now() );
+CREATE TABLE raw_rows       ( id BIGSERIAL PRIMARY KEY, import_file_id INT REFERENCES import_files(id), row_number INT, raw_data JSONB );
+```
+
+DDL complet versionat: `db/schema/00-raw.sql`, `10-staging.sql`,
+`20-normalized.sql`.
+
+## Validare
+
+- Filtru `Year = 2024` pentru fișierele combinate 2023-2024.
+- Excludere rânduri `Grand Total` / `Total`.
+- Conversie luna text→SMALLINT (engleză + română).
+- Sanity check: Σ normalizat = Σ staging filtrat; comparare cu rândul
+  Grand Total din fișier unde există.
+
+## Ce NU face (limitări asumate)
+
+- Nu există teste automate (doar validări de date la rulare).
+- Nu există orchestration (scripturi rulate manual — vezi principiul
+  „fără optimizare prematură").
+- `raw_rows` vechi (5.6M rânduri) nu a fost curățat — decizie amânată.
+
+## Avertisment de confidențialitate
+
+Datele sunt naționale SUMAL (nu o singură firmă), dar conțin informații
+comerciale (coduri fiscale, volume per firmă). Nu se urcă pe GitHub
+(gitignored), nu se postează în servicii cloud terțe fără acord.

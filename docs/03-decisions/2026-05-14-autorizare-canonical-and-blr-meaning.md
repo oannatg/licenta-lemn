@@ -1,5 +1,23 @@
 # 2026-05-14 — AUTORIZARE: fișier canonic + ce înseamnă „BLR"
 
+> ⚠️ **IPOTEZĂ PARȚIAL SUPERSEDED (2026-05-21)**.
+>
+> Acest document conține ipoteza inițială că „BLR = Balanța Lemnului Rotund"
+> (o metodologie de raportare). Ipoteza a fost **infirmată** ulterior:
+> - BLR = platforma **„Balanța Lemnului în România"** (parteneriat MMAP),
+>   iar fișierele BLR sunt **date pre-procesate**, nu o metodologie subset.
+> - Raportul Σ BLR / Σ volum a fost corectat de la 0.43 (bug numeric) la
+>   0.98 (vezi secțiunile RE-REVIZUITE din acest doc).
+>
+> **Concluzie curentă în**:
+> [`2026-05-15-blr-pp-clarifications-and-raw-first-principle.md`](2026-05-15-blr-pp-clarifications-and-raw-first-principle.md).
+>
+> Ce rămâne VALID din acest doc: alegerea fișierului canonic pentru
+> autorizare (`volum autorizat 2024 cu natura produs.csv`) — încă în vigoare.
+>
+> Documentul e păstrat integral ca parte din discovery trail (vezi
+> [`../10-reconciliation-audit.md`](../10-reconciliation-audit.md) §C2).
+
 ## Context
 
 Pentru etapa de AUTORIZARE (volum aprobat pentru exploatare) există în

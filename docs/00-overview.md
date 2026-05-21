@@ -1,54 +1,87 @@
 # 00 — Overview
 
+> **Reconciliat 2026-05-21**. Versiunea inițială (2026-05-14) descria un
+> flux simplificat în 3 etape și presupuneri ulterior infirmate (vezi
+> [`10-reconciliation-audit.md`](10-reconciliation-audit.md)). Acest
+> document reflectă starea curentă; evoluția înțelegerii e în
+> [`03-decisions/`](03-decisions/).
+
 ## Ce este acest proiect
 
-Pipeline de ingineria datelor pentru industria forestieră românească, plus un
-strat de vizualizare. Lucrarea de licență 2026.
+Pipeline de ingineria datelor pentru industria forestieră românească, plus
+un strat de vizualizare. Lucrare de licență 2026.
 
-Datele acoperă trei etape consecutive în lanțul de exploatare a lemnului:
+Datele provin din **SUMAL** (Sistemul de management al lemnului din România)
+și acoperă **întreaga țară (42 de județe), anul 2024**. NU sunt datele unei
+singure firme — sunt evidențe naționale.
 
-1. **Autorizare** (pre-exploatare) — volum aprobat pe lună / județ / specie /
-   sortiment / natura produsului / felul tăierii.
-2. **Platformă forestieră** — sortarea primară a lemnului brut după exploatare
-   (lemn de foc, buștean gater, lemn pentru construcții rurale).
-3. **Depozit / procesare** — etapa industrială downstream (cherestea, rumeguș,
-   coajă, lăturoaie, tocătură).
+## Fluxul lemnului (model curent)
 
-Fluxul este documentat în [`flow.md`](../flow.md) (versiune scurtă) și extins în
-[`01-data-sources.md`](01-data-sources.md).
+Fluxul real reconstituit din date este mai bogat decât modelul inițial în 3
+etape. Etape principale (vezi diagrama completă în
+[`05-semantic-analysis.md`](05-semantic-analysis.md)):
+
+```
+AUTORIZARE (APV) → exploatare →
+  ├─ APV → PF-PJ (vânzare directă)
+  ├─ APV → DEPOZIT (direct sau via Platformă Primară)
+  ├─ APV → EXPORT
+  └─ PLATFORMĂ PRIMARĂ (PP) → DEPOZIT →
+        transformare (sortare/debitare/tocare) → PRODUS FINIT →
+        comercializare / consum propriu / pierderi / export / stoc
+  + IMPORT extern, mișcare inter-depozit
+```
+
+> **Notă**: fluxul de mai sus este **ipoteză operațională**, validată parțial
+> prin analiză de date, nu adevăr confirmat SUMAL. Relațiile inter-etape se
+> verifică prin queries, nu se hardcodează în schema DB.
 
 ## Ce face proiectul, concret
 
-- **ETL**: ia CSV/XLSX brute, le încarcă în Postgres într-o zonă de *staging*
-  (`raw_rows` ca JSON), apoi le normalizează în tabele tipate (în lucru).
-- **Analiză**: comparații cantitative între etape (cât din volumul autorizat
-  ajunge sortat? cât se procesează industrial? unde sunt pierderile?).
-- **Vizualizare**: aplicație web (Next.js) care prezintă rezultatele
-  (neînceput la momentul scrierii acestui document).
+- **ETL** (complet, 24/24 fișiere canonice): arhitectură pe 3 straturi —
+  raw (JSONB) → staging (tipat per fișier) → normalizat (per etapă
+  semantică). Vezi [`07-schema.md`](07-schema.md).
+- **Analiză**: comparații cantitative cross-stage (balanță națională,
+  coverage autorizat→expediat, sezonalitate, export/import geografic etc.).
+  10 insighturi documentate în [`09-insights.md`](09-insights.md).
+- **Vizualizare**: aplicație web (Next.js) — scrollytelling + grafice simple.
+  Neînceput (urmează săpt. 4-5).
 
-## De ce această alegere
+## Principii arhitecturale
 
-- **Postgres + JSON staging** în loc de import direct în tabele tipate:
-  fișierele brute au coloane inconsistente, unele lipsă, unele „Unnamed”,
-  encoding latin1 și caractere NUL. Staging-ul ca JSON permite ingestie
-  rezilientă, validare ulterioară, fără pierdere de date.
-- **Python + pandas** în loc de ETL în pur SQL: profilarea și curățarea
-  fișierelor brute sunt mai rapid de iterat în pandas.
-- **Next.js** pentru frontend: ecosistem familiar, deploy ușor, suport bun
-  pentru rendering interactiv (graficele vor folosi Recharts sau D3).
+Vezi [`03-decisions/2026-05-15-architectural-principles.md`](03-decisions/2026-05-15-architectural-principles.md):
 
-## Stare actuală (2026-05-14)
+- **Raw-first**: datele se păstrează cât mai aproape de forma SUMAL
+  originală; transformările sunt explicite și documentate, nu ascunse.
+- **Layered**: raw → staging → normalizat (fără warehouse complexity).
+- **Fără optimizare prematură**: fără orchestration, fără materialized
+  views, fără abstracții enterprise până când nu e nevoie concretă.
+- **Flux = ipoteză**: relațiile inter-etape se validează prin date.
 
-| Componentă             | Stare                                                       |
-|------------------------|-------------------------------------------------------------|
-| Ingestie raw → JSON    | Funcțională (`etl/import_raw_csv.py`)                       |
-| Normalizare → tabele tipate | În proiectare                                          |
-| Schemă DB documentată  | Doar staging (`import_batches`, `import_files`, `raw_rows`) |
-| Comparații între etape | Embrionar (vezi `outputs/comparatii_output/` legacy)        |
-| Frontend               | Neînceput                                                   |
+## De ce stack-ul ales
+
+- **PostgreSQL + straturi**: fișierele brute au inconsistențe (encoding
+  UTF-16 LE, format numeric mixt US/RO, coloane „Unnamed"). Stratul raw
+  JSONB permite ingestie rezilientă; staging-ul tipează; normalizatul dă
+  semantică curată.
+- **Python + pandas**: profilare și curățare rapidă a fișierelor brute.
+- **Next.js**: ecosistem familiar, deploy ușor, rendering interactiv
+  (Recharts pentru grafice simple).
+
+## Stare actuală (2026-05-21)
+
+| Componentă | Stare |
+|---|---|
+| Ingestie raw → JSON | Funcțională (`etl/import_raw_csv.py`) — opțională |
+| Staging (24 tabele) | **Complet** |
+| Normalizat (14 tabele) | **Complet** — ~2.7M rânduri |
+| Validare cross-stage | **Complet** — 10 insighturi |
+| View-uri analitice | 7 view-uri (`db/views/30-views-analytics.sql`) |
+| Frontend | Neînceput (urmează) |
 
 ## Pentru cititor
 
-Documentele din `docs/` sunt scrise pentru a fi citite în ordine numerică.
-Decizii punctuale (de ex. „de ce am ales staging JSON”) sunt în
-`03-decisions/`, fiecare cu data luării.
+`docs/` se citește în ordine numerică. Index complet și clasificare:
+[`README.md`](README.md). Deciziile punctuale (cu data) sunt în
+[`03-decisions/`](03-decisions/). Discovery trail-ul (ipoteze infirmate)
+este în [`10-reconciliation-audit.md`](10-reconciliation-audit.md).
