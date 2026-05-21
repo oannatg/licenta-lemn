@@ -50,66 +50,87 @@ Next.js App Router (frontend/)
   pre-genera JSON la build (Static Generation) dacă DB-ul nu e disponibil
   la deploy.
 
-### Strategia de date (decizie de luat la implementare)
+### Strategia de date (DECISĂ 2026-05-21)
 
-Două opțiuni, ambele simple:
-- **A. API routes live**: frontend cheamă `/api/*` care interoghează Postgres
-  la request. Necesită DB rulând la deploy.
-- **B. Build-time JSON**: un script exportă view-urile în `frontend/data/*.json`
-  la build; frontend-ul citește JSON static. **Recomandat** pentru deploy
-  ușor (Vercel) fără DB în cloud, dat fiind că datele 2024 sunt înghețate.
+**JSON static pre-generat din view-uri.** Motivație (utilizator): datele
+2024 sunt fixed, deploy simplu și stabil pe Vercel, fără realtime, fără
+complexitatea unui DB live în cloud.
 
-Recomand **B** (static JSON) pentru simplitate + deploy Vercel gratuit, cu
-opțiunea A ca fallback pentru explorare interactivă locală.
+**Constrângere arhitecturală**: export layer-ul trebuie **separat curat** de
+frontend, astfel încât o migrare viitoare la API live să se facă **fără
+refactor major**. Concret:
+- `scripts/export-views-to-json.ts` produce `frontend/data/*.json` din
+  view-urile `v_*`.
+- Frontend-ul consumă datele printr-un **strat de acces abstract**
+  (`lib/data/*.ts`) care azi citește din JSON, dar poate fi schimbat la
+  fetch `/api/*` fără să atingem componentele.
+- Forma datelor (TypeScript types) e identică indiferent de sursă.
 
-## C. Structura scrollytelling — mapată pe insighturi
+## C. Structura scrollytelling (REVIZUITĂ 2026-05-21 cu utilizatorul)
 
-Pagina principală = o narațiune verticală pe scroll, în **5 acte** (din cele
-5 capitole narative din `09-insights.md` §Concluzii). Fiecare act =
-text scurt + 1-2 grafice care apar pe scroll.
+> **Principiu cheie**: NU experiență „BI dashboard". Experiență **narativă,
+> academică, clară**, cu focus pe **explainability și transparency**.
+> Complexitatea datelor, inconsistențele și discovery trail-ul sunt **parte
+> din experiență**, nu doar din documentație — acesta e diferențiatorul
+> central față de BLR.
 
-### Prolog — Ce e fluxul lemnului?
-- Hook: „În 2024, în România au fost autorizați 18.5 milioane m³ de lemn.
-  Unde ajunge?"
-- Vizual: diagrama conceptuală a fluxului (statică, din `05-semantic`).
-- Disclaimer onest: „acesta e un model; datele reale sunt mai complicate —
-  vom arăta unde."
+Pagină principală = narațiune verticală pe scroll, **prolog + 5 acte +
+epilog**. Fiecare secțiune = text narativ + 1-2 grafice sticky.
 
-### Actul 1 — Fluxul forestier 2024 (insighturi 1, 2, 5)
-- **Grafic 1**: balanța națională — bare orizontale pe etape (din
-  `v_balanta_nationala`). NU Sankey — bare clare cu % din autorizat.
-- **Grafic 2**: sezonalitate — linie autorizat vs. expediat pe lună
-  (din `v_autorizat_lunar`). Narațiune: lag-ul temporal 1-2 luni.
-- **Grafic 3**: specii — Fag vs. Molid, unde ajung (din date specie).
-  Narațiune: foioase→PF, rășinoase→industrie.
+### Prolog — Context și filosofie
+- Ce este **SUMAL** (sistemul național de urmărire a lemnului).
+- De ce datele sunt **complexe** (encoding, format mixt, agregări, erori).
+- De ce există proiectul (transparență vs. balanță instituțională).
+- Ideea **„raw-first"**: păstrăm complexitatea, nu o ascundem.
+- Hook numeric: „În 2024, 18.5 milioane m³ autorizați. Unde ajung — și ce
+  nu ne spun cifrele curate?"
 
-### Actul 2 — Geografia exploatării (insighturi 3, 4)
-- **Grafic 4**: hartă choropleth România — volum autorizat per județ
-  (din `v_autorizat_judet`). Suceava aprinsă.
-- **Grafic 5**: anomalii coverage — bare CLUJ 135% vs. BUCUREȘTI 6%.
-  Narațiune: lemnul „călătorește" între județe.
+### Actul 1 — Fluxul lemnului 2024 (insighturi 1, 2)
+- Lanțul: autorizare → expediere → platformă → depozit → comercializare.
+- **Grafic**: balanța națională, bare pe etape cu % din autorizat
+  (`v_balanta_nationala`). NU Sankey.
+- **Grafic**: sezonalitate autorizat vs. expediat (`v_autorizat_lunar`) —
+  lag temporal 1-2 luni.
 
-### Actul 3 — Calamități și sustenabilitate (insight 6)
-- **Grafic 6**: NATURA PRODUS donut — Produse accidentale 28.4% evidențiat
-  (din `v_natura_produs`).
-- **Grafic 7**: sezonalitatea accidentalelor — linie lunară.
-  Narațiune: „silvicultura de avarie" — corelație cu raportul oficial BLR 2025.
+### Actul 2 — Geografia lemnului (insighturi 3, 4, 5)
+- Județe, specii, distribuții regionale.
+- **Grafic**: hartă choropleth volum autorizat per județ (`v_autorizat_judet`).
+- **Grafic**: anomalii coverage (CLUJ 135% vs. BUCUREȘTI 6%) — lemnul
+  „călătorește" între județe.
+- **Grafic**: specii — Fag→PF vs. Molid→industrie.
 
-### Actul 4 — Lemnul în comerțul internațional (insighturi 7, 8)
-- **Grafic 8**: export pe țări — bare/hartă (din `v_export_tara`).
-  Narațiune: surpriza Asia (China, EAU, Japonia) vs. așteptarea UE.
-- **Grafic 9**: import pe țări (din `v_import_tara`).
-  Narațiune: Ucraina 50% — context geopolitic.
+### Actul 3 — Transformare și industrie (insighturi din transformare)
+- Platformă vs. depozit (etape operaționale distincte).
+- Sortare / debitare / tocare / produs finit.
+- **Grafic**: transformare depozit pe tip operațiune (`norm_transformare_depozit`).
+- **Grafic**: produs finit + byproducts (rumeguș, lăturoaie, tocătură).
+- Narațiune: același lemn trecut prin etape multiple (de ce 112% din autorizat).
 
-### Actul 5 — Concentrare industrială și certificare (insighturi 9, 10)
-- **Grafic 10**: top firme — bare orizontale, top 2 = 50% (din `v_top_firme`).
-- **Grafic 11**: certificare FSC — 32.5% certificat vs. 67.5% necertificat.
-  Narațiune: trasabilitate și legalitate. Validare cu cifra oficială BLR.
+### Actul 4 — Anomalii, calamități și limitările datelor ⭐
+> Actul-cheie al diferențierii. Aici **arătăm onest** ce ascunde o balanță curată.
+- **Produse accidentale 28.4%** — „silvicultura de avarie" (`v_natura_produs`).
+- **Overlap-uri între fișiere** — 3 fișiere expediere = același flux;
+  expediere apv_pf_pj = comercializare apv_pf_pj.
+- **Contrasensuri SUMAL** — fluxuri inverse (cherestea → lemn rotund) din
+  erori de operare; de ce Sankey-ul le ascunde (vezi
+  `11-balr-conceptual-analysis.md` §D).
+- **Snapshot vs. flow** — de ce stocurile nu se adună ca fluxurile.
+- **Inconsistențe descoperite** — format RO pe stoc, gap autorizat-expediat 3.1%.
+- Vizual posibil: aici poate sta un Sankey „cum face BLR" + explicația de ce
+  e înșelător (decizie de confirmat).
 
-### Epilog — Ce am învățat despre date
-- Discovery trail: ipoteze infirmate (BLR=județ? PP=etapă fizică?).
-- Diferențiatorul față de BLR: transparența anomaliilor.
-- Link la metodologie (docs).
+### Actul 5 — Comerț, export și certificare (insighturi 7, 8, 9, 10)
+- **Grafic**: export pe țări (`v_export_tara`) — surpriza Asia.
+- **Grafic**: import pe țări (`v_import_tara`) — Ucraina 50%.
+- **Grafic**: top firme, concentrare (`v_top_firme`) — top 2 = 50%.
+- **Grafic**: certificare FSC 32.5% (validare cu cifra oficială BLR).
+
+### Epilog — Concluzii și incertitudini
+- Ce putem concluziona ferm.
+- Ce **rămâne incert** (open questions: PP, overlap certificat_lr, stoc multi-an).
+- Limitările metodologiei.
+- Importanța transparenței datelor — recapitularea filosofiei raw-first.
+- Link la documentație (discovery trail).
 
 ## D. Layout & navigare
 
@@ -131,7 +152,10 @@ Pattern clasic scrollytelling: text scrollabil pe o coloană, grafic
 sticky pe cealaltă, graficul se actualizează când o secțiune nouă intră
 în viewport (`react-intersection-observer`).
 
-Pe mobil: stacked (text peste grafic), graficul sticky-top.
+**Desktop-first (DECIS 2026-05-21)**: experiența completă de analiză și
+scrollytelling e optimizată pentru desktop/laptop. Pe mobil — versiune
+**simplificată** (stacked: text peste grafic, grafice sticky-top), NU
+experiența completă. NU mobile-first.
 
 ## E. Structura de foldere propusă (frontend/)
 
@@ -156,10 +180,16 @@ frontend/
 ├── data/                         ← JSON pre-generat (varianta B)
 │   └── *.json
 ├── lib/
-│   └── db.ts                     ← pool pg (varianta A)
+│   └── data/                     ← STRAT DE ACCES ABSTRACT (decuplare)
+│       ├── index.ts              ← API public: getBalanta(), getJudete()...
+│       ├── source-json.ts        ← implementare curentă (citește data/*.json)
+│       └── types.ts              ← TypeScript types (identice indiferent de sursă)
 └── scripts/
     └── export-views-to-json.ts   ← rulează view-urile → data/*.json
 ```
+
+> Migrarea viitoare la API live = adăugare `lib/data/source-api.ts` +
+> schimbare într-un singur loc în `index.ts`. Componentele NU se ating.
 
 ## F. Plan de implementare (săpt. 4-5)
 
@@ -183,9 +213,12 @@ frontend/
 - Limba UI: română (ca BLR) — consistent cu datele și lucrarea.
 - Deploy: Vercel (frontend) + JSON static, sau lăsăm doar local? De decis.
 
-## H. Ce confirmăm înainte de cod
+## H. Decizii (status 2026-05-21)
 
-1. Varianta de date (A live / B static JSON).
-2. Structura celor 5 acte — e ok narațiunea propusă?
-3. Stack-ul (Recharts + react-simple-maps + intersection-observer).
-4. Includem sau nu un Sankey ilustrativ (cu disclaimer) în prolog?
+1. ✅ **Date**: JSON static + export layer decuplat (migrare API fără refactor).
+2. ✅ **Narațiune**: prolog + 5 acte + epilog (structura revizuită §C).
+3. ✅ **Desktop-first** (mobil simplificat).
+4. ✅ **Transparența = parte din experiență** (Actul 4 e dedicat anomaliilor).
+5. ⏳ **Sankey**: dacă includem unul, locul natural e **Actul 4** (ca exemplu
+   „cum face BLR" + de ce e înșelător), NU prologul. De confirmat.
+6. ⏳ **Stack** (Recharts + react-simple-maps + intersection-observer) — de confirmat.
