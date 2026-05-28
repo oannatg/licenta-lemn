@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-05-28T11:12:54.474Z",
+  "views": [
+    "v_balanta_nationala",
+    "v_autorizat_lunar",
+    "v_autorizat_judet",
+    "v_export_tara",
+    "v_import_tara",
+    "v_top_firme",
+    "v_natura_produs"
+  ]
+}

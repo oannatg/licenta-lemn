@@ -1,0 +1,104 @@
+[
+  {
+    "etapa": "import_total",
+    "ord": 13,
+    "volum_mc": 1443352.2537,
+    "rows": 2826
+  },
+  {
+    "etapa": "pierderi",
+    "ord": 11,
+    "volum_mc": 62245.2734,
+    "rows": 11713
+  },
+  {
+    "etapa": "export_total",
+    "ord": 12,
+    "volum_mc": 1775797.1477,
+    "rows": 11040
+  },
+  {
+    "etapa": "produs_finit_inventar",
+    "ord": 15,
+    "volum_mc": 5958329.1296,
+    "rows": 35209
+  },
+  {
+    "etapa": "consum_propriu",
+    "ord": 10,
+    "volum_mc": 1669257.0341,
+    "rows": 36122
+  },
+  {
+    "etapa": "transformat_platforma",
+    "ord": 4,
+    "volum_mc": 3485996.6729,
+    "rows": 45500
+  },
+  {
+    "etapa": "miscare_inter_depozit",
+    "ord": 14,
+    "volum_mc": 13798180.1689,
+    "rows": 113833
+  },
+  {
+    "etapa": "transformat_depozit",
+    "ord": 5,
+    "volum_mc": 20825818.1891,
+    "rows": 140279
+  },
+  {
+    "etapa": "autorizat",
+    "ord": 1,
+    "volum_mc": 18536180.23,
+    "rows": 220020
+  },
+  {
+    "etapa": "stoc_apv_sum_anual",
+    "ord": 16,
+    "volum_mc": 8218702.33,
+    "rows": 39761
+  },
+  {
+    "etapa": "stoc_depozit_sum_anual",
+    "ord": 17,
+    "volum_mc": 80291474.46,
+    "rows": 232879
+  },
+  {
+    "etapa": "comercializat_certificat_lr",
+    "ord": 9,
+    "volum_mc": 17845123.7,
+    "rows": 478252
+  },
+  {
+    "etapa": "comercializat_depozit_blr",
+    "ord": 8,
+    "volum_mc": 5246770.1313,
+    "rows": 163063
+  },
+  {
+    "etapa": "expediat_apv_depozit",
+    "ord": 3,
+    "volum_mc": 13160467.5981,
+    "rows": 194905
+  },
+  {
+    "etapa": "comercializat_apv_pf_pj",
+    "ord": 6,
+    "volum_mc": 4805318.1634,
+    "rows": 276323
+  },
+  {
+    "etapa": "expediat_apv_pf_pj_direct",
+    "ord": 2,
+    "volum_mc": 4805318.2695,
+    "rows": 333579
+  },
+  {
+    "etapa": "comercializat_platforma_blr",
+    "ord": 7,
+    "volum_mc": 4658382.9654,
+    "rows": 108817
+  }
+]

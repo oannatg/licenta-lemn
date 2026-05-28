@@ -1,0 +1,74 @@
+[
+  {
+    "natura_produs": "Igienizarea pădurii",
+    "volum_mc": 147172.85,
+    "rows": 10360,
+    "pct": 0.79
+  },
+  {
+    "natura_produs": "Lucrări de conservare",
+    "volum_mc": 754083.82,
+    "rows": 8990,
+    "pct": 4.07
+  },
+  {
+    "natura_produs": "Pomi de Crăciun",
+    "volum_mc": 521.32,
+    "rows": 198,
+    "pct": 0
+  },
+  {
+    "natura_produs": "Principale codru",
+    "volum_mc": 6596338.88,
+    "rows": 47546,
+    "pct": 35.59
+  },
+  {
+    "natura_produs": "Principale crâng",
+    "volum_mc": 377371.59,
+    "rows": 6870,
+    "pct": 2.04
+  },
+  {
+    "natura_produs": "Principale substituri",
+    "volum_mc": 21341.55,
+    "rows": 438,
+    "pct": 0.12
+  },
+  {
+    "natura_produs": "Produse accidentale",
+    "volum_mc": 5258571.49,
+    "rows": 42270,
+    "pct": 28.37
+  },
+  {
+    "natura_produs": "Produse extraordinare",
+    "volum_mc": 301779.78,
+    "rows": 16582,
+    "pct": 1.63
+  },
+  {
+    "natura_produs": "Produse secundare",
+    "volum_mc": 3564355.07,
+    "rows": 47572,
+    "pct": 19.23
+  },
+  {
+    "natura_produs": "Tăieri în fond forestier neamenajat (S 10 ha - 100 ha)",
+    "volum_mc": 39896.62,
+    "rows": 2940,
+    "pct": 0.22
+  },
+  {
+    "natura_produs": "Tăieri în fond forestier neamenajat (S max. 10 ha)",
+    "volum_mc": 410529.95,
+    "rows": 15556,
+    "pct": 2.21
+  },
+  {
+    "natura_produs": "Tăieri în vegetație din afara f.f.",
+    "volum_mc": 1064217.31,
+    "rows": 20698,
+    "pct": 5.74
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "luna": 1,
+    "volum_mc": 1700488.64,
+    "rows": 17260,
+    "principale_codru": 991142.04,
+    "accidentale": 301229.95,
+    "secundare": 172771.66
+  },
+  {
+    "luna": 2,
+    "volum_mc": 1820424.03,
+    "rows": 19468,
+    "principale_codru": 960503.29,
+    "accidentale": 400463.18,
+    "secundare": 184870.71
+  },
+  {
+    "luna": 3,
+    "volum_mc": 1712723.06,
+    "rows": 19286,
+    "principale_codru": 850515.38,
+    "accidentale": 370870.1,
+    "secundare": 244099.44
+  },
+  {
+    "luna": 4,
+    "volum_mc": 1491908.4,
+    "rows": 16916,
+    "principale_codru": 489080.24,
+    "accidentale": 406751.13,
+    "secundare": 358664.89
+  },
+  {
+    "luna": 5,
+    "volum_mc": 1478047.25,
+    "rows": 15572,
+    "principale_codru": 271267.17,
+    "accidentale": 478491.8,
+    "secundare": 496581.51
+  },
+  {
+    "luna": 6,
+    "volum_mc": 1268335.1,
+    "rows": 14698,
+    "principale_codru": 201724.05,
+    "accidentale": 425377.69,
+    "secundare": 425238.8
+  },
+  {
+    "luna": 7,
+    "volum_mc": 1421465.16,
+    "rows": 17146,
+    "principale_codru": 198221.94,
+    "accidentale": 550747.8,
+    "secundare": 390526.16
+  },
+  {
+    "luna": 8,
+    "volum_mc": 1228015.55,
+    "rows": 16802,
+    "principale_codru": 134493.36,
+    "accidentale": 529261.79,
+    "secundare": 327694.25
+  },
+  {
+    "luna": 9,
+    "volum_mc": 2067659.71,
+    "rows": 23702,
+    "principale_codru": 825282.02,
+    "accidentale": 566283.51,
+    "secundare": 298494.33
+  },
+  {
+    "luna": 10,
+    "volum_mc": 1808166.09,
+    "rows": 23592,
+    "principale_codru": 686322.07,
+    "accidentale": 479136.83,
+    "secundare": 290104.44
+  },
+  {
+    "luna": 11,
+    "volum_mc": 1583729.76,
+    "rows": 21192,
+    "principale_codru": 623292.3,
+    "accidentale": 465930.29,
+    "secundare": 227154.31
+  },
+  {
+    "luna": 12,
+    "volum_mc": 955217.48,
+    "rows": 14386,
+    "principale_codru": 364495.02,
+    "accidentale": 284027.42,
+    "secundare": 148154.57
+  }
+]

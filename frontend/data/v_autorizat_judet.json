@@ -1,0 +1,296 @@
+[
+  {
+    "judet": "ALBA",
+    "volum_mc": 753971.54,
+    "rows": 8152,
+    "specii": 69,
+    "sortimente": 2
+  },
+  {
+    "judet": "ARAD",
+    "volum_mc": 563395.44,
+    "rows": 9972,
+    "specii": 69,
+    "sortimente": 2
+  },
+  {
+    "judet": "ARGEȘ",
+    "volum_mc": 637970.49,
+    "rows": 9782,
+    "specii": 75,
+    "sortimente": 2
+  },
+  {
+    "judet": "BACĂU",
+    "volum_mc": 1085777.61,
+    "rows": 9006,
+    "specii": 62,
+    "sortimente": 2
+  },
+  {
+    "judet": "BIHOR",
+    "volum_mc": 467215.79,
+    "rows": 7400,
+    "specii": 71,
+    "sortimente": 2
+  },
+  {
+    "judet": "BISTRIȚA-NĂSĂUD",
+    "volum_mc": 728682.85,
+    "rows": 5808,
+    "specii": 57,
+    "sortimente": 2
+  },
+  {
+    "judet": "BOTOȘANI",
+    "volum_mc": 143304.4,
+    "rows": 3428,
+    "specii": 56,
+    "sortimente": 2
+  },
+  {
+    "judet": "BRAȘOV",
+    "volum_mc": 596984.54,
+    "rows": 5468,
+    "specii": 68,
+    "sortimente": 2
+  },
+  {
+    "judet": "BRĂILA",
+    "volum_mc": 64166.49,
+    "rows": 882,
+    "specii": 38,
+    "sortimente": 2
+  },
+  {
+    "judet": "BUCUREȘTI",
+    "volum_mc": 22365.26,
+    "rows": 874,
+    "specii": 48,
+    "sortimente": 2
+  },
+  {
+    "judet": "BUZĂU",
+    "volum_mc": 323908.22,
+    "rows": 6094,
+    "specii": 73,
+    "sortimente": 2
+  },
+  {
+    "judet": "CARAȘ-SEVERIN",
+    "volum_mc": 645759.31,
+    "rows": 5624,
+    "specii": 70,
+    "sortimente": 2
+  },
+  {
+    "judet": "CLUJ",
+    "volum_mc": 273669.36,
+    "rows": 5506,
+    "specii": 64,
+    "sortimente": 2
+  },
+  {
+    "judet": "CONSTANȚA",
+    "volum_mc": 23092.43,
+    "rows": 1080,
+    "specii": 40,
+    "sortimente": 2
+  },
+  {
+    "judet": "COVASNA",
+    "volum_mc": 569415.89,
+    "rows": 6690,
+    "specii": 56,
+    "sortimente": 2
+  },
+  {
+    "judet": "CĂLĂRAȘI",
+    "volum_mc": 102093.28,
+    "rows": 1116,
+    "specii": 41,
+    "sortimente": 2
+  },
+  {
+    "judet": "DÂMBOVIȚA",
+    "volum_mc": 311397.77,
+    "rows": 6916,
+    "specii": 68,
+    "sortimente": 2
+  },
+  {
+    "judet": "DOLJ",
+    "volum_mc": 164704.09,
+    "rows": 2858,
+    "specii": 57,
+    "sortimente": 2
+  },
+  {
+    "judet": "GALAȚI",
+    "volum_mc": 51576.4,
+    "rows": 1426,
+    "specii": 46,
+    "sortimente": 2
+  },
+  {
+    "judet": "GIURGIU",
+    "volum_mc": 123127.72,
+    "rows": 1906,
+    "specii": 50,
+    "sortimente": 2
+  },
+  {
+    "judet": "GORJ",
+    "volum_mc": 401255.51,
+    "rows": 7376,
+    "specii": 73,
+    "sortimente": 2
+  },
+  {
+    "judet": "HARGHITA",
+    "volum_mc": 1065685.26,
+    "rows": 7668,
+    "specii": 54,
+    "sortimente": 2
+  },
+  {
+    "judet": "HUNEDOARA",
+    "volum_mc": 748512.15,
+    "rows": 7496,
+    "specii": 66,
+    "sortimente": 2
+  },
+  {
+    "judet": "IALOMIȚA",
+    "volum_mc": 81037.23,
+    "rows": 1078,
+    "specii": 40,
+    "sortimente": 2
+  },
+  {
+    "judet": "IAȘI",
+    "volum_mc": 227032.94,
+    "rows": 3948,
+    "specii": 53,
+    "sortimente": 2
+  },
+  {
+    "judet": "ILFOV",
+    "volum_mc": 48991.87,
+    "rows": 1436,
+    "specii": 47,
+    "sortimente": 2
+  },
+  {
+    "judet": "MARAMUREȘ",
+    "volum_mc": 505834.37,
+    "rows": 6152,
+    "specii": 66,
+    "sortimente": 2
+  },
+  {
+    "judet": "MEHEDINȚI",
+    "volum_mc": 190380.74,
+    "rows": 4696,
+    "specii": 71,
+    "sortimente": 2
+  },
+  {
+    "judet": "MUREȘ",
+    "volum_mc": 690682.06,
+    "rows": 7966,
+    "specii": 64,
+    "sortimente": 2
+  },
+  {
+    "judet": "NEAMȚ",
+    "volum_mc": 1148103.19,
+    "rows": 7208,
+    "specii": 63,
+    "sortimente": 2
+  },
+  {
+    "judet": "OLT",
+    "volum_mc": 127483.82,
+    "rows": 3372,
+    "specii": 62,
+    "sortimente": 2
+  },
+  {
+    "judet": "PRAHOVA",
+    "volum_mc": 436945.5,
+    "rows": 6608,
+    "specii": 65,
+    "sortimente": 2
+  },
+  {
+    "judet": "SATU MARE",
+    "volum_mc": 178675.27,
+    "rows": 5116,
+    "specii": 62,
+    "sortimente": 2
+  },
+  {
+    "judet": "SIBIU",
+    "volum_mc": 492612.12,
+    "rows": 5388,
+    "specii": 58,
+    "sortimente": 2
+  },
+  {
+    "judet": "SUCEAVA",
+    "volum_mc": 2387393.22,
+    "rows": 9700,
+    "specii": 65,
+    "sortimente": 2
+  },
+  {
+    "judet": "SĂLAJ",
+    "volum_mc": 283476.14,
+    "rows": 7614,
+    "specii": 63,
+    "sortimente": 2
+  },
+  {
+    "judet": "TELEORMAN",
+    "volum_mc": 43968.71,
+    "rows": 1508,
+    "specii": 49,
+    "sortimente": 2
+  },
+  {
+    "judet": "TIMIȘ",
+    "volum_mc": 278660.9,
+    "rows": 4396,
+    "specii": 69,
+    "sortimente": 2
+  },
+  {
+    "judet": "TULCEA",
+    "volum_mc": 135441.87,
+    "rows": 1872,
+    "specii": 47,
+    "sortimente": 2
+  },
+  {
+    "judet": "VÂLCEA",
+    "volum_mc": 465381.49,
+    "rows": 7594,
+    "specii": 67,
+    "sortimente": 2
+  },
+  {
+    "judet": "VASLUI",
+    "volum_mc": 198659.83,
+    "rows": 2792,
+    "specii": 50,
+    "sortimente": 2
+  },
+  {
+    "judet": "VRANCEA",
+    "volum_mc": 747387.16,
+    "rows": 9048,
+    "specii": 67,
+    "sortimente": 2
+  }
+]

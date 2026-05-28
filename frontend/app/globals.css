@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------
+   Editorial design tokens. Vezi docs/13-scrollytelling-research.md §E.
+   --------------------------------------------------------------------- */
+:root {
+  /* Paletă caldă, sobră (stone-* din Tailwind) + un singur accent. */
+  --background: #fafaf9;       /* stone-50 */
+  --foreground: #1c1917;       /* stone-900 */
+  --muted:      #57534e;       /* stone-600 */
+  --subtle:     #a8a29e;       /* stone-400 */
+  --rule:       #e7e5e4;       /* stone-200 */
+  --surface:    #f5f5f4;       /* stone-100 — sticky chart bg */
+  --accent:     #b45309;       /* amber-700 — accent unic, date cheie */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted:      var(--muted);
+  --color-accent:     var(--accent);
+  --font-serif: var(--font-lora);
+  --font-sans:  var(--font-inter);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-lora), Georgia, serif;
+  font-feature-settings: "kern", "liga";
+}
+
+/* Static fallback pentru utilizatori cu motion sensitivity sau JS off.
+   Vezi docs/13 §F (accesibilitate). */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

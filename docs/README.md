@@ -36,6 +36,7 @@ Rezultate la un moment dat. Valoare de referință + material pentru lucrare.
 | [`11-balr-conceptual-analysis.md`](11-balr-conceptual-analysis.md) | Reverse-engineering conceptual al platformei BLR + validări |
 | [`12-frontend-architecture-proposal.md`](12-frontend-architecture-proposal.md) | Propunere arhitectură frontend + structură scrollytelling |
 | [`13-scrollytelling-research.md`](13-scrollytelling-research.md) | Best practices scrollytelling/data storytelling, aplicate (ritm, pacing, tranziții, layout) |
+| [`14-frontend-status.md`](14-frontend-status.md) 🔄 | **LIVING** — stare curentă a `frontend/`, decizii implementate, pași următori |
 | [`reference/canonical-headers.txt`](reference/canonical-headers.txt) | Coloanele reale per fișier canonic |
 
 ### 🔄 Living (se actualizează continuu)

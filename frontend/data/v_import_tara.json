@@ -1,0 +1,219 @@
+[
+  {
+    "tara_origine": "Emiratele Arabe Unite",
+    "volum_mc": 29.58,
+    "rows": 1,
+    "prin_aviz": 29.58,
+    "prin_rulaj": null
+  },
+  {
+    "tara_origine": "China",
+    "volum_mc": 63.95,
+    "rows": 2,
+    "prin_aviz": null,
+    "prin_rulaj": 63.95
+  },
+  {
+    "tara_origine": "Turcia",
+    "volum_mc": 32.8897,
+    "rows": 3,
+    "prin_aviz": 32.8897,
+    "prin_rulaj": null
+  },
+  {
+    "tara_origine": "Regatul Unit",
+    "volum_mc": 1679.71,
+    "rows": 4,
+    "prin_aviz": null,
+    "prin_rulaj": 1679.71
+  },
+  {
+    "tara_origine": "Letonia",
+    "volum_mc": 83.97,
+    "rows": 3,
+    "prin_aviz": null,
+    "prin_rulaj": 83.97
+  },
+  {
+    "tara_origine": "Ungaria",
+    "volum_mc": 132148.62,
+    "rows": 440,
+    "prin_aviz": null,
+    "prin_rulaj": 132148.62
+  },
+  {
+    "tara_origine": "Polonia",
+    "volum_mc": 63842.91,
+    "rows": 60,
+    "prin_aviz": null,
+    "prin_rulaj": 63842.91
+  },
+  {
+    "tara_origine": "St.Lucia",
+    "volum_mc": 112.0923,
+    "rows": 9,
+    "prin_aviz": 112.0923,
+    "prin_rulaj": null
+  },
+  {
+    "tara_origine": "Austria",
+    "volum_mc": 63199.15,
+    "rows": 160,
+    "prin_aviz": null,
+    "prin_rulaj": 63199.15
+  },
+  {
+    "tara_origine": "Australia",
+    "volum_mc": 10.29,
+    "rows": 1,
+    "prin_aviz": null,
+    "prin_rulaj": 10.29
+  },
+  {
+    "tara_origine": "Serbia",
+    "volum_mc": 1902.4652,
+    "rows": 26,
+    "prin_aviz": 1575.2652,
+    "prin_rulaj": 327.2
+  },
+  {
+    "tara_origine": "Slovacia",
+    "volum_mc": 193120.05,
+    "rows": 247,
+    "prin_aviz": null,
+    "prin_rulaj": 193120.05
+  },
+  {
+    "tara_origine": "Bosnia-Hertegovina",
+    "volum_mc": 30.87,
+    "rows": 1,
+    "prin_aviz": 30.87,
+    "prin_rulaj": null
+  },
+  {
+    "tara_origine": "Grecia",
+    "volum_mc": 1.26,
+    "rows": 1,
+    "prin_aviz": null,
+    "prin_rulaj": 1.26
+  },
+  {
+    "tara_origine": "Bulgaria",
+    "volum_mc": 24652.49,
+    "rows": 228,
+    "prin_aviz": null,
+    "prin_rulaj": 24652.49
+  },
+  {
+    "tara_origine": "Argentina",
+    "volum_mc": 918.8064,
+    "rows": 7,
+    "prin_aviz": 881.2864,
+    "prin_rulaj": 37.52
+  },
+  {
+    "tara_origine": "Croatia",
+    "volum_mc": 4665.73,
+    "rows": 90,
+    "prin_aviz": null,
+    "prin_rulaj": 4665.73
+  },
+  {
+    "tara_origine": "Malaezia",
+    "volum_mc": 56.68,
+    "rows": 3,
+    "prin_aviz": null,
+    "prin_rulaj": 56.68
+  },
+  {
+    "tara_origine": "Congo",
+    "volum_mc": 49.8432,
+    "rows": 2,
+    "prin_aviz": 49.8432,
+    "prin_rulaj": null
+  },
+  {
+    "tara_origine": "Slovenia",
+    "volum_mc": 558.7,
+    "rows": 19,
+    "prin_aviz": null,
+    "prin_rulaj": 558.7
+  },
+  {
+    "tara_origine": "Germania",
+    "volum_mc": 165335.44,
+    "rows": 328,
+    "prin_aviz": null,
+    "prin_rulaj": 165335.44
+  },
+  {
+    "tara_origine": "Italia",
+    "volum_mc": 5661,
+    "rows": 59,
+    "prin_aviz": null,
+    "prin_rulaj": 5661
+  },
+  {
+    "tara_origine": "Estonia",
+    "volum_mc": 147.1,
+    "rows": 2,
+    "prin_aviz": null,
+    "prin_rulaj": 147.1
+  },
+  {
+    "tara_origine": "Ucraina",
+    "volum_mc": 701230.2382,
+    "rows": 467,
+    "prin_aviz": 55657.6182,
+    "prin_rulaj": 645572.62
+  },
+  {
+    "tara_origine": "Republica Cehia",
+    "volum_mc": 35004.1,
+    "rows": 103,
+    "prin_aviz": null,
+    "prin_rulaj": 35004.1
+  },
+  {
+    "tara_origine": "Belgia",
+    "volum_mc": 801.79,
+    "rows": 13,
+    "prin_aviz": null,
+    "prin_rulaj": 801.79
+  },
+  {
+    "tara_origine": "Finlanda",
+    "volum_mc": 5725.16,
+    "rows": 60,
+    "prin_aviz": null,
+    "prin_rulaj": 5725.16
+  },
+  {
+    "tara_origine": "Olanda",
+    "volum_mc": 342.91,
+    "rows": 14,
+    "prin_aviz": null,
+    "prin_rulaj": 342.91
+  },
+  {
+    "tara_origine": "Suedia",
+    "volum_mc": 947.83,
+    "rows": 13,
+    "prin_aviz": null,
+    "prin_rulaj": 947.83
+  },
+  {
+    "tara_origine": "Cipru",
+    "volum_mc": 40.8,
+    "rows": 4,
+    "prin_aviz": null,
+    "prin_rulaj": 40.8
+  },
+  {
+    "tara_origine": "Franţa",
+    "volum_mc": 5471.04,
+    "rows": 52,
+    "prin_aviz": null,
+    "prin_rulaj": 5471.04
+  }
+]

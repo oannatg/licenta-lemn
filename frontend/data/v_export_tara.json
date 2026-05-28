@@ -1,0 +1,583 @@
+[
+  {
+    "tara": "Somalia",
+    "volum_mc": 6249.3843,
+    "rows": 14,
+    "din_depozit": 6249.3843,
+    "din_pp": null
+  },
+  {
+    "tara": "Trinidad şi Tobago",
+    "volum_mc": 82.6136,
+    "rows": 1,
+    "din_depozit": 82.6136,
+    "din_pp": null
+  },
+  {
+    "tara": "Republica Populară Democrată Coreeană",
+    "volum_mc": 88.1326,
+    "rows": 1,
+    "din_depozit": 88.1326,
+    "din_pp": null
+  },
+  {
+    "tara": "Oman",
+    "volum_mc": 13451.8545,
+    "rows": 58,
+    "din_depozit": 13451.8545,
+    "din_pp": null
+  },
+  {
+    "tara": "Turcia",
+    "volum_mc": 32965.7786,
+    "rows": 303,
+    "din_depozit": 32965.7786,
+    "din_pp": null
+  },
+  {
+    "tara": "Liban",
+    "volum_mc": 103821.1725,
+    "rows": 108,
+    "din_depozit": 103821.1725,
+    "din_pp": null
+  },
+  {
+    "tara": "Regatul Unit",
+    "volum_mc": 16888.3411,
+    "rows": 287,
+    "din_depozit": 16888.3411,
+    "din_pp": null
+  },
+  {
+    "tara": "Uganda",
+    "volum_mc": 0.72,
+    "rows": 1,
+    "din_depozit": 0.72,
+    "din_pp": null
+  },
+  {
+    "tara": "Republica Cehă",
+    "volum_mc": 11337.4342,
+    "rows": 101,
+    "din_depozit": 11054.6872,
+    "din_pp": 282.747
+  },
+  {
+    "tara": "Teritoriul Palestinian Ocupat",
+    "volum_mc": 513.1592,
+    "rows": 24,
+    "din_depozit": 513.1592,
+    "din_pp": null
+  },
+  {
+    "tara": "Singapore",
+    "volum_mc": 180.2912,
+    "rows": 2,
+    "din_depozit": 180.2912,
+    "din_pp": null
+  },
+  {
+    "tara": "Slovacia",
+    "volum_mc": 1949.7836,
+    "rows": 57,
+    "din_depozit": 1832.5654,
+    "din_pp": 117.2182
+  },
+  {
+    "tara": "Canada",
+    "volum_mc": 8052.9154,
+    "rows": 27,
+    "din_depozit": 8052.9154,
+    "din_pp": null
+  },
+  {
+    "tara": "Malta",
+    "volum_mc": 0.125,
+    "rows": 1,
+    "din_depozit": 0.125,
+    "din_pp": null
+  },
+  {
+    "tara": "Irak",
+    "volum_mc": 44810.0063,
+    "rows": 105,
+    "din_depozit": 44810.0063,
+    "din_pp": null
+  },
+  {
+    "tara": "Albania",
+    "volum_mc": 15.8871,
+    "rows": 6,
+    "din_depozit": 15.8871,
+    "din_pp": null
+  },
+  {
+    "tara": "Țările de Jos",
+    "volum_mc": 22523.0343,
+    "rows": 262,
+    "din_depozit": 22523.0343,
+    "din_pp": null
+  },
+  {
+    "tara": "Egipt",
+    "volum_mc": 47444.3032,
+    "rows": 41,
+    "din_depozit": 47444.3032,
+    "din_pp": null
+  },
+  {
+    "tara": "Slovenia",
+    "volum_mc": 6237.7774,
+    "rows": 58,
+    "din_depozit": 6237.7774,
+    "din_pp": null
+  },
+  {
+    "tara": "Germania",
+    "volum_mc": 91545.1982,
+    "rows": 763,
+    "din_depozit": 91538.7006,
+    "din_pp": 6.4976
+  },
+  {
+    "tara": "India",
+    "volum_mc": 23500.4882,
+    "rows": 65,
+    "din_depozit": 23500.4882,
+    "din_pp": null
+  },
+  {
+    "tara": "Chile",
+    "volum_mc": 562.885,
+    "rows": 17,
+    "din_depozit": 562.885,
+    "din_pp": null
+  },
+  {
+    "tara": "Algeria",
+    "volum_mc": 10868.1391,
+    "rows": 37,
+    "din_depozit": 10868.1391,
+    "din_pp": null
+  },
+  {
+    "tara": "Gambia",
+    "volum_mc": 2311.8364,
+    "rows": 13,
+    "din_depozit": 2311.8364,
+    "din_pp": null
+  },
+  {
+    "tara": "Italia",
+    "volum_mc": 49664.8514,
+    "rows": 840,
+    "din_depozit": 49635.1899,
+    "din_pp": 29.6615
+  },
+  {
+    "tara": "Estonia",
+    "volum_mc": 49.3079,
+    "rows": 6,
+    "din_depozit": 49.3079,
+    "din_pp": null
+  },
+  {
+    "tara": "Bosnia şi Herţegovina",
+    "volum_mc": 2299.7855,
+    "rows": 37,
+    "din_depozit": 2299.7855,
+    "din_pp": null
+  },
+  {
+    "tara": "Iordania",
+    "volum_mc": 7008.8301,
+    "rows": 29,
+    "din_depozit": 7008.8301,
+    "din_pp": null
+  },
+  {
+    "tara": "Vietnam",
+    "volum_mc": 2565.7591,
+    "rows": 74,
+    "din_depozit": 2565.7591,
+    "din_pp": null
+  },
+  {
+    "tara": "Israel",
+    "volum_mc": 17989.5312,
+    "rows": 74,
+    "din_depozit": 17989.5312,
+    "din_pp": null
+  },
+  {
+    "tara": "Ucraina",
+    "volum_mc": 1460.1663,
+    "rows": 55,
+    "din_depozit": 1460.1663,
+    "din_pp": null
+  },
+  {
+    "tara": "Lituania",
+    "volum_mc": 263.2261,
+    "rows": 14,
+    "din_depozit": 263.2261,
+    "din_pp": null
+  },
+  {
+    "tara": "Senegal",
+    "volum_mc": 50.2268,
+    "rows": 1,
+    "din_depozit": 50.2268,
+    "din_pp": null
+  },
+  {
+    "tara": "Hong Kong",
+    "volum_mc": 513.9264,
+    "rows": 8,
+    "din_depozit": 513.9264,
+    "din_pp": null
+  },
+  {
+    "tara": "Belgia",
+    "volum_mc": 2043.242,
+    "rows": 97,
+    "din_depozit": 2043.242,
+    "din_pp": null
+  },
+  {
+    "tara": "Cipru",
+    "volum_mc": 1994.4339,
+    "rows": 13,
+    "din_depozit": 1994.4339,
+    "din_pp": null
+  },
+  {
+    "tara": "Arabia Saudită",
+    "volum_mc": 145222.9787,
+    "rows": 159,
+    "din_depozit": 145222.9787,
+    "din_pp": null
+  },
+  {
+    "tara": "Republica Dominicană",
+    "volum_mc": 278.3649,
+    "rows": 3,
+    "din_depozit": 278.3649,
+    "din_pp": null
+  },
+  {
+    "tara": "Irlanda",
+    "volum_mc": 1261.6084,
+    "rows": 23,
+    "din_depozit": 1261.6084,
+    "din_pp": null
+  },
+  {
+    "tara": "Guineea-Bissau",
+    "volum_mc": 323.9158,
+    "rows": 2,
+    "din_depozit": 323.9158,
+    "din_pp": null
+  },
+  {
+    "tara": "Nigeria",
+    "volum_mc": 890.4382,
+    "rows": 6,
+    "din_depozit": 890.4382,
+    "din_pp": null
+  },
+  {
+    "tara": "Portugalia",
+    "volum_mc": 217.4318,
+    "rows": 13,
+    "din_depozit": 217.4318,
+    "din_pp": null
+  },
+  {
+    "tara": "Croaţia",
+    "volum_mc": 1566.2997,
+    "rows": 71,
+    "din_depozit": 1566.2997,
+    "din_pp": null
+  },
+  {
+    "tara": "Emiratele Arabe Unite",
+    "volum_mc": 190373.6441,
+    "rows": 285,
+    "din_depozit": 190373.6441,
+    "din_pp": null
+  },
+  {
+    "tara": "China",
+    "volum_mc": 220869.0235,
+    "rows": 424,
+    "din_depozit": 220869.0235,
+    "din_pp": null
+  },
+  {
+    "tara": "Republica Moldova",
+    "volum_mc": 1968.0252,
+    "rows": 40,
+    "din_depozit": 1968.0252,
+    "din_pp": null
+  },
+  {
+    "tara": "Republica Coreea",
+    "volum_mc": 10434.8415,
+    "rows": 25,
+    "din_depozit": 10434.8415,
+    "din_pp": null
+  },
+  {
+    "tara": "Letonia",
+    "volum_mc": 136.9841,
+    "rows": 10,
+    "din_depozit": 136.9841,
+    "din_pp": null
+  },
+  {
+    "tara": "Ungaria",
+    "volum_mc": 107057.7926,
+    "rows": 3094,
+    "din_depozit": 101612.2259,
+    "din_pp": 5445.5667
+  },
+  {
+    "tara": "Pakistan",
+    "volum_mc": 22137.8499,
+    "rows": 46,
+    "din_depozit": 22137.8499,
+    "din_pp": null
+  },
+  {
+    "tara": "Qatar",
+    "volum_mc": 14230.4183,
+    "rows": 49,
+    "din_depozit": 14230.4183,
+    "din_pp": null
+  },
+  {
+    "tara": "Polonia",
+    "volum_mc": 5091.429,
+    "rows": 190,
+    "din_depozit": 5016.6733,
+    "din_pp": 74.7557
+  },
+  {
+    "tara": "Danemarca",
+    "volum_mc": 5823.1387,
+    "rows": 124,
+    "din_depozit": 5821.7469,
+    "din_pp": 1.3918
+  },
+  {
+    "tara": "Austria",
+    "volum_mc": 40265.7664,
+    "rows": 421,
+    "din_depozit": 40261.5008,
+    "din_pp": 4.2656
+  },
+  {
+    "tara": "Australia",
+    "volum_mc": 43.7691,
+    "rows": 3,
+    "din_depozit": 43.7691,
+    "din_pp": null
+  },
+  {
+    "tara": "Luxemburg",
+    "volum_mc": 202.9124,
+    "rows": 10,
+    "din_depozit": 202.9124,
+    "din_pp": null
+  },
+  {
+    "tara": "Brazilia",
+    "volum_mc": 409.4756,
+    "rows": 6,
+    "din_depozit": 409.4756,
+    "din_pp": null
+  },
+  {
+    "tara": "Japonia",
+    "volum_mc": 145714.4674,
+    "rows": 49,
+    "din_depozit": 145714.4674,
+    "din_pp": null
+  },
+  {
+    "tara": "Côte d’Ivoire",
+    "volum_mc": 47.1,
+    "rows": 1,
+    "din_depozit": 47.1,
+    "din_pp": null
+  },
+  {
+    "tara": "Angola",
+    "volum_mc": 3.4692,
+    "rows": 2,
+    "din_depozit": 3.4692,
+    "din_pp": null
+  },
+  {
+    "tara": "Noua Zeelandă",
+    "volum_mc": 300.9606,
+    "rows": 9,
+    "din_depozit": 300.9606,
+    "din_pp": null
+  },
+  {
+    "tara": "Bahrain",
+    "volum_mc": 16946.6163,
+    "rows": 59,
+    "din_depozit": 16946.6163,
+    "din_pp": null
+  },
+  {
+    "tara": "Statele Unite",
+    "volum_mc": 106599.1614,
+    "rows": 113,
+    "din_depozit": 106599.1614,
+    "din_pp": null
+  },
+  {
+    "tara": "Grecia",
+    "volum_mc": 25038.6332,
+    "rows": 352,
+    "din_depozit": 25022.4844,
+    "din_pp": 16.1488
+  },
+  {
+    "tara": "Bulgaria",
+    "volum_mc": 88622.3209,
+    "rows": 786,
+    "din_depozit": 68610.3472,
+    "din_pp": 20011.9737
+  },
+  {
+    "tara": "Kuweit",
+    "volum_mc": 30947.8932,
+    "rows": 51,
+    "din_depozit": 30947.8932,
+    "din_pp": null
+  },
+  {
+    "tara": "Mexic",
+    "volum_mc": 1495.3574,
+    "rows": 18,
+    "din_depozit": 1495.3574,
+    "din_pp": null
+  },
+  {
+    "tara": "Tunisia",
+    "volum_mc": 2290.5854,
+    "rows": 21,
+    "din_depozit": 2290.5854,
+    "din_pp": null
+  },
+  {
+    "tara": "Sudan",
+    "volum_mc": 208.8634,
+    "rows": 2,
+    "din_depozit": 208.8634,
+    "din_pp": null
+  },
+  {
+    "tara": "Malaezia",
+    "volum_mc": 1594.5287,
+    "rows": 15,
+    "din_depozit": 1594.5287,
+    "din_pp": null
+  },
+  {
+    "tara": "Spania",
+    "volum_mc": 3846.2795,
+    "rows": 191,
+    "din_depozit": 3846.2795,
+    "din_pp": null
+  },
+  {
+    "tara": "Indonezia",
+    "volum_mc": 379.1521,
+    "rows": 9,
+    "din_depozit": 379.1521,
+    "din_pp": null
+  },
+  {
+    "tara": "Georgia",
+    "volum_mc": 9.55,
+    "rows": 8,
+    "din_depozit": 9.55,
+    "din_pp": null
+  },
+  {
+    "tara": "Macedonia de Nord",
+    "volum_mc": 194.555,
+    "rows": 11,
+    "din_depozit": 194.555,
+    "din_pp": null
+  },
+  {
+    "tara": "Maroc",
+    "volum_mc": 22112.081,
+    "rows": 105,
+    "din_depozit": 22112.081,
+    "din_pp": null
+  },
+  {
+    "tara": "Elveţia",
+    "volum_mc": 98.9134,
+    "rows": 10,
+    "din_depozit": 98.9134,
+    "din_pp": null
+  },
+  {
+    "tara": "Serbia ",
+    "volum_mc": 2997.7317,
+    "rows": 99,
+    "din_depozit": 2997.7317,
+    "din_pp": null
+  },
+  {
+    "tara": "Taiwan",
+    "volum_mc": 11193.0976,
+    "rows": 36,
+    "din_depozit": 11193.0976,
+    "din_pp": null
+  },
+  {
+    "tara": "Suedia",
+    "volum_mc": 517.4547,
+    "rows": 21,
+    "din_depozit": 517.4547,
+    "din_pp": null
+  },
+  {
+    "tara": "Thailanda",
+    "volum_mc": 2356.7028,
+    "rows": 25,
+    "din_depozit": 2356.7028,
+    "din_pp": null
+  },
+  {
+    "tara": "Franţa",
+    "volum_mc": 8945.5283,
+    "rows": 410,
+    "din_depozit": 8945.5283,
+    "din_pp": null
+  },
+  {
+    "tara": "Libia",
+    "volum_mc": 711.6519,
+    "rows": 6,
+    "din_depozit": 711.6519,
+    "din_pp": null
+  },
+  {
+    "tara": "Republica Islamică Iran",
+    "volum_mc": 2513.837,
+    "rows": 27,
+    "din_depozit": 2513.837,
+    "din_pp": null
+  }
+]
