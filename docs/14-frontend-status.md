@@ -5,6 +5,36 @@
 > definesc direcția, vezi `12-frontend-architecture-proposal.md` și
 > `13-scrollytelling-research.md`.
 
+## Pas 4 — Actul 3 (RecirculareChart) + diagnostic dark mode cache (2026-05-28, sesiunea 4)
+
+**Dark mode — diagnostic + soluție**:
+- Sursa (`globals.css`) este corectă, conține `:root[data-theme="dark"]`.
+- Build-ul de producție (`npm run build`) conține și el ambele selectoare:
+  `:root{...}` + `:root[data-theme=dark]{...}` — verificat în CSS-ul compilat.
+- **Cauza vizuală**: Turbopack păstra în `.next/dev/` CSS-ul vechi cu
+  selector `.dark` (pre-fix). Soluție: `rm -rf .next` + restart `npm run dev`
+  + hard refresh în browser (Cmd+Shift+R).
+- Cache șters; build-ul nou e curat.
+
+**Actul 3 — RecirculareChart**:
+- Decizie: NU bare side-by-side standard „sortare/debitare/tocare" (prea
+  BI-like, per feedback utilizator).
+- În schimb: vizual **narativ-didactic** care confruntă autorizatul
+  (referință) cu suma operațiunilor (>100%), apoi defalcare ca minimal
+  rows + un quote editorial.
+- Stack: pure Tailwind + divs (fără Recharts) — control complet pe layout
+  editorial. Tranziție `width` 700ms pe bare.
+- Valori hardcodate din `docs/09-insights.md` (verificate, fixe) — nu
+  justifică încă view DB dedicat.
+- Quote editorial cu bordură accent stânga: „Cifrele s-ar însuma doar
+  dacă lemnul s-ar înmulți."
+
+**Actul 3 text refinat** — introduce vizualul, explică cei 12% ca
+combinație de „dubla contabilizare" + fragmentare reală în byproducts.
+
+**Verificări**:
+- ✅ `npm run build` — compilat în 0.3s, ruta `/` prerendered static.
+
 ## Pas 3 — fix dark mode + harta județe (Actul 2) (2026-05-28, sesiunea 3)
 
 **Dark mode FIX**:

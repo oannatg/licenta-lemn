@@ -129,17 +129,31 @@ export default function Home() {
                   Același buștean, numărat de mai multe ori
                 </h2>
                 <p className="text-lg leading-[1.75] text-foreground mb-6">
-                  Lemnul ajunge la depozit. Apoi e sortat. Apoi e debitat.
-                  Apoi ajunge produs finit — sau byproduct: rumeguș,
-                  lăturoaie, tocătură.
+                  Un buștean ajunge la depozit. E sortat — adică cântărit
+                  și clasificat. Apoi e debitat — tăiat în cherestea. Apoi
+                  resturile sunt tocate. Trei operațiuni distincte, pe
+                  aceeași materie.
                 </p>
                 <p className="text-lg leading-[1.75] text-muted mb-6">
-                  Cifra „transformat depozit" — 20,8 milioane m³ — depășește
-                  volumul autorizat. Nu e o eroare. E același lemn,
-                  contabilizat de fiecare dată când trece printr-o operațiune.
+                  În registrele SUMAL, fiecare operațiune înregistrează un
+                  volum. Le adunăm —{" "}
+                  <span className="text-accent font-medium">20,8 milioane m³</span>
+                  . Adică{" "}
+                  <span className="text-accent font-medium">112%</span> din
+                  volumul autorizat național.
                 </p>
-                <p className="text-base text-subtle italic">
-                  [grafic în construcție: operațiuni depozit + byproducts]
+                <p className="text-lg leading-[1.75] text-muted mb-6">
+                  Cifra pare contradictorie. Nu este. Lemnul nu s-a înmulțit
+                  între autorizare și depozit. A trecut, doar, prin trei
+                  evidențe operaționale — și sistemul l-a numărat de trei ori.
+                </p>
+                <p className="text-lg leading-[1.75] text-muted">
+                  Lateral apare și partea fizică a transformării: din fiecare
+                  buștean rezultă cherestea — și byproducts. Rumeguș,
+                  lăturoaie, resturi de lemn, tocătură. Materia nu dispare;
+                  doar se fragmentează în categorii cu valori diferite. O
+                  parte din cei 12% care „depășesc" autorizatul reflectă
+                  această fragmentare reală — restul, doar dubla contabilizare.
                 </p>
               </ScrollSection>
 

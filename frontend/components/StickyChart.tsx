@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { BalantaChart } from "./charts/BalantaChart";
 import { JudetMap } from "./charts/JudetMap";
+import { RecirculareChart } from "./charts/RecirculareChart";
 import { getAutorizatJudet, getBalanta } from "@/lib/data";
 import type { AutorizatJudet, EtapaBalanta } from "@/lib/data/types";
 
@@ -36,6 +37,11 @@ export function StickyChart({ activeId }: { activeId: string }) {
       id: "judete",
       show: activeId === "act-2",
       node: autorizatJudet.length > 0 ? <JudetMap data={autorizatJudet} /> : null,
+    },
+    {
+      id: "recirculare",
+      show: activeId === "act-3",
+      node: <RecirculareChart />,
     },
   ];
   const showPlaceholder = !layers.some((l) => l.show);
