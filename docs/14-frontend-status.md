@@ -5,6 +5,45 @@
 > definesc direcția, vezi `12-frontend-architecture-proposal.md` și
 > `13-scrollytelling-research.md`.
 
+## Pas 2 — dark mode + LeftRail + primul grafic real (2026-05-28, sesiunea 2)
+
+**Adăugat**:
+- ✅ **Dark mode** prin `next-themes` (`attribute="class"`, default = `system`).
+  Tokens pentru dark sunt warm (stone-900 NU pur negru). Tranziție 220ms pe
+  body bg + text.
+- ✅ **`app/providers.tsx`** — client wrapper pentru `ThemeProvider`;
+  `suppressHydrationWarning` pe `<html>`.
+- ✅ **`components/LeftRail.tsx`** — coloană fixă stânga (64px), subtilă:
+  brand „BL" sus + dot-uri minimaliste pentru 7 secțiuni (cu tooltip pe hover)
+  + theme toggle jos. **Înlocuiește header-ul top** și rezolvă problema de
+  alignment între text și chart container.
+- ✅ **`components/charts/BalantaChart.tsx`** — **primul grafic real**:
+  bare orizontale (Recharts), 8 etape narative (selecție, nu toate 17), %
+  din autorizat. Autorizat highlighted în accent. Label `%` la dreapta
+  barei, notă sub grafic despre etapele >100%.
+- ✅ **`StickyChart` cross-fade** — switch între `BalantaChart` (la Actul 1)
+  și placeholder (restul) cu `fade-layer` opacity transition 500ms.
+- ✅ **Micro-interactions**: secțiunile inactive se dim la `opacity: 0.55`
+  (transition 350ms linear, fără easing flashy). Respectă `prefers-reduced-motion`.
+- ✅ **Actul 1 text refinat** — în loc de „placeholder grafic", text care
+  introduce graficul din dreapta și explică narativ cifrele cheie (96.9%,
+  „transformat depozit" > 100%, contexte non-cumulative).
+- ✅ **Cleanup** — fișiere `package.json`/`package-lock.json` la rădăcina
+  repo-ului eliminate (artefact accidental de la un npm install greșit
+  poziționat).
+
+**Verificări**:
+- ✅ `npm run build` — compilat în 2.0s, fără warnings, ruta `/` prerendered.
+- ✅ TypeScript strict trece (după upgrade `next-themes@0.4.6` care fixează
+  tipuri pentru React 19).
+
+**Filosofie aplicată din feedback**:
+- Editorial > dashboard ✓ — LeftRail subtil, nu sidebar BI.
+- Micro-interactions calme ✓ — fade liniar, nu parallax/Apple landing.
+- Dark mode warm, NU pur negru ✓ — citit Lora serif e plăcut pe stone-900.
+- Geometrie text ↔ chart coerentă ✓ — totul curge într-un singur container
+  după left rail.
+
 ## Stare curentă (pas 1 — scaffold + schelet narativ)
 
 **Ce e gata și verificat**:
@@ -91,10 +130,13 @@ npm run dev                  # http://localhost:3000
   grafice**, sau o iterație după primul grafic real? De decis după ce vezi
   scheletul.
 
-## Pași următori propuși
+## Pași următori propuși (după pas 2)
 
-1. **Tu rulezi `npm run dev`** și vezi scheletul → feedback pe ritm, text, layout.
-2. **Pacing pass** pe text — ajustăm narațiunea înainte de grafice.
-3. **Primul grafic real**: balanța națională (Actul 1) — bare orizontale cu % din autorizat.
-4. **Al doilea grafic**: harta județe (Actul 2) — alegem librărie / topojson.
-5. ... iterativ pe restul actelor.
+1. **Tu rulezi `npm run dev`** și vezi noul layout (rail + chart Actul 1 + dark mode).
+2. **Feedback** pe: dark mode (tokens), LeftRail (subtil?), BalantaChart (claritate, etichete), micro-interactions (fade prea agresiv? prea subtil?).
+3. **Al doilea grafic** — propun **harta județe (Actul 2)**. Decidem librărie:
+   - `react-simple-maps` (declarativ, dar peer deps cu React 19 incertain)
+   - SVG direct cu `topojson-client` + `d3-geo` (mai control, fără peer deps)
+4. **Apoi iterativ**: Actul 3 (transformare/byproducts), 4 (anomalii — momentul deciziei Sankey), 5 (export/import/firme).
+5. **Pacing pass** după ce avem 3-4 acte cu grafice — citim cap-coadă, ajustăm ritmul.
+6. **Mobile** — versiune simplificată (ultim).
