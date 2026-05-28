@@ -113,8 +113,10 @@ export default function Home() {
                   București expediază 6% din ce autorizează — primește lemn
                   din altă parte.
                 </p>
-                <p className="text-base text-subtle italic">
-                  [grafic în construcție: hartă choropleth + coverage top/bottom]
+                <p className="text-lg leading-[1.75] text-muted">
+                  Pasează peste harta din dreapta pentru cifrele exacte per
+                  județ. Geografia spune ceva interesant: lemnul vine, în
+                  cea mai mare parte, din arcul carpatic și Bucovina.
                 </p>
               </ScrollSection>
 

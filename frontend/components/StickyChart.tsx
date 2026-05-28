@@ -2,43 +2,61 @@
 
 import { useEffect, useState } from "react";
 import { BalantaChart } from "./charts/BalantaChart";
-import { getBalanta } from "@/lib/data";
-import type { EtapaBalanta } from "@/lib/data/types";
+import { JudetMap } from "./charts/JudetMap";
+import { getAutorizatJudet, getBalanta } from "@/lib/data";
+import type { AutorizatJudet, EtapaBalanta } from "@/lib/data/types";
 
 /**
  * Sticky chart — coloana din dreapta a scrollytelling-ului.
  *
- * Switch-uiește între componente bazat pe `activeId`. Tranziția între ele
- * e un fade liniar (vezi globals.css `.fade-layer`).
+ * Switch-uiește între componente bazat pe `activeId`, cu cross-fade liniar
+ * (vezi `.fade-layer` în globals.css).
  *
- * Pe măsură ce adăugăm chart-uri pentru celelalte acte, le mapăm aici.
+ * Pe măsură ce adăugăm chart-uri pentru celelalte acte, le includem în
+ * lista `LAYERS` de mai jos.
  */
 export function StickyChart({ activeId }: { activeId: string }) {
   const [balanta, setBalanta] = useState<EtapaBalanta[]>([]);
+  const [autorizatJudet, setAutorizatJudet] = useState<AutorizatJudet[]>([]);
 
   useEffect(() => {
     getBalanta().then(setBalanta);
+    getAutorizatJudet().then(setAutorizatJudet);
   }, []);
 
-  const showBalanta = activeId === "act-1";
-  const showPlaceholder = !showBalanta;
+  // Mapare secțiune → component. Toate layer-ele sunt mereu randate cu
+  // opacity 0 → cross-fade ușor fără re-mount.
+  const layers: Array<{ id: string; show: boolean; node: React.ReactNode }> = [
+    {
+      id: "balanta",
+      show: activeId === "act-1",
+      node: balanta.length > 0 ? <BalantaChart data={balanta} /> : null,
+    },
+    {
+      id: "judete",
+      show: activeId === "act-2",
+      node: autorizatJudet.length > 0 ? <JudetMap data={autorizatJudet} /> : null,
+    },
+  ];
+  const showPlaceholder = !layers.some((l) => l.show);
 
   return (
     <div className="sticky top-0 h-screen flex items-center py-4">
       <div className="relative w-full h-[88vh] rounded-lg border border-rule bg-surface overflow-hidden">
-        {/* Layer: BalantaChart (Actul 1) */}
-        <div
-          className="absolute inset-0 fade-layer"
-          style={{
-            opacity: showBalanta ? 1 : 0,
-            pointerEvents: showBalanta ? "auto" : "none",
-          }}
-          aria-hidden={!showBalanta}
-        >
-          {balanta.length > 0 && <BalantaChart data={balanta} />}
-        </div>
+        {layers.map((l) => (
+          <div
+            key={l.id}
+            className="absolute inset-0 fade-layer"
+            style={{
+              opacity: l.show ? 1 : 0,
+              pointerEvents: l.show ? "auto" : "none",
+            }}
+            aria-hidden={!l.show}
+          >
+            {l.node}
+          </div>
+        ))}
 
-        {/* Layer: Placeholder (pentru sec țiunile fără chart încă) */}
         <div
           className="absolute inset-0 fade-layer flex items-center justify-center"
           style={{

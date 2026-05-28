@@ -5,6 +5,40 @@
 > definesc direcția, vezi `12-frontend-architecture-proposal.md` și
 > `13-scrollytelling-research.md`.
 
+## Pas 3 — fix dark mode + harta județe (Actul 2) (2026-05-28, sesiunea 3)
+
+**Dark mode FIX**:
+- Switch `attribute="class"` → `attribute="data-theme"` în providers.tsx.
+  Motivație: cu `class="dark"` selectorul `.dark { --background: ... }` avea
+  specificitate egală cu `:root`, fragil în cascade. Cu `data-theme="dark"`
+  folosim `:root[data-theme="dark"]` care are specificitate clar mai mare.
+- Eliminat `@custom-variant dark` (nu folosim `dark:` utilities, doar CSS
+  vars switch via selector).
+- Adăugat `enableColorScheme` — setează `color-scheme: dark|light` pentru
+  scrollbar/form-controls native.
+
+**Verificare pentru utilizator**: deschide DevTools, inspectează `<html>`.
+Click pe ☾/☀ trebuie să schimbe `data-theme="light"` ↔ `"dark"`. Background +
+text + accent + chart-uri se actualizează imediat.
+
+**Actul 2 — harta județelor**:
+- ✅ `lib/geo/romania-counties.topo.json` (56 KB, 42 features) — sursă
+  open-source (looker_map_layers).
+- ✅ `components/charts/JudetMap.tsx` — SVG direct cu `d3-geo` (geoMercator
+  + geoPath) + `topojson-client`. **NU** react-simple-maps (peer-deps fragile
+  cu React 19).
+- ✅ Choropleth: fill = `var(--accent)` cu opacity proporțională cu volumul
+  (0.12 → 0.95). Adaptiv la dark mode (accent switches culoarea automat).
+- ✅ Hover: outline mai gros + panel detail jos cu nume + m³ + % național.
+- ✅ Normalizare nume DB ↔ TopoJSON: uppercase + map special pentru
+  `Bucharest → BUCUREȘTI`.
+- ✅ `StickyChart` refactorizat ca listă de layer-e: ușor de extins pentru
+  Acturile 3-5.
+- ✅ Actul 2 text refinat — invită cititorul la harta din dreapta.
+
+**Verificări**:
+- ✅ `npm run build` — compilat în 1.9s, ruta `/` prerendered static.
+
 ## Pas 2 — dark mode + LeftRail + primul grafic real (2026-05-28, sesiunea 2)
 
 **Adăugat**:
