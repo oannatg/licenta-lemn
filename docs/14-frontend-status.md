@@ -5,6 +5,21 @@
 > definesc direcția, vezi `12-frontend-architecture-proposal.md` și
 > `13-scrollytelling-research.md`.
 
+## Pas 6 — PrologCard (visual prolog) (2026-05-28, sesiunea 6)
+
+Completare: prologul nu avea layer dedicat în StickyChart, cădea pe
+placeholder. Adăugat **`PrologCard`**:
+- Număr-erou: `18,5` `mil. m³` în Lora 5.5rem, foarte tipografic.
+- Detaliu sub: caption explicativ + 3 stats compacte (județe, fișiere, tabele).
+- Table of contents: **5 acte** cu numerotare, titlu scurt, notă în italic.
+- Closing: invitație la derulare („Graficul se schimbă pe măsură ce treci de
+  fiecare secțiune").
+- Ton: editorial-analitic, sobru, NU dramatic. Setează miza fără hype.
+
+StickyChart are acum **7 layer-e**: prolog + balanta + judete + recirculare
++ natura + commert + epilog. Placeholder-ul nu mai se mai afișează în
+parcurs normal.
+
 ## Pas 5 — Acte 4, 5 și Epilog (experiență end-to-end) (2026-05-28, sesiunea 5)
 
 Toate actele și epilog-ul au acum vizualuri reale. Following user feedback:

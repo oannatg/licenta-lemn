@@ -6,6 +6,7 @@ import { CommertChart } from "./charts/CommertChart";
 import { EpilogCard } from "./charts/EpilogCard";
 import { JudetMap } from "./charts/JudetMap";
 import { NaturaProdusChart } from "./charts/NaturaProdusChart";
+import { PrologCard } from "./charts/PrologCard";
 import { RecirculareChart } from "./charts/RecirculareChart";
 import { getAutorizatJudet, getBalanta } from "@/lib/data";
 import type { AutorizatJudet, EtapaBalanta } from "@/lib/data/types";
@@ -31,6 +32,11 @@ export function StickyChart({ activeId }: { activeId: string }) {
   // Mapare secțiune → component. Toate layer-ele sunt mereu randate cu
   // opacity 0 → cross-fade ușor fără re-mount.
   const layers: Array<{ id: string; show: boolean; node: React.ReactNode }> = [
+    {
+      id: "prolog",
+      show: activeId === "prolog",
+      node: <PrologCard />,
+    },
     {
       id: "balanta",
       show: activeId === "act-1",
