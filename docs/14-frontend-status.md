@@ -5,6 +5,50 @@
 > definesc direcția, vezi `12-frontend-architecture-proposal.md` și
 > `13-scrollytelling-research.md`.
 
+## Pas 5 — Acte 4, 5 și Epilog (experiență end-to-end) (2026-05-28, sesiunea 5)
+
+Toate actele și epilog-ul au acum vizualuri reale. Following user feedback:
+- ton mai calm/analitic, mai puțin „investigație editorială";
+- direcție spre **platformă modernă de analiză** (subtil, integrat, evolvabil
+  spre exploration/dashboard).
+
+**Actul 4 — NaturaProdusChart**:
+- Două panouri: bare orizontale pentru NATURA PRODUS (top 6 + „Alte"),
+  cu „Produse accidentale" evidențiate în accent. Sub: strip sezonalitate
+  (12 mini-bare) pentru accidentale.
+- Pure Tailwind + divs. Date din `v_natura_produs` + `v_autorizat_lunar`.
+- Text refinat — tonul „interpretare", nu „investigare de erori":
+  - accidentalele = stare reală a pădurilor, sezonalitate justificată
+  - 3 fișiere expediere = proiecții diferite ale acelorași tranzacții
+  - gap 3,1% = parte din interpretare, nu obstacol
+
+**Actul 5 — CommertChart**:
+- Două panouri: top 6 țări export + top 6 țări import (bare orizontale
+  cu volum + %). Footer cu 2 KPIs: FSC 32,5% + concentrare 50%/2 firme.
+- Date din `v_export_tara` + `v_import_tara`.
+- Tonal: rezumă, nu dramatizează.
+
+**Epilog — EpilogCard**:
+- NU un chart — un panou „carte de sfârșit" cu cifrele cheie ale poveștii
+  (5 numere: autorizat, coverage, județe, tabele, insighturi) și 4
+  deschideri rămase (open threads).
+- Sobru, tipografic. Sumarul experienței.
+
+**Subtitul Actului 4** schimbat din `text-accent` în `text-subtle` —
+consistent cu restul (înainte era „evidențiat" ca să marcheze cheia
+narativă; acum tonul e nivelat).
+
+**StickyChart** are acum 6 layer-e: balanta (1) + judete (2) + recirculare
+(3) + natura (4) + commert (5) + epilog. Cross-fade între toate.
+
+**Verificări**:
+- ✅ `npm run build` — compilat în 0.3s, ruta `/` prerendered static.
+
+**Următorii pași propuși**:
+- Pacing pass — citim povestea cap-coadă, ajustăm ritm, tranziții, lungimi.
+- UX/UI pass — consistență vizuală globală, naming, microcopy.
+- Mobile (versiune simplificată) — ultim.
+
 ## Pas 4 — Actul 3 (RecirculareChart) + diagnostic dark mode cache (2026-05-28, sesiunea 4)
 
 **Dark mode — diagnostic + soluție**:

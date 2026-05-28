@@ -2,7 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { BalantaChart } from "./charts/BalantaChart";
+import { CommertChart } from "./charts/CommertChart";
+import { EpilogCard } from "./charts/EpilogCard";
 import { JudetMap } from "./charts/JudetMap";
+import { NaturaProdusChart } from "./charts/NaturaProdusChart";
 import { RecirculareChart } from "./charts/RecirculareChart";
 import { getAutorizatJudet, getBalanta } from "@/lib/data";
 import type { AutorizatJudet, EtapaBalanta } from "@/lib/data/types";
@@ -42,6 +45,21 @@ export function StickyChart({ activeId }: { activeId: string }) {
       id: "recirculare",
       show: activeId === "act-3",
       node: <RecirculareChart />,
+    },
+    {
+      id: "natura",
+      show: activeId === "act-4",
+      node: <NaturaProdusChart />,
+    },
+    {
+      id: "commert",
+      show: activeId === "act-5",
+      node: <CommertChart />,
+    },
+    {
+      id: "epilog",
+      show: activeId === "epilog",
+      node: <EpilogCard />,
     },
   ];
   const showPlaceholder = !layers.some((l) => l.show);

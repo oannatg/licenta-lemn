@@ -157,31 +157,43 @@ export default function Home() {
                 </p>
               </ScrollSection>
 
-              {/* ------------------- ACT 4 (cheie) ------------------- */}
+              {/* ------------------- ACT 4 ------------------- */}
               <ScrollSection id="act-4" onEnter={setActiveId}>
-                <p className="font-sans text-[11px] uppercase tracking-[0.22em] text-accent mb-6">
-                  Actul 4 · Anomalii, calamități și limitări
+                <p className="font-sans text-[11px] uppercase tracking-[0.22em] text-subtle mb-6">
+                  Actul 4 · Interpretarea datelor
                 </p>
                 <h2 className="font-serif text-3xl md:text-4xl leading-[1.15] tracking-tight mb-8 text-balance">
-                  Ce ascund cifrele curate
+                  Complexitate și transparență
                 </h2>
                 <p className="text-lg leading-[1.75] text-foreground mb-6">
-                  Aici se simte miezul. 28% din volumul autorizat în 2024 vine
-                  din <strong>produse accidentale</strong> — calamități,
-                  doborâturi de vânt, boli. Nu exploatare planificată.
+                  În 2024,{" "}
+                  <span className="text-accent font-medium">28,4%</span> din
+                  volumul autorizat național a fost încadrat la categoria
+                  „Produse accidentale" — un termen administrativ pentru
+                  exploatări neplanificate: doborâturi de vânt, atacuri de
+                  gândaci, intervenții sanitare.
                 </p>
                 <p className="text-lg leading-[1.75] text-muted mb-6">
-                  Trei fișiere de expediere par să descrie trei trasee
-                  diferite. Aceleași evenimente, trei agregări. Sankey-ul
-                  oficial le netezește pentru a putea desena diagrama.
+                  Este a doua categorie ca volum, după „Principale codru", și
+                  are caracter sezonier: vârf în lunile de vară-toamnă, când
+                  furtunile și presiunile fitosanitare sunt mai intense.
+                  Cifra reflectă starea reală a pădurilor, nu o anomalie de
+                  raportare.
                 </p>
                 <p className="text-lg leading-[1.75] text-muted mb-6">
-                  Datele SUMAL au și fluxuri inverse: cherestea care devine,
-                  în înregistrare, lemn rotund. Sunt erori de operare
-                  corectate ulterior — adesea în alt interval calendaristic.
+                  Datele SUMAL conțin uneori mai multe perspective asupra
+                  acelorași evenimente. Trei fișiere de expediere — APV→PF-PJ,
+                  APV→Depozit, APV→PP→Depozit — pot să difere prin nivelul
+                  de agregare, dar descriu, în esență, același set de
+                  tranzacții logistice. Pentru o balanță națională, alegem o
+                  singură proiecție, pentru a evita dubla contabilizare.
                 </p>
-                <p className="text-base text-subtle italic">
-                  [grafic în construcție: produse accidentale + sezonalitate]
+                <p className="text-lg leading-[1.75] text-muted">
+                  Apar și diferențe minore între totaluri — gap-ul de 3,1%
+                  dintre autorizat și expediat reflectă autorizări nefolosite
+                  în 2024, înregistrări introduse după export sau categorii
+                  excluse din anumite raportări. Aceste detalii nu sunt
+                  obstacole. Sunt parte din interpretare.
                 </p>
               </ScrollSection>
 
