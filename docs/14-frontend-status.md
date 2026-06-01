@@ -5,6 +5,24 @@
 > definesc direcția, vezi `12-frontend-architecture-proposal.md` și
 > `13-scrollytelling-research.md`.
 
+## Pas 7 — Switch font la Inter + un singur font global (2026-06-01)
+
+User feedback: Lora arăta „de ziar/revistă". Vrea ceva mai simplu.
+
+**Schimbat**:
+- **Inter** ca singur font global (înainte: Lora pt narațiune + Inter pt date).
+- Variabila CSS unică `--font-app` (înainte: `--font-inter` + `--font-lora`).
+- `font-sans` și `font-serif` apointează amândouă la `var(--font-app)` —
+  clasele rămân funcționale (alias) pentru flexibilitate viitoare.
+- `body` cu fallback stack: `var(--font-app), -apple-system, ..., sans-serif`.
+
+**🔧 UNDE se modifică fontul pe viitor**:
+- Fișier: **`frontend/app/layout.tsx`** (linia ~10)
+- Block comment mare la început explică pas-cu-pas:
+  - cum se înlocuiește cu alt Google Font (Roboto, Manrope, IBM Plex etc.)
+  - cum se folosește **system stack** fără network
+  - ce NU trebuie schimbat (`variable: "--font-app"`)
+
 ## Pas 6 — PrologCard (visual prolog) (2026-05-28, sesiunea 6)
 
 Completare: prologul nu avea layer dedicat în StickyChart, cădea pe
