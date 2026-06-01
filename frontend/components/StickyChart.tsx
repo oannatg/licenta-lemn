@@ -34,37 +34,37 @@ export function StickyChart({ activeId }: { activeId: string }) {
   const layers: Array<{ id: string; show: boolean; node: React.ReactNode }> = [
     {
       id: "prolog",
-      show: activeId === "prolog",
+      show: activeId === "intro",
       node: <PrologCard />,
     },
     {
       id: "balanta",
-      show: activeId === "act-1",
+      show: activeId === "balanta",
       node: balanta.length > 0 ? <BalantaChart data={balanta} /> : null,
     },
     {
       id: "judete",
-      show: activeId === "act-2",
+      show: activeId === "geografie",
       node: autorizatJudet.length > 0 ? <JudetMap data={autorizatJudet} /> : null,
     },
     {
       id: "recirculare",
-      show: activeId === "act-3",
+      show: activeId === "transformare",
       node: <RecirculareChart />,
     },
     {
       id: "natura",
-      show: activeId === "act-4",
+      show: activeId === "interpretare",
       node: <NaturaProdusChart />,
     },
     {
       id: "commert",
-      show: activeId === "act-5",
+      show: activeId === "comert",
       node: <CommertChart />,
     },
     {
       id: "epilog",
-      show: activeId === "epilog",
+      show: activeId === "sinteza",
       node: <EpilogCard />,
     },
   ];

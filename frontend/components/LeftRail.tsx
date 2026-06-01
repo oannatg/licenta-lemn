@@ -2,85 +2,107 @@
 
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 
 /**
- * LeftRail — coloană subtilă de navigație + theme toggle.
+ * LeftRail — sidebar de navigație globală.
  *
- * Filosofie: prezent dar nu intrusiv. Înlocuiește header-ul top și rezolvă
- * problema de alignment (acum totul curge într-un singur container).
+ * Pivot 2026-06-01 (vezi docs/15-frontend-pivot-2026-06-01.md):
+ * de la indicator scroll-position cu dot-uri numerotate → la sidebar
+ * route-based cu text labels, în stil dashboard modern (Linear/Vercel/Stripe).
  *
- * Pentru moment: dot-uri minimaliste cu litera secțiunii. Pe hover va putea
- * dezvolta tooltip cu numele complet (iterare ulterioară).
+ * - lățime ~224px (era 64px) — labels vizibile, sub-text de context
+ * - activ derivat din `usePathname()`, NU din scroll
+ * - brand vizibil sus, theme toggle jos
  */
-const SECTIONS = [
-  { id: "prolog", label: "P", full: "Prolog" },
-  { id: "act-1", label: "1", full: "Actul 1" },
-  { id: "act-2", label: "2", full: "Actul 2" },
-  { id: "act-3", label: "3", full: "Actul 3" },
-  { id: "act-4", label: "4", full: "Actul 4" },
-  { id: "act-5", label: "5", full: "Actul 5" },
-  { id: "epilog", label: "E", full: "Epilog" },
+const SECTIONS: Array<{ href: string; label: string; hint: string }> = [
+  { href: "/", label: "Overview", hint: "rezumat narativ" },
+  { href: "/flux-tehnologic", label: "Flux tehnologic", hint: "etape de transformare" },
+  { href: "/fluxuri-geografice", label: "Fluxuri geografice", hint: "județe și mișcări" },
+  { href: "/tendinte", label: "Tendințe și evoluții", hint: "serii temporale" },
+  { href: "/metodologie", label: "Metodologie", hint: "pipeline și decizii" },
+  { href: "/despre-date", label: "Despre date", hint: "surse și limitări" },
 ];
 
-export function LeftRail({ activeId }: { activeId: string }) {
+export function LeftRail() {
   const { setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  const pathname = usePathname();
   useEffect(() => setMounted(true), []);
 
   return (
-    <nav
-      aria-label="Navigare narațiune"
-      className="fixed left-0 top-0 bottom-0 w-16 z-20 hidden md:flex flex-col items-center py-8 bg-background/70 backdrop-blur border-r border-rule"
+    <aside
+      aria-label="Navigație principală"
+      className="fixed left-0 top-0 bottom-0 w-56 z-20 hidden md:flex flex-col bg-background border-r border-rule"
     >
-      {/* Logo/brand mic */}
-      <a
-        href="#prolog"
-        className="font-sans text-[11px] font-semibold tracking-widest text-muted hover:text-foreground transition-colors"
-        aria-label="Sus"
-      >
-        BL
-      </a>
+      {/* Brand */}
+      <div className="px-5 py-6 border-b border-rule">
+        <Link href="/" className="block">
+          <div className="font-sans text-sm font-semibold tracking-tight text-foreground">
+            Balanța lemnului
+          </div>
+          <div className="font-sans text-[11px] text-subtle mt-0.5">
+            Date SUMAL · 2024
+          </div>
+        </Link>
+      </div>
 
-      {/* Navigare secțiuni */}
-      <ul className="flex-1 flex flex-col gap-2 items-center justify-center">
-        {SECTIONS.map((s) => {
-          const isActive = activeId === s.id;
-          return (
-            <li key={s.id}>
-              <a
-                href={`#${s.id}`}
-                title={s.full}
-                aria-current={isActive ? "true" : undefined}
-                className="group relative flex items-center justify-center w-8 h-8 rounded-full font-sans text-[11px] transition-all"
-                style={{
-                  color: isActive ? "var(--accent)" : "var(--subtle)",
-                  background: isActive ? "var(--accent-soft)" : "transparent",
-                }}
-              >
-                {s.label}
-                {/* Tooltip on hover (desktop) */}
-                <span className="pointer-events-none absolute left-full ml-3 px-2 py-1 rounded-sm bg-foreground text-background font-sans text-[10px] tracking-wide whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">
-                  {s.full}
-                </span>
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+      {/* Nav */}
+      <nav className="flex-1 overflow-y-auto py-3">
+        <ul className="space-y-0.5 px-2">
+          {SECTIONS.map((s) => {
+            const isActive = s.href === "/" ? pathname === "/" : pathname.startsWith(s.href);
+            return (
+              <li key={s.href}>
+                <Link
+                  href={s.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className="group block rounded-md px-3 py-2 transition-colors"
+                  style={{
+                    background: isActive ? "var(--accent-soft)" : "transparent",
+                  }}
+                >
+                  <div
+                    className="font-sans text-[13px] font-medium"
+                    style={{
+                      color: isActive ? "var(--accent)" : "var(--foreground)",
+                    }}
+                  >
+                    {s.label}
+                  </div>
+                  <div className="font-sans text-[10px] text-subtle group-hover:text-muted transition-colors">
+                    {s.hint}
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
 
       {/* Theme toggle */}
-      {mounted && (
-        <button
-          type="button"
-          aria-label={
-            resolvedTheme === "dark" ? "Activează modul luminos" : "Activează modul întunecat"
-          }
-          onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-          className="w-8 h-8 flex items-center justify-center rounded-full text-subtle hover:text-foreground hover:bg-rule transition-colors text-[14px]"
-        >
-          {resolvedTheme === "dark" ? "☀" : "☾"}
-        </button>
-      )}
-    </nav>
+      <div className="px-3 py-4 border-t border-rule">
+        {mounted && (
+          <button
+            type="button"
+            aria-label={
+              resolvedTheme === "dark"
+                ? "Activează modul luminos"
+                : "Activează modul întunecat"
+            }
+            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+            className="w-full flex items-center justify-between rounded-md px-3 py-2 hover:bg-rule transition-colors"
+          >
+            <span className="font-sans text-[11px] text-muted">
+              {resolvedTheme === "dark" ? "Mod întunecat" : "Mod luminos"}
+            </span>
+            <span className="text-subtle text-[14px]">
+              {resolvedTheme === "dark" ? "☀" : "☾"}
+            </span>
+          </button>
+        )}
+      </div>
+    </aside>
   );
 }

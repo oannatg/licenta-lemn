@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Roboto } from "next/font/google";
+import { LeftRail } from "@/components/LeftRail";
 import { Providers } from "./providers";
 import "./globals.css";
 
 // ═════════════════════════════════════════════════════════════════════
 // ⚙ FONT — modifică AICI ca să schimbi fontul în toată aplicația
 // ═════════════════════════════════════════════════════════════════════
-//
-// În acest moment folosim **Inter** (clean, sans-serif, neutru).
 //
 // ── ca să încerci un alt font Google Fonts ──────────────────────────
 // 1. Înlocuiește importul de mai sus, ex:
@@ -18,7 +17,7 @@ import "./globals.css";
 //      import { Public_Sans } from "next/font/google";
 //    (caută orice la fonts.google.com — numele e scris cu _ în loc de spațiu)
 //
-// 2. Înlocuiește apelul `Inter({...})` de mai jos cu numele ales.
+// 2. Înlocuiește apelul `Roboto({...})` de mai jos cu numele ales.
 //    Pentru fonturi cu greutăți (weights) multiple, adaugă `weight`:
 //      const appFont = Roboto({
 //        subsets: ["latin", "latin-ext"],
@@ -37,31 +36,35 @@ import "./globals.css";
 // trebuie schimbată și acolo. Mai simplu o lași `--font-app`.
 // ═════════════════════════════════════════════════════════════════════
 
-const appFont = Inter({
+const appFont = Roboto({
   subsets: ["latin", "latin-ext"],
   variable: "--font-app",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Balanța lemnului — o analiză narativă",
+  title: "Balanța lemnului · 2024",
   description:
-    "Fluxul lemnului în România 2024, reconstruit din date SUMAL. Transparent, cu inconsistențele lăsate la vedere.",
+    "Platformă de analiză a fluxurilor forestiere din România, pe baza datelor SUMAL 2024.",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    // suppressHydrationWarning — necesar pentru next-themes (atributul
-    // data-theme se aplică client-side; fără asta React urlă în consolă).
     <html
       lang="ro"
       suppressHydrationWarning
       className={`${appFont.variable} h-full antialiased`}
     >
       <body className="min-h-full">
-        <Providers>{children}</Providers>
+        <Providers>
+          {/* LeftRail global — apare pe toate rutele. */}
+          <LeftRail />
+          {/* Fiecare pagină se ocupă singură de `md:pl-56` (OverviewPage și
+              SectionShell o fac). */}
+          {children}
+        </Providers>
       </body>
     </html>
   );

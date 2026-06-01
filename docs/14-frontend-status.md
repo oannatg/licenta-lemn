@@ -1,5 +1,17 @@
 # 14 — Frontend status (living)
 
+> ⚠️ **PIVOT NOTICE (2026-06-01)** — direcția frontend a fost reașezată:
+> de la scrollytelling editorial ca identitate principală → spre **platformă
+> de analiză** cu 6 secțiuni top-level, în care scrollytelling-ul rămâne
+> doar ca Overview. Pașii 1–7 din acest doc reflectă **starea istorică**
+> (pre-pivot). Sunt păstrate ca discovery trail (cf.
+> [`10-reconciliation-audit.md`](10-reconciliation-audit.md) §C):
+> arhitectura tehnică, componentele de chart, sticky pattern, dark mode,
+> font Inter — TOATE sunt valide și reutilizate. Ce se schimbă: limbajul
+> teatral, navigația, layout-ul, densitatea. Vezi
+> [`15-frontend-pivot-2026-06-01.md`](15-frontend-pivot-2026-06-01.md)
+> pentru decizia completă.
+
 > **Doc viu**. Reflectă starea curentă a `frontend/` la **2026-05-28**.
 > Se actualizează la fiecare iterație importantă. Pentru deciziile care
 > definesc direcția, vezi `12-frontend-architecture-proposal.md` și
