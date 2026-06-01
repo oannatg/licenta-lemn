@@ -1,12 +1,14 @@
 /**
  * Iconițe inline (stil Lucide minimalist).
  *
- * Toate folosesc stroke="currentColor" → preiau culoarea de la parent.
- * Asta menține consistența: aceeași grosime de linie, aceeași paletă,
- * aceeași senzație vizuală în întreaga aplicație.
+ * Toate folosesc:
+ *  - același viewBox (24×24)
+ *  - același stroke width (1.5)
+ *  - același default size (18)
+ *  - stroke="currentColor" → preiau culoarea de la parent
  *
- * NU folosim librărie (lucide-react etc.) — economisim dependențe și
- * controlăm exact ce randăm.
+ * Așa rămân vizual coerente: aceeași grosime de linie pe ecran, aceeași
+ * familie. NU folosim librărie (zero dependențe).
  */
 
 type IconProps = {
@@ -14,9 +16,10 @@ type IconProps = {
   size?: number;
 };
 
-const STROKE = 1.6;
+const STROKE = 1.5;
+const DEFAULT_SIZE = 18;
 
-export function TreeIcon({ className, size = 18 }: IconProps) {
+export function TreeIcon({ className, size = DEFAULT_SIZE }: IconProps) {
   return (
     <svg
       className={className}
@@ -35,7 +38,7 @@ export function TreeIcon({ className, size = 18 }: IconProps) {
   );
 }
 
-export function MoonIcon({ className, size = 16 }: IconProps) {
+export function MoonIcon({ className, size = DEFAULT_SIZE }: IconProps) {
   return (
     <svg
       className={className}
@@ -54,7 +57,7 @@ export function MoonIcon({ className, size = 16 }: IconProps) {
   );
 }
 
-export function SunIcon({ className, size = 16 }: IconProps) {
+export function SunIcon({ className, size = DEFAULT_SIZE }: IconProps) {
   return (
     <svg
       className={className}

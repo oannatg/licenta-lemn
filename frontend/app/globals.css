@@ -1,40 +1,58 @@
 @import "tailwindcss";
 
-/* ---------------------------------------------------------------------
-   Design tokens — repoziționare 2026-06-01.
+/* ═══════════════════════════════════════════════════════════════════════
+   🎨 DESIGN TOKENS — toate culorile aplicației se modifică AICI
 
-   Paletă: neutral grays (NU stone warm). Dark mode aproape de ChatGPT
-   (neutral-900, contrast curat, fără tonuri maronii).
-   Accent: emerald discret (proiect despre păduri, dar nu „verde-pădure
-   agresiv" — un emerald clean, modern).
+   Trei tokens cheie pe care le-ai cere des să le ajustezi:
 
-   Dark mode: tot via `:root[data-theme="dark"]` (vezi providers.tsx).
-   --------------------------------------------------------------------- */
+     --brand   = verdele copacului-logo din sidebar
+     --accent  = culoarea evidențierilor și a graficelor
+     --background / --foreground / --rule = paletă neutrală
 
+   Light și dark mode au seturi separate. next-themes pune
+   `data-theme="dark"` pe <html> → :root[data-theme="dark"] preia.
+
+   Dark mode 2026-06-01: rescris să fie aproape de ChatGPT —
+   gri foarte închis, surface puțin mai deschis pentru card-uri,
+   fără tonuri maro/sepia.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ─── LIGHT MODE ─────────────────────────────────────────────────────── */
 :root {
-  /* Light mode — neutral grays + emerald accent */
   --background: #ffffff;
-  --foreground: #171717;       /* neutral-900 */
-  --muted:      #525252;       /* neutral-600 */
-  --subtle:     #a3a3a3;       /* neutral-400 */
+  --foreground: #171717;       /* neutral-900 — text principal */
+  --muted:      #525252;       /* neutral-600 — text secundar */
+  --subtle:     #a3a3a3;       /* neutral-400 — text terțiar */
   --rule:       #e5e5e5;       /* neutral-200 — borduri, active bg */
   --hover:      #f5f5f5;       /* neutral-100 — hover bg */
   --surface:    #fafafa;       /* neutral-50 — chart cards */
-  --accent:     #047857;       /* emerald-700 — modern, discret */
+  --rail-bg:    #fafafa;       /* sidebar bg — subtil off-white */
+
+  /* 🌳 brand = verde închis discret (copac-logo). Ajustează nuanța aici: */
+  --brand:      #065f46;       /* emerald-800 — dark discrete green */
+
+  /* 🎨 accent = culoarea graficelor + bare + highlight. Ajustează aici: */
+  --accent:     #047857;       /* emerald-700 */
   --accent-soft: rgba(4, 120, 87, 0.08);
 }
 
+/* ─── DARK MODE — ChatGPT-like neutral, fără tonuri maro ─────────────── */
 :root[data-theme="dark"] {
-  /* Dark mode — neutral aproape de ChatGPT (#212121-ish) */
-  --background: #1a1a1a;
-  --foreground: #ededed;
-  --muted:      #a3a3a3;       /* neutral-400 */
-  --subtle:     #6b6b6b;
-  --rule:       #2a2a2a;       /* borduri + active bg */
-  --hover:      #232323;
-  --surface:    #222222;
-  --accent:     #34d399;       /* emerald-400 — luminos pe dark */
-  --accent-soft: rgba(52, 211, 153, 0.10);
+  --background: #212121;       /* ChatGPT-style body bg */
+  --foreground: #ececec;       /* text principal lizibil */
+  --muted:      #8d8d8d;       /* text secundar */
+  --subtle:     #5e5e5e;       /* text terțiar */
+  --rule:       #2e2e2e;       /* borduri foarte subtile */
+  --hover:      #2a2a2a;       /* hover bg subtil */
+  --surface:    #2a2a2a;       /* surface card-uri (puțin mai deschis) */
+  --rail-bg:    #171717;       /* sidebar mai întunecat decât body (ChatGPT) */
+
+  /* 🌳 brand pe dark — verde mai luminos, dar fără yellow undertone */
+  --brand:      #10b981;       /* emerald-500 — saturat, NU yellowish */
+
+  /* 🎨 accent pe dark */
+  --accent:     #10b981;       /* aceeași nuanță cu brand pentru consistență */
+  --accent-soft: rgba(16, 185, 129, 0.10);
 }
 
 @theme inline {
@@ -45,7 +63,9 @@
   --color-rule:       var(--rule);
   --color-hover:      var(--hover);
   --color-surface:    var(--surface);
+  --color-rail-bg:    var(--rail-bg);
   --color-accent:     var(--accent);
+  --color-brand:      var(--brand);
   --font-sans:  var(--font-app);
   --font-serif: var(--font-app);
 }

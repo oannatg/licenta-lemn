@@ -35,7 +35,7 @@ export function ScrollSection({
       ref={ref}
       id={id}
       data-step={inView ? "active" : "inactive"}
-      className="min-h-[50vh] py-12 first:pt-4 scroll-mt-8"
+      className="min-h-[60vh] py-10 first:pt-8 last:pb-4 scroll-mt-8"
     >
       {children}
     </section>

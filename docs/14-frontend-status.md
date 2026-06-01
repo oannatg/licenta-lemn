@@ -17,6 +17,59 @@
 > definesc direcția, vezi `12-frontend-architecture-proposal.md` și
 > `13-scrollytelling-research.md`.
 
+## Pas 9 — UI polish v2: brand color, ChatGPT dark, sticky structural (2026-06-01)
+
+User feedback iterativ: TreeIcon avea stroke vizual mai gros, dark mode încă
+părea maro, accentul portocaliu rămăsese în text (procente, volume), sticky
+chart cu spațiu mort, hero cu label inutil.
+
+**Schimbat**:
+
+🎨 **Tokens reorganizați în globals.css cu comentarii cheie**:
+- Adăugat `--brand` (verdele copacului-logo) — separat de `--accent`.
+  Comentariu prominent în CSS arată exact unde se ajustează nuanța.
+- Adăugat `--rail-bg` (sidebar bg) — în dark mode = `#171717`, mai întunecat
+  decât body `#212121` (stil ChatGPT two-tone).
+- Dark mode rescris la valori ChatGPT-validated:
+  bg `#212121`, surface `#2a2a2a`, rule `#2e2e2e`, fg `#ececec`,
+  muted `#8d8d8d`, accent+brand `#10b981` (emerald-500, fără tente yellow).
+
+🖼 **Icons uniformizate**:
+- Default size = 18, stroke = 1.5 pentru toate trei (Tree, Sun, Moon).
+- TreeIcon: `className="text-brand"` → preia automat `--brand` (verde).
+
+📑 **LeftRail**:
+- Theme toggle reinstaurate textele „Mod luminos / Mod întunecat" lângă
+  iconițe — clarificate intenția pentru utilizator.
+- Bg: `bg-rail-bg` (în dark = mai întunecat decât body, stil ChatGPT).
+
+📐 **Overview — hero curat**:
+- Dropped label „Overview · 2024" deasupra titlului. Pagina începe direct
+  cu hero-ul.
+- Footer mai mic (`py-5`, fără `mt-10`).
+
+🚫 **Eliminat `text-accent` din narațiune**:
+- Toate cifrele evidențiate (18,5 mil. m³, 96,9%, 112%, 28,4%, 40%, etc.)
+  acum folosesc `<strong className="font-semibold">` — culoare normală +
+  bold. NU mai apare portocaliu/verde în text.
+
+🔧 **Sticky chart restructurat** (per cauza structurală):
+- Era: `sticky top-4 items-start py-4 h-[calc(100vh-3rem)] max-h-[680px]`
+  → chart blocat sus, mult gol vizibil dedesubt.
+- Acum: `sticky top-0 h-screen items-center py-6` cu inner card
+  `h-full max-h-[760px]` → card centrat vertical în viewport. Pe ecrane
+  înalte, spațiul rămas e împărțit egal sus și jos (mai estetic).
+- ScrollSection: `min-h-[60vh] py-10 first:pt-8 last:pb-4` —
+  `last:pb-4` rezolvă spațiul gol la sfârșitul Overview-ului.
+
+**Verificat**:
+- ✅ `npm run build` (după `rm -rf .next`) — CSS-ul compilat conține
+  `:root[data-theme=dark]` cu valorile noi (bg #212121, accent #10b981).
+- ✅ 7 rute prerendered static.
+
+**Tip pt user** (dacă vede încă maro în dark mode): cache browser. Hard
+refresh după restart dev server (Cmd+Shift+R).
+
 ## Pas 8 — UI polish: paletă neutră + emerald + iconițe + densitate (2026-06-01)
 
 User feedback: aplicația arăta încă editorial-revistă în dark mode (tonuri
