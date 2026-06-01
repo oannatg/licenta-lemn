@@ -17,6 +17,55 @@
 > definesc direcția, vezi `12-frontend-architecture-proposal.md` și
 > `13-scrollytelling-research.md`.
 
+## Pas 8 — UI polish: paletă neutră + emerald + iconițe + densitate (2026-06-01)
+
+User feedback: aplicația arăta încă editorial-revistă în dark mode (tonuri
+maro), accent portocaliu nepotrivit, sidebar prea verbal, prea mult spațiu
+gol. Direcție către „produs software modern", nu „publicație editorială".
+
+**Schimbat**:
+
+🎨 **Paleta de culori — refăcută complet**:
+- Light: `neutral-*` (NU stone) — fără tentă caldă.
+  bg `#ffffff`, fg `neutral-900`, surface `neutral-50`, rule `neutral-200`.
+- Dark: aproape ChatGPT — `bg #1a1a1a`, fg `#ededed`, NU mai e maro.
+- **Accent emerald** (verde discret): light = `emerald-700 #047857`,
+  dark = `emerald-400 #34d399`. Înlocuiește amber.
+- Nou token `--hover` pentru stare hover sidebar (între transparent și rule).
+
+🖼 **Iconițe SVG inline** (`components/icons.tsx`):
+- `TreeIcon` — copac minimalist (logo).
+- `MoonIcon` / `SunIcon` — stil Lucide, stroke 1.6, currentColor.
+- Toate gri (preiau culoarea de la parent), consistente vizual. NU galben.
+
+📑 **LeftRail simplificat**:
+- Brand: copac SVG + „Balanța lemnului". Drop subtitle „Date SUMAL 2024".
+- Nav: doar nume de pagini (drop hint-uri sub).
+- Active state: `bg-rule` (gri închis) + `text-foreground`. NU accent.
+- Hover: `bg-hover` (gri foarte subtil) + transition la `text-foreground`.
+- Theme toggle: SVG icon centrat, gri, fără text label.
+
+📐 **Overview — hero centrat + densitate**:
+- Hero header centrat orizontal deasupra grilei scrollytelling (introducere
+  pentru Overview).
+- Drop secțiunea „intro" — rolul ei = hero static. Scrollytelling-ul
+  pornește direct cu „balanta".
+- Density tweaks:
+  - `ScrollSection`: `min-h-[50vh]` (era 80vh), `py-12` (era py-24).
+  - `StickyChart`: `h-[calc(100vh-3rem)] max-h-[680px]` (era h-[88vh]) —
+    chart-urile nu mai sunt artificial înalte.
+  - Text size scade subtil: body `text-[15px]` (era text-lg).
+  - Grid mai larg pentru chart: `1fr/1.5fr` (era 1fr/1.4fr).
+
+**Verificat**: `npm run build` OK, 7 rute prerendered static.
+
+**Ce NU am atins**:
+- Componentele chart (BalantaChart, JudetMap etc.) — folosesc deja
+  `var(--accent)`, vor prelua noul emerald automat. Padding intern lăsat
+  cum era; vom revedea după ce user-ul vede noua densitate.
+- PrologCard rămâne în StickyChart layers, dar nu se afișează (initial
+  activeId = "balanta", iar hero-ul preia rolul).
+
 ## Pas 7 — Switch font la Inter + un singur font global (2026-06-01)
 
 User feedback: Lora arăta „de ziar/revistă". Vrea ceva mai simplu.

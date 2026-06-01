@@ -71,8 +71,8 @@ export function StickyChart({ activeId }: { activeId: string }) {
   const showPlaceholder = !layers.some((l) => l.show);
 
   return (
-    <div className="sticky top-0 h-screen flex items-center py-4">
-      <div className="relative w-full h-[88vh] rounded-lg border border-rule bg-surface overflow-hidden">
+    <div className="sticky top-4 flex items-start py-4">
+      <div className="relative w-full h-[calc(100vh-3rem)] max-h-[680px] rounded-lg border border-rule bg-surface overflow-hidden">
         {layers.map((l) => (
           <div
             key={l.id}

@@ -4,25 +4,26 @@ import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { MoonIcon, SunIcon, TreeIcon } from "./icons";
 
 /**
  * LeftRail — sidebar de navigație globală.
  *
- * Pivot 2026-06-01 (vezi docs/15-frontend-pivot-2026-06-01.md):
- * de la indicator scroll-position cu dot-uri numerotate → la sidebar
- * route-based cu text labels, în stil dashboard modern (Linear/Vercel/Stripe).
- *
- * - lățime ~224px (era 64px) — labels vizibile, sub-text de context
- * - activ derivat din `usePathname()`, NU din scroll
- * - brand vizibil sus, theme toggle jos
+ * Polish 2026-06-01:
+ * - Doar nume de pagini (fără hint-uri sub).
+ * - Active state: bg gri (nu accent portocaliu). Text — foreground.
+ * - Hover: bg gri mai deschis (subtil).
+ * - Icon copac stânga la brand.
+ * - Icon-uri SVG gri pentru sun/moon (consistente cu copacul), NU galben.
+ * - Fără subtitle „Date SUMAL 2024".
  */
-const SECTIONS: Array<{ href: string; label: string; hint: string }> = [
-  { href: "/", label: "Overview", hint: "rezumat narativ" },
-  { href: "/flux-tehnologic", label: "Flux tehnologic", hint: "etape de transformare" },
-  { href: "/fluxuri-geografice", label: "Fluxuri geografice", hint: "județe și mișcări" },
-  { href: "/tendinte", label: "Tendințe și evoluții", hint: "serii temporale" },
-  { href: "/metodologie", label: "Metodologie", hint: "pipeline și decizii" },
-  { href: "/despre-date", label: "Despre date", hint: "surse și limitări" },
+const SECTIONS: Array<{ href: string; label: string }> = [
+  { href: "/", label: "Overview" },
+  { href: "/flux-tehnologic", label: "Flux tehnologic" },
+  { href: "/fluxuri-geografice", label: "Fluxuri geografice" },
+  { href: "/tendinte", label: "Tendințe și evoluții" },
+  { href: "/metodologie", label: "Metodologie" },
+  { href: "/despre-date", label: "Despre date" },
 ];
 
 export function LeftRail() {
@@ -37,14 +38,19 @@ export function LeftRail() {
       className="fixed left-0 top-0 bottom-0 w-56 z-20 hidden md:flex flex-col bg-background border-r border-rule"
     >
       {/* Brand */}
-      <div className="px-5 py-6 border-b border-rule">
-        <Link href="/" className="block">
-          <div className="font-sans text-sm font-semibold tracking-tight text-foreground">
+      <div className="px-5 py-5 border-b border-rule">
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 group"
+          aria-label="Acasă"
+        >
+          <TreeIcon
+            className="text-muted group-hover:text-foreground transition-colors"
+            size={20}
+          />
+          <span className="font-sans text-[15px] font-medium tracking-tight text-foreground">
             Balanța lemnului
-          </div>
-          <div className="font-sans text-[11px] text-subtle mt-0.5">
-            Date SUMAL · 2024
-          </div>
+          </span>
         </Link>
       </div>
 
@@ -52,28 +58,20 @@ export function LeftRail() {
       <nav className="flex-1 overflow-y-auto py-3">
         <ul className="space-y-0.5 px-2">
           {SECTIONS.map((s) => {
-            const isActive = s.href === "/" ? pathname === "/" : pathname.startsWith(s.href);
+            const isActive =
+              s.href === "/" ? pathname === "/" : pathname.startsWith(s.href);
             return (
               <li key={s.href}>
                 <Link
                   href={s.href}
                   aria-current={isActive ? "page" : undefined}
-                  className="group block rounded-md px-3 py-2 transition-colors"
-                  style={{
-                    background: isActive ? "var(--accent-soft)" : "transparent",
-                  }}
+                  className={`block rounded-md px-3 py-2 transition-colors font-sans text-[13px] ${
+                    isActive
+                      ? "bg-rule text-foreground font-medium"
+                      : "text-muted hover:bg-hover hover:text-foreground"
+                  }`}
                 >
-                  <div
-                    className="font-sans text-[13px] font-medium"
-                    style={{
-                      color: isActive ? "var(--accent)" : "var(--foreground)",
-                    }}
-                  >
-                    {s.label}
-                  </div>
-                  <div className="font-sans text-[10px] text-subtle group-hover:text-muted transition-colors">
-                    {s.hint}
-                  </div>
+                  {s.label}
                 </Link>
               </li>
             );
@@ -82,7 +80,7 @@ export function LeftRail() {
       </nav>
 
       {/* Theme toggle */}
-      <div className="px-3 py-4 border-t border-rule">
+      <div className="px-3 py-3 border-t border-rule">
         {mounted && (
           <button
             type="button"
@@ -92,14 +90,9 @@ export function LeftRail() {
                 : "Activează modul întunecat"
             }
             onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-            className="w-full flex items-center justify-between rounded-md px-3 py-2 hover:bg-rule transition-colors"
+            className="w-full flex items-center justify-center rounded-md px-3 py-2 hover:bg-hover transition-colors text-muted hover:text-foreground"
           >
-            <span className="font-sans text-[11px] text-muted">
-              {resolvedTheme === "dark" ? "Mod întunecat" : "Mod luminos"}
-            </span>
-            <span className="text-subtle text-[14px]">
-              {resolvedTheme === "dark" ? "☀" : "☾"}
-            </span>
+            {resolvedTheme === "dark" ? <SunIcon size={16} /> : <MoonIcon size={16} />}
           </button>
         )}
       </div>
