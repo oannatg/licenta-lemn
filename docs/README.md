@@ -38,6 +38,10 @@ Rezultate la un moment dat. Valoare de referință + material pentru lucrare.
 | [`13-scrollytelling-research.md`](13-scrollytelling-research.md) | Best practices scrollytelling/data storytelling, aplicate (ritm, pacing, tranziții, layout) |
 | [`14-frontend-status.md`](14-frontend-status.md) 🔄 | **LIVING** — istoricul implementării frontend, pași 1–7 (pre-pivot, păstrat ca discovery trail) |
 | [`15-frontend-pivot-2026-06-01.md`](15-frontend-pivot-2026-06-01.md) | **Pivot decizie** — reașezare frontend ca platformă de analiză, nu articol editorial |
+| [`16-frontend-v2-shadcn-setup.md`](16-frontend-v2-shadcn-setup.md) | **Fundație nouă** — boilerplate shadcn (preset `b2D2Qo97Q`) în `frontend-v2/`, paralel cu `frontend/` |
+| [`17-sankey-flux-tehnologic.md`](17-sankey-flux-tehnologic.md) | **Sankey expandabil** — secțiunea „Flux tehnologic" în `frontend-v2/`: vedere simplă BLR-like + expand la etapele reale SUMAL (model, contabilizare, incertitudini) |
+| [`18-validare-numerica-blr-2024.md`](18-validare-numerica-blr-2024.md) | **Validare numerică** — pipeline-ul nostru vs BLR 2024, nod cu nod (totaluri import/export identice; finding-uri de clasificare) |
+| [`19-pp-inflow-investigation.md`](19-pp-inflow-investigation.md) | **Investigație PP** — nu putem demonstra intrări fizice în Platforma Primară; statutul PP→PF/PJ/Export = suprapunere de ledger, nu recirculare (definiții oficiale BLR p.6–7) |
 | [`reference/canonical-headers.txt`](reference/canonical-headers.txt) | Coloanele reale per fișier canonic |
 
 ### 🔄 Living (se actualizează continuu)
@@ -78,8 +82,8 @@ Sugestie de structură (din `09-insights.md` §Concluzii):
 | 2. Datele și sursele | `01-data-sources`, `05-semantic-analysis` |
 | 3. Metodologie & pipeline | `02-pipeline`, `07-schema`, `10-reconciliation-audit` (discovery trail) |
 | 4. Validare și insighturi | `08-pipeline-validation`, `09-insights` |
-| 5. Vizualizare | `12-frontend-architecture-proposal` + (frontend, urmează) |
-| 5b. Comparație cu BLR | `11-balr-conceptual-analysis` (diferențiator academic) |
+| 5. Vizualizare | `12-frontend-architecture-proposal`, `17-sankey-flux-tehnologic` + (frontend) |
+| 5b. Comparație cu BLR | `11-balr-conceptual-analysis`, `18-validare-numerica-blr-2024` (diferențiator academic) |
 | 6. Concluzii și limite | `04-open-questions`, `10-reconciliation-audit` §C |
 | Anexă: deciziile tehnice | `03-decisions/*` |
 

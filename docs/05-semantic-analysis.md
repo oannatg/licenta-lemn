@@ -318,6 +318,22 @@ poate întâmpla la mai multe puncte din flux:
 
 Cele 4 fișiere acoperă 4 momente diferite în care se face vânzarea.
 
+> 🔄 **Rafinat (2026-06-05) — vezi [`19-pp-inflow-investigation.md`](19-pp-inflow-investigation.md).**
+> Analiza forensică arată că „cele 4 momente" se reduc, pentru consumul final,
+> la **2 etape aditive** + o transversală:
+> - **`comercializat APV PF-PJ` ≈ `comercializat PF-PJ platforma BLR`** — NU
+>   două momente distincte („înainte de procesare" vs „după sortare"), ci
+>   **același eveniment** de vânzare directă din prima etapă, în versiune raw
+>   vs BLR-procesat. Overlap pe cheie: platforma ⊆ apv (0 celule doar-în-
+>   platformă). Deci „platforma primară" ≈ nivelul **APV/parchet**, nu o etapă
+>   fizică intermediară distinctă (vezi și decizia 2026-05-15-expediere-3-files).
+> - **`platforma BLR` + `DEPOZITE BLR` = Consum PF/PJ al BLR 2024, EXACT**
+>   (FIZICA 4.256 + 3.436 = 7.692; JURIDICA 402 + 1.811 = 2.213). Consumul final
+>   real = vânzări platformă (= APV) **+** vânzări depozit, aditiv.
+> - Toate 4 fișierele au `TIP CUMPARATOR` ∈ {FIZICA, JURIDICA}, **0 SUMAL** →
+>   toate sunt vânzări finale (nu transferuri intermediare). Confirmă maparea
+>   semantică la Consum PF/PJ, nu la un flux intermediar.
+
 ### Incertitudini
 
 - **Overlap între COMERCIALIZAT CU CERTIFICARE LR și celelalte**: certificarea
