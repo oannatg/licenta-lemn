@@ -1,0 +1,381 @@
+{
+  "meta": {
+    "generated_at": "2026-06-05T13:14:30.224Z",
+    "an": 2024,
+    "unit": "m³",
+    "note": "Vedere națională 2024 din etapele reale SUMAL. Lemnul vândut direct din APV ocolește procesarea (linkuri directe exploatat→PF/PJ). Vezi docs/17 (model) + docs/18 (comparație BLR)."
+  },
+  "nodes": [
+    {
+      "id": "exploatat",
+      "label": "Lemn exploatat",
+      "kind": "intrare",
+      "value": 17965786,
+      "desc": "Volum expediat din APV (direct la PF/PJ + către depozit). Proxy pentru lemnul efectiv recoltat."
+    },
+    {
+      "id": "import_ue",
+      "label": "Achiziții UE",
+      "kind": "intrare",
+      "value": 701750,
+      "desc": "Import din state UE-27."
+    },
+    {
+      "id": "import_non_ue",
+      "label": "Import din afara UE",
+      "kind": "intrare",
+      "value": 741602,
+      "desc": "Import din afara UE, inclusiv origine necunoscută (convenție BLR)."
+    },
+    {
+      "id": "transformare",
+      "label": "Transformare & sortare",
+      "kind": "transformare",
+      "value": 14712398,
+      "desc": "DOAR lemnul care trece prin procesare (depozit). Lemnul vândut direct din APV ocolește acest nod. La expand: etapele reale (sortare PP → procesare depozit)."
+    },
+    {
+      "id": "consum_pf",
+      "label": "Consum persoane fizice",
+      "kind": "utilizare",
+      "value": 7825328,
+      "desc": "Vânzări către persoane fizice. Două ramuri vizibile: direct din APV + din depozit (procesat)."
+    },
+    {
+      "id": "consum_pj",
+      "label": "Consum persoane juridice",
+      "kind": "utilizare",
+      "value": 2226760,
+      "desc": "Vânzări către persoane juridice. Două ramuri vizibile: direct din APV + din depozit (procesat)."
+    },
+    {
+      "id": "produse_finite",
+      "label": "Produse finite",
+      "kind": "utilizare",
+      "value": 5958329,
+      "desc": "Inventar de produse finite declarate (cherestea, tocătură, furnir, mangal…)."
+    },
+    {
+      "id": "consum_tehnologic",
+      "label": "Consum tehnologic",
+      "kind": "utilizare",
+      "value": 1669257,
+      "desc": "Consum propriu / tehnologic intern al firmelor."
+    },
+    {
+      "id": "export_non_ue",
+      "label": "Export în afara UE",
+      "kind": "utilizare",
+      "value": 1299595,
+      "desc": "Export către state din afara UE."
+    },
+    {
+      "id": "export_ue",
+      "label": "Vânzări UE",
+      "kind": "utilizare",
+      "value": 476202,
+      "desc": "Livrări către state UE-27."
+    },
+    {
+      "id": "pierderi",
+      "label": "Pierderi",
+      "kind": "utilizare",
+      "value": 62245,
+      "desc": "Pierderi tehnologice (lemn ieșit fără valorificare)."
+    },
+    {
+      "id": "rezidual",
+      "label": "Stoc inițial / nereconciliat",
+      "kind": "rezidual",
+      "value": 108578,
+      "desc": "Diferența de reconciliere intrări↔utilizare, afișată explicit, nu ascunsă."
+    }
+  ],
+  "links": [
+    {
+      "source": "rezidual",
+      "target": "transformare",
+      "value": 108578
+    },
+    {
+      "source": "exploatat",
+      "target": "consum_pf",
+      "value": 4389710
+    },
+    {
+      "source": "exploatat",
+      "target": "consum_pj",
+      "value": 415608
+    },
+    {
+      "source": "exploatat",
+      "target": "transformare",
+      "value": 13160468
+    },
+    {
+      "source": "import_ue",
+      "target": "transformare",
+      "value": 701750
+    },
+    {
+      "source": "import_non_ue",
+      "target": "transformare",
+      "value": 741602
+    },
+    {
+      "source": "transformare",
+      "target": "consum_pf",
+      "value": 3435618
+    },
+    {
+      "source": "transformare",
+      "target": "consum_pj",
+      "value": 1811152
+    },
+    {
+      "source": "transformare",
+      "target": "produse_finite",
+      "value": 5958329
+    },
+    {
+      "source": "transformare",
+      "target": "consum_tehnologic",
+      "value": 1669257
+    },
+    {
+      "source": "transformare",
+      "target": "export_non_ue",
+      "value": 1299595
+    },
+    {
+      "source": "transformare",
+      "target": "export_ue",
+      "value": 476202
+    },
+    {
+      "source": "transformare",
+      "target": "pierderi",
+      "value": 62245
+    }
+  ],
+  "expand": {
+    "transformare": {
+      "mode": "series",
+      "note": "Etape reale. Throughput-ul de etapă (etichetă) depășește fluxul de balanță fiindcă lemnul trece de mai multe ori prin sortare/debitare/tocare. Lățimea benzii = flux de balanță, nu throughput.",
+      "children": [
+        {
+          "id": "transformare__pp",
+          "label": "Sortare platformă primară",
+          "value": 3485997,
+          "note": "sortare + tocare (~50k m³)"
+        },
+        {
+          "id": "transformare__depozit",
+          "label": "Procesare depozit",
+          "value": 20825818,
+          "note": "throughput cumulat"
+        }
+      ]
+    },
+    "produse_finite": {
+      "mode": "sink",
+      "children": [
+        {
+          "id": "produse_finite__0",
+          "label": "Tocătură necertificabilă",
+          "value": 2520388
+        },
+        {
+          "id": "produse_finite__1",
+          "label": "Cherestele",
+          "value": 1130658
+        },
+        {
+          "id": "produse_finite__2",
+          "label": "Rumeguș",
+          "value": 903559
+        },
+        {
+          "id": "produse_finite__3",
+          "label": "Tocătură certificabilă",
+          "value": 888414
+        },
+        {
+          "id": "produse_finite__4",
+          "label": "Lemn rotund",
+          "value": 265876
+        },
+        {
+          "id": "produse_finite__5",
+          "label": "Furnir",
+          "value": 107437
+        },
+        {
+          "id": "produse_finite__alte",
+          "label": "Alte (8)",
+          "value": 141997
+        }
+      ]
+    },
+    "export_non_ue": {
+      "mode": "sink",
+      "children": [
+        {
+          "id": "export_non_ue__0",
+          "label": "China",
+          "value": 220869
+        },
+        {
+          "id": "export_non_ue__1",
+          "label": "Emiratele Arabe Unite",
+          "value": 190374
+        },
+        {
+          "id": "export_non_ue__2",
+          "label": "Japonia",
+          "value": 145714
+        },
+        {
+          "id": "export_non_ue__3",
+          "label": "Arabia Saudită",
+          "value": 145223
+        },
+        {
+          "id": "export_non_ue__4",
+          "label": "Statele Unite",
+          "value": 106599
+        },
+        {
+          "id": "export_non_ue__5",
+          "label": "Liban",
+          "value": 103821
+        },
+        {
+          "id": "export_non_ue__alte",
+          "label": "Alte (52)",
+          "value": 386995
+        }
+      ]
+    },
+    "export_ue": {
+      "mode": "sink",
+      "children": [
+        {
+          "id": "export_ue__0",
+          "label": "Ungaria",
+          "value": 107058
+        },
+        {
+          "id": "export_ue__1",
+          "label": "Germania",
+          "value": 91545
+        },
+        {
+          "id": "export_ue__2",
+          "label": "Bulgaria",
+          "value": 88622
+        },
+        {
+          "id": "export_ue__3",
+          "label": "Italia",
+          "value": 49665
+        },
+        {
+          "id": "export_ue__4",
+          "label": "Austria",
+          "value": 40266
+        },
+        {
+          "id": "export_ue__5",
+          "label": "Grecia",
+          "value": 25039
+        },
+        {
+          "id": "export_ue__alte",
+          "label": "Alte (19)",
+          "value": 74007
+        }
+      ]
+    },
+    "import_ue": {
+      "mode": "source",
+      "children": [
+        {
+          "id": "import_ue__0",
+          "label": "Slovacia",
+          "value": 193120
+        },
+        {
+          "id": "import_ue__1",
+          "label": "Germania",
+          "value": 165335
+        },
+        {
+          "id": "import_ue__2",
+          "label": "Ungaria",
+          "value": 132149
+        },
+        {
+          "id": "import_ue__3",
+          "label": "Polonia",
+          "value": 63843
+        },
+        {
+          "id": "import_ue__4",
+          "label": "Austria",
+          "value": 63199
+        },
+        {
+          "id": "import_ue__5",
+          "label": "Republica Cehia",
+          "value": 35004
+        },
+        {
+          "id": "import_ue__alte",
+          "label": "Alte (13)",
+          "value": 49100
+        }
+      ]
+    },
+    "import_non_ue": {
+      "mode": "source",
+      "children": [
+        {
+          "id": "import_non_ue__0",
+          "label": "Ucraina",
+          "value": 701230
+        },
+        {
+          "id": "import_non_ue__1",
+          "label": "Origine necunoscută",
+          "value": 35485
+        },
+        {
+          "id": "import_non_ue__2",
+          "label": "Serbia",
+          "value": 1902
+        },
+        {
+          "id": "import_non_ue__3",
+          "label": "Regatul Unit",
+          "value": 1680
+        },
+        {
+          "id": "import_non_ue__4",
+          "label": "Argentina",
+          "value": 919
+        },
+        {
+          "id": "import_non_ue__5",
+          "label": "St.Lucia",
+          "value": 112
+        },
+        {
+          "id": "import_non_ue__alte",
+          "label": "Alte (7)",
+          "value": 274
+        }
+      ]
+    }
+  }
+}
