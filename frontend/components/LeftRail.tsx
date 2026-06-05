@@ -9,13 +9,11 @@ import { MoonIcon, SunIcon, TreeIcon } from "./icons";
 /**
  * LeftRail — sidebar de navigație globală.
  *
- * Polish 2026-06-01:
- * - Doar nume de pagini (fără hint-uri sub).
- * - Active state: bg gri (nu accent portocaliu). Text — foreground.
- * - Hover: bg gri mai deschis (subtil).
- * - Icon copac stânga la brand.
- * - Icon-uri SVG gri pentru sun/moon (consistente cu copacul), NU galben.
- * - Fără subtitle „Date SUMAL 2024".
+ * Polish 2026-06-01 v2:
+ * - TreeIcon: text-brand (verde, vezi --brand în globals.css).
+ * - Icons uniforme: default size 18, stroke 1.5 (definite în icons.tsx).
+ * - Theme toggle cu text label „Mod luminos / întunecat".
+ * - Sidebar bg = bg-rail-bg (în dark = mai întunecat ca body, stil ChatGPT).
  */
 const SECTIONS: Array<{ href: string; label: string }> = [
   { href: "/", label: "Overview" },
@@ -35,19 +33,17 @@ export function LeftRail() {
   return (
     <aside
       aria-label="Navigație principală"
-      className="fixed left-0 top-0 bottom-0 w-56 z-20 hidden md:flex flex-col bg-background border-r border-rule"
+      className="fixed left-0 top-0 bottom-0 w-56 z-20 hidden md:flex flex-col bg-rail-bg border-r border-rule"
     >
       {/* Brand */}
       <div className="px-5 py-5 border-b border-rule">
         <Link
           href="/"
-          className="flex items-center gap-2.5 group"
+          className="flex items-center gap-2.5"
           aria-label="Acasă"
         >
-          <TreeIcon
-            className="text-muted group-hover:text-foreground transition-colors"
-            size={20}
-          />
+          {/* text-brand = --brand din globals.css (verde) */}
+          <TreeIcon className="text-brand" />
           <span className="font-sans text-[15px] font-medium tracking-tight text-foreground">
             Balanța lemnului
           </span>
@@ -79,7 +75,7 @@ export function LeftRail() {
         </ul>
       </nav>
 
-      {/* Theme toggle */}
+      {/* Theme toggle — icon + text label */}
       <div className="px-3 py-3 border-t border-rule">
         {mounted && (
           <button
@@ -90,9 +86,10 @@ export function LeftRail() {
                 : "Activează modul întunecat"
             }
             onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-            className="w-full flex items-center justify-center rounded-md px-3 py-2 hover:bg-hover transition-colors text-muted hover:text-foreground"
+            className="w-full flex items-center gap-2.5 rounded-md px-3 py-2 hover:bg-hover transition-colors text-muted hover:text-foreground font-sans text-[13px]"
           >
-            {resolvedTheme === "dark" ? <SunIcon size={16} /> : <MoonIcon size={16} />}
+            {resolvedTheme === "dark" ? <SunIcon /> : <MoonIcon />}
+            <span>{resolvedTheme === "dark" ? "Mod luminos" : "Mod întunecat"}</span>
           </button>
         )}
       </div>
