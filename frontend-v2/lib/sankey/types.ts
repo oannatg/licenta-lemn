@@ -57,4 +57,11 @@ export interface FluxSankeyData {
   links: SankeyLinkDef[];
   /** cheie = id nod Nivel 0 expandabil. */
   expand: Record<string, ExpandDef>;
+  /** Modul „Sortimente" (Nivel detaliu = Sortimente):
+   *  Lemn exploatat → [Lemn rotund, Lemn foc] → [produse]. Throughput, nu
+   *  flux conservat (vezi docs/17). */
+  sortimente?: {
+    nodes: SankeyNodeDef[];
+    links: SankeyLinkDef[];
+  };
 }

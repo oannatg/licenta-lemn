@@ -15,10 +15,11 @@ export const metadata = {
 export default async function FluxTehnologicPage({
   searchParams,
 }: {
-  searchParams: Promise<{ expand?: string }>;
+  searchParams: Promise<{ expand?: string; mode?: string }>;
 }) {
-  const { expand } = await searchParams;
+  const { expand, mode } = await searchParams;
   const initialExpanded = expand ? expand.split(",").filter(Boolean) : undefined;
+  const initialMode = mode === "sortimente" ? "sortimente" : undefined;
   return (
     <main className="mx-auto max-w-[1400px] px-6 py-10">
       <Link
@@ -43,7 +44,7 @@ export default async function FluxTehnologicPage({
       </header>
 
       <section className="rounded-xl border border-border bg-card p-4 shadow-sm md:p-6">
-        <FluxSankey data={data} height={640} initialExpanded={initialExpanded} />
+        <FluxSankey data={data} height={640} initialExpanded={initialExpanded} initialMode={initialMode} />
       </section>
 
       <dl className="mt-6 grid gap-x-8 gap-y-3 text-sm sm:grid-cols-2 lg:grid-cols-3">

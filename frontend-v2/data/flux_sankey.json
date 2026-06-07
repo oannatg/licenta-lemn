@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-06-05T13:14:30.224Z",
+    "generated_at": "2026-06-07T11:41:58.710Z",
     "an": 2024,
     "unit": "m³",
     "note": "Vedere națională 2024 din etapele reale SUMAL. Lemnul vândut direct din APV ocolește procesarea (linkuri directe exploatat→PF/PJ). Vezi docs/17 (model) + docs/18 (comparație BLR)."
@@ -377,5 +377,675 @@
         }
       ]
     }
+  },
+  "sortimente": {
+    "nodes": [
+      {
+        "id": "exploatat",
+        "label": "Lemn exploatat",
+        "kind": "intrare",
+        "value": 17965786,
+        "desc": "Volum expediat din APV. Se sortează în lemn rotund și lemn de foc."
+      },
+      {
+        "id": "s1__Lemn_rotund",
+        "label": "Lemn rotund",
+        "kind": "transformare",
+        "value": 10790835
+      },
+      {
+        "id": "s1__Lemn_de_foc",
+        "label": "Lemn de foc",
+        "kind": "transformare",
+        "value": 7125306
+      },
+      {
+        "id": "s2__Cherestele",
+        "label": "Cherestele",
+        "kind": "utilizare",
+        "value": 4096923,
+        "desc": "Produs din procesare; destinațiile din date de vânzare."
+      },
+      {
+        "id": "s2__Coaj_",
+        "label": "Coajă",
+        "kind": "utilizare",
+        "value": 226509,
+        "desc": "Produs din procesare; destinațiile din date de vânzare."
+      },
+      {
+        "id": "s2__Furnir",
+        "label": "Furnir",
+        "kind": "utilizare",
+        "value": 10706,
+        "desc": "Produs din procesare; destinațiile din date de vânzare."
+      },
+      {
+        "id": "s2__Lemn_ecarisat",
+        "label": "Lemn ecarisat",
+        "kind": "utilizare",
+        "value": 2178,
+        "desc": "Produs din procesare; destinațiile din date de vânzare."
+      },
+      {
+        "id": "s2__Lemn_pentru_nc_lzire",
+        "label": "Lemn pentru încălzire",
+        "kind": "utilizare",
+        "value": 30,
+        "desc": "Produs din procesare; destinațiile din date de vânzare."
+      },
+      {
+        "id": "s2__Lemn_toalet_ri_Alte_t_ieri",
+        "label": "Lemn toaletări/Alte tăieri",
+        "kind": "utilizare",
+        "value": 551,
+        "desc": "Produs din procesare; destinațiile din date de vânzare."
+      },
+      {
+        "id": "s2__Mangal",
+        "label": "Mangal",
+        "kind": "utilizare",
+        "value": 699,
+        "desc": "Produs din procesare; destinațiile din date de vânzare."
+      },
+      {
+        "id": "s2__Palisad_",
+        "label": "Palisadă",
+        "kind": "utilizare",
+        "value": 3380,
+        "desc": "Produs din procesare; destinațiile din date de vânzare."
+      },
+      {
+        "id": "s2__Resturi_de_lemn",
+        "label": "Resturi de lemn",
+        "kind": "utilizare",
+        "value": 541219,
+        "desc": "Produs din procesare; destinațiile din date de vânzare."
+      },
+      {
+        "id": "s2__Role_rest_derulare",
+        "label": "Role rest derulare",
+        "kind": "utilizare",
+        "value": 10617,
+        "desc": "Produs din procesare; destinațiile din date de vânzare."
+      },
+      {
+        "id": "s2__Rumegu_",
+        "label": "Rumeguș",
+        "kind": "utilizare",
+        "value": 322007,
+        "desc": "Produs din procesare; destinațiile din date de vânzare."
+      },
+      {
+        "id": "s2__Toc_tur_certificabil_",
+        "label": "Tocătură certificabilă",
+        "kind": "utilizare",
+        "value": 427902,
+        "desc": "Produs din procesare; destinațiile din date de vânzare."
+      },
+      {
+        "id": "s2__Toc_tur_necertificabil_",
+        "label": "Tocătură necertificabilă",
+        "kind": "utilizare",
+        "value": 181218,
+        "desc": "Produs din procesare; destinațiile din date de vânzare."
+      },
+      {
+        "id": "s2__Toc_tur_provenit_din_lemn",
+        "label": "Tocătură provenită din lemn",
+        "kind": "utilizare",
+        "value": 78,
+        "desc": "Produs din procesare; destinațiile din date de vânzare."
+      },
+      {
+        "id": "su__consum_pf",
+        "label": "Consum persoane fizice",
+        "kind": "utilizare",
+        "value": 7825329
+      },
+      {
+        "id": "su__consum_pj",
+        "label": "Consum persoane juridice",
+        "kind": "utilizare",
+        "value": 2226760
+      },
+      {
+        "id": "su__consum_tehnologic",
+        "label": "Consum tehnologic",
+        "kind": "utilizare",
+        "value": 1669258
+      },
+      {
+        "id": "su__export_non_ue",
+        "label": "Export în afara UE",
+        "kind": "utilizare",
+        "value": 1299595
+      },
+      {
+        "id": "su__export_ue",
+        "label": "Vânzări UE",
+        "kind": "utilizare",
+        "value": 476202
+      },
+      {
+        "id": "su__pierderi",
+        "label": "Pierderi",
+        "kind": "utilizare",
+        "value": 62246
+      },
+      {
+        "id": "su__stoc",
+        "label": "Produse finite / stoc",
+        "kind": "utilizare",
+        "value": 4356751
+      }
+    ],
+    "links": [
+      {
+        "source": "exploatat",
+        "target": "s1__Lemn_rotund",
+        "value": 10790835
+      },
+      {
+        "source": "exploatat",
+        "target": "s1__Lemn_de_foc",
+        "value": 7125306
+      },
+      {
+        "source": "s1__Lemn_rotund",
+        "target": "su__consum_pf",
+        "value": 1287406
+      },
+      {
+        "source": "s1__Lemn_rotund",
+        "target": "su__consum_pj",
+        "value": 169512
+      },
+      {
+        "source": "s1__Lemn_rotund",
+        "target": "su__consum_tehnologic",
+        "value": 51527
+      },
+      {
+        "source": "s1__Lemn_rotund",
+        "target": "su__export_non_ue",
+        "value": 8
+      },
+      {
+        "source": "s1__Lemn_rotund",
+        "target": "su__export_ue",
+        "value": 42463
+      },
+      {
+        "source": "s1__Lemn_rotund",
+        "target": "su__pierderi",
+        "value": 10720
+      },
+      {
+        "source": "s1__Lemn_de_foc",
+        "target": "su__consum_pf",
+        "value": 5271836
+      },
+      {
+        "source": "s1__Lemn_de_foc",
+        "target": "su__consum_pj",
+        "value": 711396
+      },
+      {
+        "source": "s1__Lemn_de_foc",
+        "target": "su__consum_tehnologic",
+        "value": 139991
+      },
+      {
+        "source": "s1__Lemn_de_foc",
+        "target": "su__export_non_ue",
+        "value": 167
+      },
+      {
+        "source": "s1__Lemn_de_foc",
+        "target": "su__export_ue",
+        "value": 43274
+      },
+      {
+        "source": "s1__Lemn_de_foc",
+        "target": "su__pierderi",
+        "value": 7073
+      },
+      {
+        "source": "s1__Lemn_rotund",
+        "target": "s2__Cherestele",
+        "value": 4036513
+      },
+      {
+        "source": "s1__Lemn_de_foc",
+        "target": "s2__Cherestele",
+        "value": 60410
+      },
+      {
+        "source": "s2__Cherestele",
+        "target": "su__consum_pf",
+        "value": 983922
+      },
+      {
+        "source": "s2__Cherestele",
+        "target": "su__consum_pj",
+        "value": 1214577
+      },
+      {
+        "source": "s2__Cherestele",
+        "target": "su__consum_tehnologic",
+        "value": 184785
+      },
+      {
+        "source": "s2__Cherestele",
+        "target": "su__export_non_ue",
+        "value": 1296278
+      },
+      {
+        "source": "s2__Cherestele",
+        "target": "su__export_ue",
+        "value": 381940
+      },
+      {
+        "source": "s2__Cherestele",
+        "target": "su__pierderi",
+        "value": 35421
+      },
+      {
+        "source": "s1__Lemn_rotund",
+        "target": "s2__Coaj_",
+        "value": 191291
+      },
+      {
+        "source": "s1__Lemn_de_foc",
+        "target": "s2__Coaj_",
+        "value": 35218
+      },
+      {
+        "source": "s2__Coaj_",
+        "target": "su__consum_pf",
+        "value": 958
+      },
+      {
+        "source": "s2__Coaj_",
+        "target": "su__consum_pj",
+        "value": 1889
+      },
+      {
+        "source": "s2__Coaj_",
+        "target": "su__consum_tehnologic",
+        "value": 222766
+      },
+      {
+        "source": "s2__Coaj_",
+        "target": "su__export_non_ue",
+        "value": 2
+      },
+      {
+        "source": "s2__Coaj_",
+        "target": "su__export_ue",
+        "value": 1
+      },
+      {
+        "source": "s2__Coaj_",
+        "target": "su__pierderi",
+        "value": 893
+      },
+      {
+        "source": "s1__Lemn_rotund",
+        "target": "s2__Furnir",
+        "value": 10706
+      },
+      {
+        "source": "s2__Furnir",
+        "target": "su__consum_pf",
+        "value": 4
+      },
+      {
+        "source": "s2__Furnir",
+        "target": "su__consum_tehnologic",
+        "value": 6456
+      },
+      {
+        "source": "s2__Furnir",
+        "target": "su__export_non_ue",
+        "value": 1118
+      },
+      {
+        "source": "s2__Furnir",
+        "target": "su__export_ue",
+        "value": 36
+      },
+      {
+        "source": "s2__Furnir",
+        "target": "su__pierderi",
+        "value": 3092
+      },
+      {
+        "source": "s1__Lemn_rotund",
+        "target": "s2__Lemn_ecarisat",
+        "value": 2178
+      },
+      {
+        "source": "s2__Lemn_ecarisat",
+        "target": "su__consum_pf",
+        "value": 184
+      },
+      {
+        "source": "s2__Lemn_ecarisat",
+        "target": "su__consum_pj",
+        "value": 26
+      },
+      {
+        "source": "s2__Lemn_ecarisat",
+        "target": "su__export_non_ue",
+        "value": 1927
+      },
+      {
+        "source": "s2__Lemn_ecarisat",
+        "target": "su__export_ue",
+        "value": 41
+      },
+      {
+        "source": "s1__Lemn_rotund",
+        "target": "s2__Lemn_pentru_nc_lzire",
+        "value": 30
+      },
+      {
+        "source": "s2__Lemn_pentru_nc_lzire",
+        "target": "su__pierderi",
+        "value": 30
+      },
+      {
+        "source": "s1__Lemn_rotund",
+        "target": "s2__Lemn_toalet_ri_Alte_t_ieri",
+        "value": 551
+      },
+      {
+        "source": "s2__Lemn_toalet_ri_Alte_t_ieri",
+        "target": "su__consum_pf",
+        "value": 2
+      },
+      {
+        "source": "s2__Lemn_toalet_ri_Alte_t_ieri",
+        "target": "su__consum_pj",
+        "value": 1
+      },
+      {
+        "source": "s2__Lemn_toalet_ri_Alte_t_ieri",
+        "target": "su__consum_tehnologic",
+        "value": 9
+      },
+      {
+        "source": "s2__Lemn_toalet_ri_Alte_t_ieri",
+        "target": "su__pierderi",
+        "value": 539
+      },
+      {
+        "source": "s1__Lemn_rotund",
+        "target": "s2__Mangal",
+        "value": 699
+      },
+      {
+        "source": "s2__Mangal",
+        "target": "su__consum_pf",
+        "value": 31
+      },
+      {
+        "source": "s2__Mangal",
+        "target": "su__consum_pj",
+        "value": 648
+      },
+      {
+        "source": "s2__Mangal",
+        "target": "su__consum_tehnologic",
+        "value": 16
+      },
+      {
+        "source": "s2__Mangal",
+        "target": "su__export_non_ue",
+        "value": 4
+      },
+      {
+        "source": "s1__Lemn_rotund",
+        "target": "s2__Palisad_",
+        "value": 3072
+      },
+      {
+        "source": "s1__Lemn_de_foc",
+        "target": "s2__Palisad_",
+        "value": 308
+      },
+      {
+        "source": "s2__Palisad_",
+        "target": "su__consum_pf",
+        "value": 50
+      },
+      {
+        "source": "s2__Palisad_",
+        "target": "su__consum_pj",
+        "value": 76
+      },
+      {
+        "source": "s2__Palisad_",
+        "target": "su__consum_tehnologic",
+        "value": 326
+      },
+      {
+        "source": "s2__Palisad_",
+        "target": "su__export_non_ue",
+        "value": 89
+      },
+      {
+        "source": "s2__Palisad_",
+        "target": "su__export_ue",
+        "value": 2822
+      },
+      {
+        "source": "s2__Palisad_",
+        "target": "su__pierderi",
+        "value": 17
+      },
+      {
+        "source": "s1__Lemn_rotund",
+        "target": "s2__Resturi_de_lemn",
+        "value": 541219
+      },
+      {
+        "source": "s2__Resturi_de_lemn",
+        "target": "su__consum_pf",
+        "value": 248766
+      },
+      {
+        "source": "s2__Resturi_de_lemn",
+        "target": "su__consum_pj",
+        "value": 30938
+      },
+      {
+        "source": "s2__Resturi_de_lemn",
+        "target": "su__consum_tehnologic",
+        "value": 258450
+      },
+      {
+        "source": "s2__Resturi_de_lemn",
+        "target": "su__export_ue",
+        "value": 1886
+      },
+      {
+        "source": "s2__Resturi_de_lemn",
+        "target": "su__pierderi",
+        "value": 1179
+      },
+      {
+        "source": "s1__Lemn_rotund",
+        "target": "s2__Role_rest_derulare",
+        "value": 10617
+      },
+      {
+        "source": "s2__Role_rest_derulare",
+        "target": "su__consum_pf",
+        "value": 3095
+      },
+      {
+        "source": "s2__Role_rest_derulare",
+        "target": "su__consum_pj",
+        "value": 1029
+      },
+      {
+        "source": "s2__Role_rest_derulare",
+        "target": "su__consum_tehnologic",
+        "value": 6483
+      },
+      {
+        "source": "s2__Role_rest_derulare",
+        "target": "su__export_ue",
+        "value": 5
+      },
+      {
+        "source": "s2__Role_rest_derulare",
+        "target": "su__pierderi",
+        "value": 5
+      },
+      {
+        "source": "s1__Lemn_rotund",
+        "target": "s2__Rumegu_",
+        "value": 315650
+      },
+      {
+        "source": "s1__Lemn_de_foc",
+        "target": "s2__Rumegu_",
+        "value": 6357
+      },
+      {
+        "source": "s2__Rumegu_",
+        "target": "su__consum_pf",
+        "value": 26347
+      },
+      {
+        "source": "s2__Rumegu_",
+        "target": "su__consum_pj",
+        "value": 37044
+      },
+      {
+        "source": "s2__Rumegu_",
+        "target": "su__consum_tehnologic",
+        "value": 255616
+      },
+      {
+        "source": "s2__Rumegu_",
+        "target": "su__export_ue",
+        "value": 139
+      },
+      {
+        "source": "s2__Rumegu_",
+        "target": "su__pierderi",
+        "value": 2861
+      },
+      {
+        "source": "s1__Lemn_rotund",
+        "target": "s2__Toc_tur_certificabil_",
+        "value": 427902
+      },
+      {
+        "source": "s2__Toc_tur_certificabil_",
+        "target": "su__consum_pf",
+        "value": 1749
+      },
+      {
+        "source": "s2__Toc_tur_certificabil_",
+        "target": "su__consum_pj",
+        "value": 13428
+      },
+      {
+        "source": "s2__Toc_tur_certificabil_",
+        "target": "su__consum_tehnologic",
+        "value": 412644
+      },
+      {
+        "source": "s2__Toc_tur_certificabil_",
+        "target": "su__export_ue",
+        "value": 8
+      },
+      {
+        "source": "s2__Toc_tur_certificabil_",
+        "target": "su__pierderi",
+        "value": 73
+      },
+      {
+        "source": "s1__Lemn_rotund",
+        "target": "s2__Toc_tur_necertificabil_",
+        "value": 65147
+      },
+      {
+        "source": "s1__Lemn_de_foc",
+        "target": "s2__Toc_tur_necertificabil_",
+        "value": 116071
+      },
+      {
+        "source": "s2__Toc_tur_necertificabil_",
+        "target": "su__consum_pf",
+        "value": 978
+      },
+      {
+        "source": "s2__Toc_tur_necertificabil_",
+        "target": "su__consum_pj",
+        "value": 46185
+      },
+      {
+        "source": "s2__Toc_tur_necertificabil_",
+        "target": "su__consum_tehnologic",
+        "value": 130123
+      },
+      {
+        "source": "s2__Toc_tur_necertificabil_",
+        "target": "su__export_non_ue",
+        "value": 2
+      },
+      {
+        "source": "s2__Toc_tur_necertificabil_",
+        "target": "su__export_ue",
+        "value": 3587
+      },
+      {
+        "source": "s2__Toc_tur_necertificabil_",
+        "target": "su__pierderi",
+        "value": 343
+      },
+      {
+        "source": "s1__Lemn_rotund",
+        "target": "s2__Toc_tur_provenit_din_lemn",
+        "value": 47
+      },
+      {
+        "source": "s1__Lemn_de_foc",
+        "target": "s2__Toc_tur_provenit_din_lemn",
+        "value": 31
+      },
+      {
+        "source": "s2__Toc_tur_provenit_din_lemn",
+        "target": "su__consum_pf",
+        "value": 1
+      },
+      {
+        "source": "s2__Toc_tur_provenit_din_lemn",
+        "target": "su__consum_pj",
+        "value": 11
+      },
+      {
+        "source": "s2__Toc_tur_provenit_din_lemn",
+        "target": "su__consum_tehnologic",
+        "value": 66
+      },
+      {
+        "source": "s1__Lemn_rotund",
+        "target": "su__stoc",
+        "value": 3623577
+      },
+      {
+        "source": "s1__Lemn_de_foc",
+        "target": "su__stoc",
+        "value": 733174
+      }
+    ]
   }
 }

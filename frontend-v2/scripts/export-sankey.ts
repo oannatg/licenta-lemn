@@ -282,6 +282,116 @@ async function main() {
     ),
   };
 
+  // ======================================================================
+  // MODUL „SORTIMENTE" — fluxul COMPLET pe sortimente, până la utilizare:
+  //   Lemn exploatat → [Lemn rotund, Lemn de foc] → [produse] → [utilizare]
+  // Tier-ul final (sortiment → destinație) din date de VÂNZARE reale (conservă
+  // cu Etape: Consum PF pe sortiment = 7.825). Atribuirea produs←tier1 din
+  // procesele verbale de transformare. Vezi docs/17 §E3.
+  // ======================================================================
+  const TIER1 = ["Lemn rotund", "Lemn de foc"];
+  const sid = (prefix: string, name: string) =>
+    `${prefix}__${name.replace(/[^a-zA-Z0-9]+/g, "_")}`;
+
+  // (a) exploatat → tier1
+  const exploSort = await client.query(
+    `SELECT sortiment, SUM(volum_mc) vol FROM norm_expediere
+     WHERE traseu IN ('apv_pf_pj','apv_depozit_direct') AND sortiment = ANY($1) GROUP BY sortiment`,
+    [TIER1],
+  );
+  const tier1Vol: Record<string, number> = {};
+  for (const r of exploSort.rows as Array<{ sortiment: string; vol: string }>)
+    tier1Vol[r.sortiment] = m3(Number(r.vol));
+
+  // (b) sortiment → utilizare (din vânzări/ieșiri reale, conservă cu Etape)
+  const usesRes = await client.query(
+    `SELECT sortiment, u, SUM(vol) vol FROM (
+       SELECT sortiment, 'consum_pf' u, volum_mc vol FROM norm_comercializare WHERE tip_cumparator='FIZICA' AND context IN ('apv_pf_pj','depozit_blr')
+       UNION ALL SELECT sortiment,'consum_pj',volum_mc FROM norm_comercializare WHERE tip_cumparator='JURIDICA' AND context IN ('apv_pf_pj','depozit_blr')
+       UNION ALL SELECT sortiment, CASE WHEN tara = ANY($1) THEN 'export_ue' ELSE 'export_non_ue' END, volum_mc FROM norm_export WHERE tara IS NOT NULL AND tara NOT IN ('România','Romania')
+       UNION ALL SELECT sortiment,'consum_tehnologic',volum_mc FROM norm_consum_propriu
+       UNION ALL SELECT sortiment,'pierderi',volum_mc FROM norm_pierderi
+     ) z WHERE sortiment IS NOT NULL GROUP BY 1,2`,
+    [UE_27],
+  );
+  const sortUses: Record<string, Record<string, number>> = {};
+  for (const r of usesRes.rows as Array<{ sortiment: string; u: string; vol: string }>)
+    (sortUses[r.sortiment] ??= {})[r.u] = m3(Number(r.vol));
+
+  // (c) transformare tier1 → produs (excl. identitate) — pt. atribuire produs←tier1
+  const transfRes = await client.query(
+    `SELECT sortiment_input t1, sortiment_output t2, SUM(volum_mc) vol
+     FROM (SELECT sortiment_input, sortiment_output, volum_mc FROM norm_transformare_depozit
+           UNION ALL SELECT sortiment_input, sortiment_output, volum_mc FROM norm_transformare_platforma) z
+     WHERE sortiment_input = ANY($1) AND sortiment_output IS NOT NULL AND NOT (sortiment_output = ANY($1))
+     GROUP BY 1,2`,
+    [TIER1],
+  );
+  const prodFromTier1: Record<string, Record<string, number>> = {};
+  for (const r of transfRes.rows as Array<{ t1: string; t2: string; vol: string }>)
+    (prodFromTier1[r.t2] ??= {})[r.t1] = Number(r.vol);
+
+  // ---- asamblare ----
+  const USE_LABEL: Record<string, string> = {
+    consum_pf: "Consum persoane fizice", consum_pj: "Consum persoane juridice",
+    export_non_ue: "Export în afara UE", export_ue: "Vânzări UE",
+    consum_tehnologic: "Consum tehnologic", pierderi: "Pierderi",
+    stoc: "Produse finite / stoc",
+  };
+  const sNodes: SankeyNodeDef[] = [
+    { id: "exploatat", label: "Lemn exploatat", kind: "intrare", value: lemnExploatat,
+      desc: "Volum expediat din APV. Se sortează în lemn rotund și lemn de foc." },
+  ];
+  const sLinks: SankeyLinkDef[] = [];
+  const useVol: Record<string, number> = {};
+  const useId = (u: string) => `su__${u}`;
+  const addUse = (sourceId: string, u: string, v: number) => {
+    if (v <= 0) return;
+    useVol[u] = (useVol[u] ?? 0) + v;
+    sLinks.push({ source: sourceId, target: useId(u), value: v });
+  };
+
+  // tier1 noduri + exploatat→tier1
+  for (const t1 of TIER1) {
+    sNodes.push({ id: sid("s1", t1), label: t1, kind: "transformare", value: tier1Vol[t1] ?? 0 });
+    sLinks.push({ source: "exploatat", target: sid("s1", t1), value: tier1Vol[t1] ?? 0 });
+  }
+  // tier1 vândut DIRECT (ex. lemn de foc → Consum PF) — fără duplicat în tier2
+  for (const t1 of TIER1)
+    for (const [u, v] of Object.entries(sortUses[t1] ?? {})) addUse(sid("s1", t1), u, v);
+
+  // produse (sortimente care NU sunt tier1): tier1→produs (atribuit) + produs→utilizare
+  const products = Object.keys(sortUses).filter((s) => !TIER1.includes(s));
+  for (const p of products) {
+    const uses = sortUses[p];
+    const pTotal = Object.values(uses).reduce((a, b) => a + b, 0);
+    if (pTotal <= 0) continue;
+    const pid = sid("s2", p);
+    sNodes.push({ id: pid, label: p, kind: "utilizare", value: pTotal,
+      desc: "Produs din procesare; destinațiile din date de vânzare." });
+    // atribuie intrarea produsului la tier1, proporțional cu transformarea
+    const attr = prodFromTier1[p] ?? {};
+    const attrTot = Object.values(attr).reduce((a, b) => a + b, 0);
+    for (const t1 of TIER1) {
+      const share = attrTot > 0 ? (attr[t1] ?? 0) / attrTot : t1 === "Lemn rotund" ? 1 : 0;
+      if (share > 0) sLinks.push({ source: sid("s1", t1), target: pid, value: m3(pTotal * share) });
+    }
+    for (const [u, v] of Object.entries(uses)) addUse(pid, u, v);
+  }
+
+  // rezidual per tier1 (devenit produs dar în stoc / neexplicat) → Produse finite/stoc
+  for (const t1 of TIER1) {
+    const inV = tier1Vol[t1] ?? 0;
+    const outV = sLinks
+      .filter((l) => l.source === sid("s1", t1))
+      .reduce((a, l) => a + l.value, 0);
+    if (inV - outV > 1) addUse(sid("s1", t1), "stoc", m3(inV - outV));
+  }
+
+  // noduri utilizare
+  for (const [u, v] of Object.entries(useVol))
+    sNodes.push({ id: useId(u), label: USE_LABEL[u] ?? u, kind: "utilizare", value: v });
+
   const out: FluxSankeyData = {
     meta: {
       generated_at: new Date().toISOString(),
@@ -292,11 +402,155 @@ async function main() {
     nodes,
     links,
     expand,
+    sortimente: { nodes: sNodes, links: sLinks },
   };
 
   const outDir = resolve(process.cwd(), "data");
   mkdirSync(outDir, { recursive: true });
   writeFileSync(`${outDir}/flux_sankey.json`, JSON.stringify(out, null, 2));
+
+  // ======================================================================
+  // FACTS pt. FILTRE — defalcarea fiecărui link Etape pe (luna, specie, judet).
+  // Re-agregare client-side. Scris separat (flux_facts.json) ca să nu
+  // îngreuneze randarea inițială. Specie = COALESCE(specie, grupa_specie) —
+  // aceleași valori, doar coloane diferite (vezi docs/05 §rafinat).
+  // ======================================================================
+  const FACT_LINKS: Array<{ source: string; target: string; sql: string; params: unknown[] }> = [
+    { source: "exploatat", target: "consum_pf", params: [],
+      sql: `SELECT luna, judet_emitere j, COALESCE(specie,grupa_specie) sp, SUM(volum_mc) v FROM norm_comercializare WHERE tip_cumparator='FIZICA' AND context='apv_pf_pj' GROUP BY 1,2,3` },
+    { source: "exploatat", target: "consum_pj", params: [],
+      sql: `SELECT luna, judet_emitere j, COALESCE(specie,grupa_specie) sp, SUM(volum_mc) v FROM norm_comercializare WHERE tip_cumparator='JURIDICA' AND context='apv_pf_pj' GROUP BY 1,2,3` },
+    { source: "exploatat", target: "transformare", params: [],
+      sql: `SELECT luna, judet_emitere j, COALESCE(specie,grupa_specie) sp, SUM(volum_mc) v FROM norm_expediere WHERE traseu='apv_depozit_direct' GROUP BY 1,2,3` },
+    { source: "import_ue", target: "transformare", params: [UE_27],
+      sql: `SELECT luna, judet_destinatie j, COALESCE(specie,grupa_specie) sp, SUM(volum_mc) v FROM norm_import WHERE tara_origine = ANY($1) GROUP BY 1,2,3` },
+    { source: "import_non_ue", target: "transformare", params: [UE_27],
+      sql: `SELECT luna, judet_destinatie j, COALESCE(specie,grupa_specie) sp, SUM(volum_mc) v FROM norm_import WHERE NOT (tara_origine = ANY($1)) OR tara_origine IS NULL GROUP BY 1,2,3` },
+    { source: "transformare", target: "consum_pf", params: [],
+      sql: `SELECT luna, judet_emitere j, COALESCE(specie,grupa_specie) sp, SUM(volum_mc) v FROM norm_comercializare WHERE tip_cumparator='FIZICA' AND context='depozit_blr' GROUP BY 1,2,3` },
+    { source: "transformare", target: "consum_pj", params: [],
+      sql: `SELECT luna, judet_emitere j, COALESCE(specie,grupa_specie) sp, SUM(volum_mc) v FROM norm_comercializare WHERE tip_cumparator='JURIDICA' AND context='depozit_blr' GROUP BY 1,2,3` },
+    { source: "transformare", target: "produse_finite", params: [],
+      sql: `SELECT luna, judet_depozit j, specie sp, SUM(volum_mc) v FROM norm_produs_finit_inventar GROUP BY 1,2,3` },
+    { source: "transformare", target: "consum_tehnologic", params: [],
+      sql: `SELECT luna, judet_depozit j, specie sp, SUM(volum_mc) v FROM norm_consum_propriu GROUP BY 1,2,3` },
+    { source: "transformare", target: "export_non_ue", params: [UE_27],
+      sql: `SELECT luna, judet_emitere j, specie sp, SUM(volum_mc) v FROM norm_export WHERE tara IS NOT NULL AND tara NOT IN ('România','Romania') AND NOT (tara = ANY($1)) GROUP BY 1,2,3` },
+    { source: "transformare", target: "export_ue", params: [UE_27],
+      sql: `SELECT luna, judet_emitere j, specie sp, SUM(volum_mc) v FROM norm_export WHERE tara = ANY($1) GROUP BY 1,2,3` },
+    { source: "transformare", target: "pierderi", params: [],
+      sql: `SELECT luna, judet_depozit j, specie sp, SUM(volum_mc) v FROM norm_pierderi GROUP BY 1,2,3` },
+  ];
+
+  const specii: string[] = [];
+  const judete: string[] = [];
+  const spMap = new Map<string, number>();
+  const jMap = new Map<string, number>();
+  const idxOf = (map: Map<string, number>, arr: string[], raw: unknown) => {
+    const name = raw == null || String(raw).trim() === "" ? "(necunoscut)" : String(raw).trim();
+    let i = map.get(name);
+    if (i === undefined) { i = arr.length; map.set(name, i); arr.push(name); }
+    return i;
+  };
+  const facts: number[][] = []; // [linkIdx, luna, specieIdx, judetIdx, value_m3]
+  for (let li = 0; li < FACT_LINKS.length; li++) {
+    const { rows } = await client.query(FACT_LINKS[li].sql, FACT_LINKS[li].params);
+    for (const r of rows as Array<{ luna: number; j: string; sp: string; v: string }>) {
+      const v = m3(Number(r.v));
+      if (v <= 0) continue;
+      facts.push([li, r.luna, idxOf(spMap, specii, r.sp), idxOf(jMap, judete, r.j), v]);
+    }
+  }
+  // ======================================================================
+  // FACTS pt. FILTRE — modul SORTIMENTE. Reutilizează aceleași dicționare
+  // specii/judete (idxOf cu spMap/jMap), ca filtrul să persiste între moduri.
+  //   exploTier1: [tier1Idx, luna, specieIdx, judetIdx, value]
+  //   sortUse:    [sortimentIdx, useIdx, luna, specieIdx, judetIdx, value]
+  // ======================================================================
+  const USES = ["consum_pf", "consum_pj", "export_non_ue", "export_ue", "consum_tehnologic", "pierderi"];
+  const sortimente: string[] = [];
+  const sortMap = new Map<string, number>();
+
+  // exploatat → tier1
+  const exploTier1: number[][] = [];
+  {
+    const { rows } = await client.query(
+      `SELECT luna, judet_emitere j, COALESCE(specie,grupa_specie) sp, sortiment so, SUM(volum_mc) v
+       FROM norm_expediere WHERE traseu IN ('apv_pf_pj','apv_depozit_direct') AND sortiment = ANY($1)
+       GROUP BY 1,2,3,4`,
+      [TIER1],
+    );
+    for (const r of rows as Array<{ luna: number; j: string; sp: string; so: string; v: string }>) {
+      const v = m3(Number(r.v));
+      if (v <= 0) continue;
+      exploTier1.push([TIER1.indexOf(r.so), r.luna, idxOf(spMap, specii, r.sp), idxOf(jMap, judete, r.j), v]);
+    }
+  }
+  // sortiment → utilizare (vânzări/ieșiri reale)
+  const sortUse: number[][] = [];
+  {
+    const { rows } = await client.query(
+      `SELECT luna, j, sp, sortiment so, u, SUM(v) v FROM (
+         SELECT luna, judet_emitere j, COALESCE(specie,grupa_specie) sp, sortiment, 'consum_pf' u, volum_mc v FROM norm_comercializare WHERE tip_cumparator='FIZICA' AND context IN ('apv_pf_pj','depozit_blr')
+         UNION ALL SELECT luna, judet_emitere, COALESCE(specie,grupa_specie), sortiment, 'consum_pj', volum_mc FROM norm_comercializare WHERE tip_cumparator='JURIDICA' AND context IN ('apv_pf_pj','depozit_blr')
+         UNION ALL SELECT luna, judet_emitere, specie, sortiment, CASE WHEN tara = ANY($1) THEN 'export_ue' ELSE 'export_non_ue' END, volum_mc FROM norm_export WHERE tara IS NOT NULL AND tara NOT IN ('România','Romania')
+         UNION ALL SELECT luna, judet_depozit, specie, sortiment, 'consum_tehnologic', volum_mc FROM norm_consum_propriu
+         UNION ALL SELECT luna, judet_depozit, specie, sortiment, 'pierderi', volum_mc FROM norm_pierderi
+       ) z WHERE sortiment IS NOT NULL GROUP BY 1,2,3,4,5`,
+      [UE_27],
+    );
+    for (const r of rows as Array<{ luna: number; j: string; sp: string; so: string; u: string; v: string }>) {
+      const v = m3(Number(r.v));
+      if (v <= 0) continue;
+      sortUse.push([
+        idxOf(sortMap, sortimente, r.so),
+        USES.indexOf(r.u),
+        r.luna,
+        idxOf(spMap, specii, r.sp),
+        idxOf(jMap, judete, r.j),
+        v,
+      ]);
+    }
+  }
+  // atribuirea produs←tier1 (proporții globale din transformare), pe index
+  const prodAttr: Record<number, number[]> = {};
+  for (const [pname, mp] of Object.entries(prodFromTier1)) {
+    const si = sortMap.get(pname);
+    if (si === undefined) continue;
+    const tot = TIER1.reduce((a, t) => a + (mp[t] ?? 0), 0);
+    prodAttr[si] = TIER1.map((t) => (tot > 0 ? (mp[t] ?? 0) / tot : t === "Lemn rotund" ? 1 : 0));
+  }
+
+  const luniArr = Array.from({ length: 12 }, (_, i) => i + 1);
+  // scriem AMBELE fișiere cu dicționarele FINALE (specii/judete completate de ambele)
+  writeFileSync(
+    `${outDir}/flux_facts.json`,
+    JSON.stringify({
+      generated_at: new Date().toISOString(),
+      links: FACT_LINKS.map((l) => ({ source: l.source, target: l.target })),
+      specii,
+      judete,
+      luni: luniArr,
+      facts,
+    }),
+  );
+  writeFileSync(
+    `${outDir}/flux_facts_sort.json`,
+    JSON.stringify({
+      generated_at: new Date().toISOString(),
+      specii,
+      judete,
+      luni: luniArr,
+      tier1: TIER1,
+      uses: USES,
+      useLabels: USES.map((u) => USE_LABEL[u]),
+      sortimente,
+      prodAttr,
+      exploTier1,
+      sortUse,
+    }),
+  );
+  console.log(`✓ data/flux_facts.json — ${facts.length} celule | flux_facts_sort.json — ${exploTier1.length + sortUse.length} celule, ${sortimente.length} sortimente`);
 
   await client.end();
 
