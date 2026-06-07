@@ -239,6 +239,39 @@ fără traseu propriu trasabil. *Confidence: HIGH existență, LOW destinație.*
 > ≈ nivelul APV/parchet, NU o etapă fizică intermediară distinctă cu intrări
 > proprii demonstrabile.
 
+## E3. Modul „Sortimente" — fluxul complet pe sortimente (2026-06-07)
+
+Toggle-ul „Nivel detaliu" (Etape ↔ Sortimente) comută la o vedere care arată
+fluxul **complet**, pe 4 tiere, până la utilizarea finală (nu doar o
+clasificare de sortimente):
+
+```
+Lemn exploatat → [Lemn rotund, Lemn de foc] → [produse] → [utilizare finală]
+```
+
+| Tier | Conținut | Sursă | Conservă? |
+|---|---|---|---|
+| 0→1 | exploatat → Lemn rotund (10,8M) / Lemn de foc (7,1M) | `expediere` pe sortiment | ✅ |
+| 1→final direct | Lemn de foc → Consum PF (foc vândut ca atare) etc. | vânzări pe sortiment | ✅ |
+| 1→2 | Lemn rotund → Cherestele / Rumeguș / Coajă … | atribuit din transformare | aprox. |
+| 2→final | Cherestele → Export / Consum PJ / … | vânzări pe sortiment | ✅ |
+
+**Tier-ul final (sortiment → destinație) e din date de VÂNZARE reale** (nu
+throughput) și **conservă cu modul Etape**: Consum PF pe sortimente = 7.825 =
+Consum PF din Etape (la fel PJ, export, tehnologic, pierderi).
+
+**Atribuirea produs←sortat** (cât din Cherestele provine din Lemn rotund) e
+**proporțională cu procesele verbale de transformare** — aproximare necesară,
+fiindcă transformarea e throughput. Restul (lemn devenit produs, dar nevândut)
+= nodul **„Produse finite / stoc"** (rezidual onest).
+
+**Fără noduri duplicate** (corecție 2026-06-07): „Lemn rotund" și „Lemn de foc"
+apar DOAR în tier1 (forma sortată). Partea vândută netransformat merge direct
+tier1→utilizare (skip-link), nu reapare ca produs în dreapta.
+
+**Control fluxuri minore**: implicit ascunde linkurile sub ~0,6% din intrare;
+checkbox „Arată fluxurile minore" le afișează pe toate.
+
 ## F. Filtre (paritate cu BLR)
 
 | Filtru BLR | La noi | Notă |
@@ -249,9 +282,53 @@ fără traseu propriu trasabil. *Confidence: HIGH existență, LOW destinație.*
 | Geografie (RO + 41 regiuni) | ✅ 42 județe | euroregiuni/provincii = grupări derivabile |
 | Nivel detaliu (Etape ↔ Sortimente) | ✅ = mecanismul de expand | |
 
-v1 livrează diagrama + expand **fără** filtrele aplicate încă (vederea
-națională, totaluri 2024). Filtrele (lună/specie/județ) se adaugă în v2:
-scriptul de export va emite cuburi pre-agregate sau se trece la API live.
+### Implementare (2026-06-07)
+
+Filtrele **Lună / Specie / Județ** sunt implementate prin **re-agregare
+client-side** peste un dataset defalcat — fără backend, JSON static (decizia
+utilizatoarei):
+
+- **`scripts/export-sankey.ts`** emite `data/flux_facts.json`: pentru fiecare
+  link Etape, defalcarea pe `(lună, specie, județ)` — **91.438 celule**, 92
+  specii (toate, **fără maparea BLR la 19**), 42 județe. ~1,3MB, încărcat lazy.
+- **`lib/sankey/facts.ts`** (`applyFilter`): filtrează celulele pe selecție,
+  re-agregă în valori de link, recalculează rezidualul, reconstruiește nodurile.
+  Verificat: suma facts pe orice subset = query DB direct (ex. specie „Fag").
+- **`components/sankey/MultiSelect.tsx`**: dropdown cu checkbox-uri + Toate/
+  Niciuna + căutare (pt. specii). Buton „Resetează filtre".
+- Specie = `COALESCE(specie, grupa_specie)` — aceleași valori, coloane diferite
+  (vezi `05` §rafinat).
+
+Filtrele se aplică pe **ambele moduri** (Etape + Sortimente). Sortimente
+folosește `flux_facts_sort.json` (defalcare pe `(lună, specie, județ,
+sortiment, destinație)`, ~137k celule, ~2,2MB) + `applySortFilter`, care
+reconstruiește structura pe 4 tiere din facts filtrate. Dicționarele
+specii/județe sunt **partajate** între cele 2 fișiere → filtrul persistă când
+comuți modul.
+
+**Limitări v1**: **expand-ul e dezactivat** când un filtru e activ (defalcările
+expand pe țări ar necesita cuburi 4D — viitor). Anul nu e filtru (doar 2024).
+
+### Rezidualul NU se afișează la filtrare (finding: clasificare per-specie)
+
+Nodul „Stoc inițial / nereconciliat" (0,56% național) e un artefact de
+reconciliere **național**. Per **specie/județ**, ledgerul de intrare
+(`expediere`) și cele de ieșire (`comercializare`/`produs_finit`/…) au
+**clasificări diferite**, deci gap-uri mari care **se anulează abia național**:
+
+| Specie | intrare (mii) | ieșire (mii) | gap |
+|---|--:|--:|--:|
+| Molid | 5.506 | 6.283 | +777 |
+| **Pin silvestru** | **48** | **628** | **+580** |
+| Fag | 3.750 | 3.617 | −133 |
+
+Pin silvestru are de 13× mai multe *produse* decât *lemn rotund de pin* intrat
+— clasificarea speciei diferă între ledgere. De aceea recalcularea rezidualului
+per-filtru era înșelătoare (creștea când deselectai specii cu gap negativ). →
+**La filtrare nu mai afișăm nod rezidual**; nodul `Transformare` poate fi ușor
+dezechilibrat (onest), cu o notă explicativă. Re-agregarea în sine e corectă
+(suma facts = query DB pe orice subset). Acesta e și un **finding de teză**:
+inconsistența de clasificare a speciilor în SUMAL între etape.
 
 ## G. Stack tehnic
 

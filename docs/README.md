@@ -42,6 +42,7 @@ Rezultate la un moment dat. Valoare de referință + material pentru lucrare.
 | [`17-sankey-flux-tehnologic.md`](17-sankey-flux-tehnologic.md) | **Sankey expandabil** — secțiunea „Flux tehnologic" în `frontend-v2/`: vedere simplă BLR-like + expand la etapele reale SUMAL (model, contabilizare, incertitudini) |
 | [`18-validare-numerica-blr-2024.md`](18-validare-numerica-blr-2024.md) | **Validare numerică** — pipeline-ul nostru vs BLR 2024, nod cu nod (totaluri import/export identice; finding-uri de clasificare) |
 | [`19-pp-inflow-investigation.md`](19-pp-inflow-investigation.md) | **Investigație PP** — nu putem demonstra intrări fizice în Platforma Primară; statutul PP→PF/PJ/Export = suprapunere de ledger, nu recirculare (definiții oficiale BLR p.6–7) |
+| [`20-reconciliere-noduri-finale-blr.md`](20-reconciliere-noduri-finale-blr.md) | **Reconciliere TOATE nodurile** vs BLR 2024 — marginile (intrări + utilizare) se reconciliază cvasi-exact; nodurile intermediare (fasonat/sortat/prelucrat) NU (reconstrucții BLR, gross vs net) |
 | [`reference/canonical-headers.txt`](reference/canonical-headers.txt) | Coloanele reale per fișier canonic |
 
 ### 🔄 Living (se actualizează continuu)
