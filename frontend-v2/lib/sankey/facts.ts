@@ -4,7 +4,65 @@
  * aici filtrăm și re-agregăm în valori de link → date Sankey filtrate.
  * Vezi docs/17 §F.
  */
-import type { FluxSankeyData, SankeyLinkDef, SankeyNodeDef } from "./types";
+import type {
+  ExpandChild,
+  ExpandDef,
+  FluxSankeyData,
+  SankeyLinkDef,
+  SankeyNodeDef,
+} from "./types";
+
+export interface ExpandFactsData {
+  specii: string[];
+  judete: string[];
+  luni: number[];
+  /** node → { mode, note?, children, facts:[childIdx, luna, spIdx, jIdx, v] }. */
+  expands: Record<
+    string,
+    { mode: string; note?: string; children: string[]; facts: number[][] }
+  >;
+}
+
+/** Re-agregă defalcările de expand pentru filtru (top 6 + „Alte" la source/sink). */
+export function buildFilteredExpand(
+  ef: ExpandFactsData,
+  sel: FilterSel,
+): Record<string, ExpandDef> {
+  const luniAll = sel.luni.size >= ef.luni.length;
+  const spAll = sel.specii.size >= ef.specii.length;
+  const jAll = sel.judete.size >= ef.judete.length;
+  const inc = (l: number, sp: number, j: number) =>
+    (luniAll || sel.luni.has(l)) && (spAll || sel.specii.has(sp)) && (jAll || sel.judete.has(j));
+
+  const out: Record<string, ExpandDef> = {};
+  for (const [node, e] of Object.entries(ef.expands)) {
+    const vals = new Array<number>(e.children.length).fill(0);
+    for (const [ci, l, sp, j, v] of e.facts) if (inc(l, sp, j)) vals[ci] += v;
+
+    if (e.mode === "series") {
+      const children: ExpandChild[] = e.children.map((label, i) => ({
+        id: `${node}__${i === 0 ? "pp" : "depozit"}`,
+        label,
+        value: vals[i],
+        note: i === e.children.length - 1 ? "include recirculare" : undefined,
+      }));
+      if (children.some((c) => c.value > 0)) out[node] = { mode: "series", note: e.note, children };
+      continue;
+    }
+    const idx = e.children.map((_, i) => i).filter((i) => vals[i] > 0).sort((a, b) => vals[b] - vals[a]);
+    if (idx.length === 0) continue;
+    const children: ExpandChild[] = idx.slice(0, 6).map((i) => ({
+      id: `${node}__${i}`,
+      label: e.children[i],
+      value: vals[i],
+    }));
+    const rest = idx.slice(6);
+    const restSum = rest.reduce((a, i) => a + vals[i], 0);
+    if (restSum > 0) children.push({ id: `${node}__alte`, label: `Alte (${rest.length})`, value: restSum });
+    out[node] = { mode: e.mode as ExpandDef["mode"], children };
+  }
+  return out;
+}
 
 export interface FactsData {
   generated_at: string;
@@ -116,11 +174,16 @@ export function allSelected(sel: FilterSel, facts: FactsData): boolean {
   );
 }
 
-/** Datele Etape re-agregate pentru filtrul dat. Expand dezactivat (expand:{}). */
+/**
+ * Datele Etape re-agregate pentru filtrul dat. Dacă `expandFacts` e dat,
+ * defalcările de expand sunt și ele re-agregate (top 6 + „Alte") → nodurile
+ * rămân expandabile sub filtru; altfel `expand:{}`.
+ */
 export function applyFilter(
   data: FluxSankeyData,
   facts: FactsData,
   sel: FilterSel,
+  expandFacts?: ExpandFactsData,
 ): FluxSankeyData {
   const luniAll = sel.luni.size >= facts.luni.length;
   const spAll = sel.specii.size >= facts.specii.length;
@@ -161,5 +224,6 @@ export function applyFilter(
     .filter((n) => present.has(n.id))
     .map((n) => ({ ...n, value: Math.max(inV[n.id] ?? 0, outV[n.id] ?? 0) }));
 
-  return { ...data, nodes, links, expand: {} };
+  const expand = expandFacts ? buildFilteredExpand(expandFacts, sel) : {};
+  return { ...data, nodes, links, expand };
 }

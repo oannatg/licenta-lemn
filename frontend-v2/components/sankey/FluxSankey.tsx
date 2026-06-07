@@ -13,6 +13,7 @@ import {
   allSelected,
   applyFilter,
   applySortFilter,
+  type ExpandFactsData,
   type FactsData,
   type SortFactsData,
 } from "@/lib/sankey/facts";
@@ -109,6 +110,7 @@ export function FluxSankey({ data, height: heightProp, initialExpanded, initialM
   // ---- filtre (re-agregare client-side din flux_facts.json) ----
   const [facts, setFacts] = React.useState<FactsData | null>(null);
   const [sortFacts, setSortFacts] = React.useState<SortFactsData | null>(null);
+  const [expandFacts, setExpandFacts] = React.useState<ExpandFactsData | null>(null);
   const [selLuni, setSelLuni] = React.useState<Set<number>>(() => new Set(LUNI_ALL));
   const [selSpecii, setSelSpecii] = React.useState<Set<number>>(new Set());
   const [selJudete, setSelJudete] = React.useState<Set<number>>(new Set());
@@ -126,17 +128,20 @@ export function FluxSankey({ data, height: heightProp, initialExpanded, initialM
     return () => ro.disconnect();
   }, []);
 
-  // încarcă lazy datele de filtrare (Etape ~1,3MB + Sortimente ~2,2MB) după montare
+  // încarcă lazy datele de filtrare (Etape ~1,3MB + Sortimente ~2,2MB +
+  // defalcări expand ~0,7MB) după montare
   React.useEffect(() => {
     let alive = true;
     Promise.all([
       import("@/data/flux_facts.json"),
       import("@/data/flux_facts_sort.json"),
-    ]).then(([m1, m2]) => {
+      import("@/data/flux_facts_expand.json"),
+    ]).then(([m1, m2, m3]) => {
       if (!alive) return;
       const f = (m1.default ?? m1) as unknown as FactsData;
       setFacts(f);
       setSortFacts((m2.default ?? m2) as unknown as SortFactsData);
+      setExpandFacts((m3.default ?? m3) as unknown as ExpandFactsData);
       setSelSpecii(new Set(f.specii.map((_, i) => i)));
       setSelJudete(new Set(f.judete.map((_, i) => i)));
     });
@@ -152,19 +157,19 @@ export function FluxSankey({ data, height: heightProp, initialExpanded, initialM
 
   const etapeData = React.useMemo(() => {
     if (!facts || !isFiltered) return data;
-    return applyFilter(data, facts, { luni: selLuni, specii: selSpecii, judete: selJudete });
-  }, [data, facts, isFiltered, selLuni, selSpecii, selJudete]);
+    return applyFilter(
+      data,
+      facts,
+      { luni: selLuni, specii: selSpecii, judete: selJudete },
+      expandFacts ?? undefined,
+    );
+  }, [data, facts, isFiltered, selLuni, selSpecii, selJudete, expandFacts]);
 
   const sortStruct = React.useMemo(() => {
     if (isSortFiltered && sortFacts)
       return applySortFilter(sortFacts, { luni: selLuni, specii: selSpecii, judete: selJudete });
     return data.sortimente ?? { nodes: [], links: [] };
   }, [data, sortFacts, isSortFiltered, selLuni, selSpecii, selJudete]);
-
-  // expand-ul nu se aplică pe datele filtrate → colapsăm
-  React.useEffect(() => {
-    if (isFiltered) setExpandedIds(new Set());
-  }, [isFiltered]);
 
   const specOpts = React.useMemo<MsOption[]>(
     () => (facts ? facts.specii.map((s, i) => ({ value: i, label: s })) : []),
@@ -186,8 +191,8 @@ export function FluxSankey({ data, height: heightProp, initialExpanded, initialM
     () =>
       mode === "sortimente"
         ? sortimenteGraph(sortStruct, showMinor)
-        : buildGraph(etapeData, isFiltered ? new Set() : expandedIds),
-    [sortStruct, etapeData, expandedIds, mode, showMinor, isFiltered],
+        : buildGraph(etapeData, expandedIds),
+    [sortStruct, etapeData, expandedIds, mode, showMinor],
   );
 
   // la SCHIMBAREA modului, resetăm expand/hover/drag (id-urile nu se transferă).
@@ -411,9 +416,7 @@ export function FluxSankey({ data, height: heightProp, initialExpanded, initialM
         )}
         <span className="text-muted-foreground">
           {mode === "etape"
-            ? isFiltered
-              ? "Filtrat. Șterge filtrele ca să poți desface noduri."
-              : "Trage nodurile; click pe + pentru detaliu."
+            ? "Trage nodurile; click pe + pentru detaliu."
             : "Trage nodurile ca să le rearanjezi."}
         </span>
         <span className="grow" />

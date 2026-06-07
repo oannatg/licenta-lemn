@@ -292,8 +292,9 @@ utilizatoarei):
   link Etape, defalcarea pe `(lună, specie, județ)` — **91.438 celule**, 92
   specii (toate, **fără maparea BLR la 19**), 42 județe. ~1,3MB, încărcat lazy.
 - **`lib/sankey/facts.ts`** (`applyFilter`): filtrează celulele pe selecție,
-  re-agregă în valori de link, recalculează rezidualul, reconstruiește nodurile.
-  Verificat: suma facts pe orice subset = query DB direct (ex. specie „Fag").
+  re-agregă în valori de link, reconstruiește nodurile (fără rezidual la
+  filtrare — vezi mai jos). Verificat: suma facts pe orice subset = query DB
+  direct (ex. specie „Fag").
 - **`components/sankey/MultiSelect.tsx`**: dropdown cu checkbox-uri + Toate/
   Niciuna + căutare (pt. specii). Buton „Resetează filtre".
 - Specie = `COALESCE(specie, grupa_specie)` — aceleași valori, coloane diferite
@@ -306,8 +307,31 @@ reconstruiește structura pe 4 tiere din facts filtrate. Dicționarele
 specii/județe sunt **partajate** între cele 2 fișiere → filtrul persistă când
 comuți modul.
 
-**Limitări v1**: **expand-ul e dezactivat** când un filtru e activ (defalcările
-expand pe țări ar necesita cuburi 4D — viitor). Anul nu e filtru (doar 2024).
+### Expand sub filtru (2026-06-07, ridică limitarea v1)
+
+**v1**: expand-ul era **dezactivat** la filtrare — defalcările per nod (țări de
+origine/destinație, sortimente) erau pre-calculate **național**, deci nu s-ar fi
+potrivit cu un subset filtrat; le gândeam ca necesitând „cuburi 4D".
+
+**Rezolvat**: aceeași rețetă ca filtrele de bază — un al treilea fișier defalcat:
+
+- **`export-sankey.ts`** emite `data/flux_facts_expand.json`: pentru fiecare nod
+  expandabil, defalcarea copiilor pe `(lună, specie, județ)` — **48.477 celule**,
+  ~0,7MB. Dicționarele specii/județe **partajate** cu celelalte facts.
+- **`facts.ts`** (`buildFilteredExpand`): re-agregă copiii pe selecție, păstrează
+  **top 6 + „Alte (n)"** la nodurile source/sink (import/export/produse), iar
+  seria `Transformare` rămâne pe 2 etape. `applyFilter` întoarce acum
+  `expand`-ul filtrat (nu `{}`), deci nodurile rămân expandabile sub filtru.
+- Cheile expand sunt **identice** național ↔ filtrat → `expandedIds` și chip-urile
+  rămân valide când activezi/dezactivezi filtrul (nu se mai colapsează forțat).
+
+Verificat: copiii filtrați = query DB pe orice subset (ex. `produse_finite` la
+specia Fag: `Tocătură necertif. 510.461`, `Cherestele 217.195` = DB ±5 m³, doar
+rotunjire; `export_ue` la luna 6 păstrează doar UE-27, exclude China/EAU/Japonia).
+Banda se scalează din valoarea (filtrată) a linkului, proporțional cu copiii →
+corectă chiar dacă suma copiilor diferă ușor de nodul-părinte.
+
+**Rămâne în afara filtrului**: anul (doar 2024, scope teză).
 
 ### Rezidualul NU se afișează la filtrare (finding: clasificare per-specie)
 
@@ -344,16 +368,21 @@ inconsistența de clasificare a speciilor în SUMAL între etape.
   `--muted`, `--border`) → consistent cu restul `frontend-v2`, dark mode din
   oficiu.
 
-## H. Fișiere adăugate (v1)
+## H. Fișiere adăugate
 
 ```
-docs/17-sankey-flux-tehnologic.md            ← acest document
-frontend-v2/scripts/export-sankey.ts         ← DB → JSON (noduri+linkuri+expand)
-frontend-v2/data/flux_sankey.json            ← generat
-frontend-v2/lib/sankey/types.ts              ← tipuri
-frontend-v2/lib/sankey/graph.ts              ← colapsare/expand → {nodes,links}
-frontend-v2/components/sankey/FluxSankey.tsx ← componenta (layout + interacțiune)
-frontend-v2/app/flux-tehnologic/page.tsx     ← pagina secțiunii
+docs/17-sankey-flux-tehnologic.md             ← acest document
+frontend-v2/scripts/export-sankey.ts          ← DB → JSON (Sankey + facts pt. filtre)
+frontend-v2/data/flux_sankey.json             ← model național (noduri+linkuri+expand)
+frontend-v2/data/flux_facts.json              ← defalcare Etape pe lună×specie×județ
+frontend-v2/data/flux_facts_sort.json         ← defalcare Sortimente (4 tiere)
+frontend-v2/data/flux_facts_expand.json       ← defalcare copii expand (sub filtru)
+frontend-v2/lib/sankey/types.ts               ← tipuri
+frontend-v2/lib/sankey/graph.ts               ← colapsare/expand → {nodes,links}
+frontend-v2/lib/sankey/facts.ts               ← re-agregare client-side (filtre+expand)
+frontend-v2/components/sankey/MultiSelect.tsx ← dropdown filtre
+frontend-v2/components/sankey/FluxSankey.tsx  ← componenta (layout + interacțiune)
+frontend-v2/app/flux-tehnologic/page.tsx      ← pagina secțiunii
 ```
 
 ## I. Incertitudini rămase / open questions
@@ -366,8 +395,9 @@ frontend-v2/app/flux-tehnologic/page.tsx     ← pagina secțiunii
 3. **„Produse finite" vs „Consum"**: le tratăm ca sink-uri disjuncte (ca BLR).
    Faptul că balanța aproape se închide (0.74%) sugerează că nu se
    dublu-numără grosier — dar nu e dovedit formal.
-4. **Filtre**: v1 e doar național/2024. Granularitatea pe lună/specie/județ
-   există în date (vezi §F), dar necesită fie cuburi pre-agregate, fie API.
+4. **Filtre** *(rezolvat 2026-06-07)*: implementate client-side prin re-agregare
+   peste facts statice (lună/specie/județ), inclusiv expand sub filtru — fără API
+   sau cuburi pre-agregate. Vezi §F. Rămâne doar 2024 (scope teză).
 5. **Expand „Transformare"**: sub-graful e *ilustrativ* (throughput, nu flux
    conservat). De decis dacă în v2 îl modelăm ca flux real input→output cu
    randamente (necesită maparea sortiment_input → sortiment_output).

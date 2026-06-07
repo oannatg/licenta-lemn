@@ -521,8 +521,62 @@ async function main() {
     prodAttr[si] = TIER1.map((t) => (tot > 0 ? (mp[t] ?? 0) / tot : t === "Lemn rotund" ? 1 : 0));
   }
 
+  // ======================================================================
+  // FACTS pt. EXPAND sub filtru — defalcarea copiilor fiecărui nod expandabil
+  // pe (luna, specie, judet). Reutilizează spMap/jMap. childIdx = index în
+  // lista `children` a expand-ului respectiv.
+  // ======================================================================
+  const EXPAND_CFG: Array<{ node: string; mode: string; sql: string; params: unknown[] }> = [
+    { node: "import_ue", mode: "source", params: [UE_27],
+      sql: `SELECT tara_origine c, luna, COALESCE(specie,grupa_specie) sp, judet_destinatie j, SUM(volum_mc) v FROM norm_import WHERE tara_origine = ANY($1) GROUP BY 1,2,3,4` },
+    { node: "import_non_ue", mode: "source", params: [UE_27],
+      sql: `SELECT COALESCE(NULLIF(tara_origine,''),'Origine necunoscută') c, luna, COALESCE(specie,grupa_specie) sp, judet_destinatie j, SUM(volum_mc) v FROM norm_import WHERE tara_origine IS NULL OR tara_origine='' OR NOT (tara_origine = ANY($1)) GROUP BY 1,2,3,4` },
+    { node: "export_non_ue", mode: "sink", params: [UE_27],
+      sql: `SELECT tara c, luna, specie sp, judet_emitere j, SUM(volum_mc) v FROM norm_export WHERE tara IS NOT NULL AND tara NOT IN ('România','Romania') AND NOT (tara = ANY($1)) GROUP BY 1,2,3,4` },
+    { node: "export_ue", mode: "sink", params: [UE_27],
+      sql: `SELECT tara c, luna, specie sp, judet_emitere j, SUM(volum_mc) v FROM norm_export WHERE tara = ANY($1) GROUP BY 1,2,3,4` },
+    { node: "produse_finite", mode: "sink", params: [],
+      sql: `SELECT sortiment c, luna, specie sp, judet_depozit j, SUM(volum_mc) v FROM norm_produs_finit_inventar WHERE sortiment IS NOT NULL GROUP BY 1,2,3,4` },
+  ];
+  const expandsOut: Record<string, { mode: string; note?: string; children: string[]; facts: number[][] }> = {};
+  for (const cfg of EXPAND_CFG) {
+    const { rows } = await client.query(cfg.sql, cfg.params);
+    const children: string[] = [];
+    const cMap = new Map<string, number>();
+    const ef: number[][] = [];
+    for (const r of rows as Array<{ c: string; luna: number; sp: string; j: string; v: string }>) {
+      const v = m3(Number(r.v));
+      if (v <= 0) continue;
+      ef.push([idxOf(cMap, children, r.c), r.luna, idxOf(spMap, specii, r.sp), idxOf(jMap, judete, r.j), v]);
+    }
+    expandsOut[cfg.node] = { mode: cfg.mode, children, facts: ef };
+  }
+  // transformare = series (PP → depozit), throughput
+  {
+    const { rows } = await client.query(
+      `SELECT c, luna, specie sp, judet_depozit j, SUM(v) v FROM (
+         SELECT 'Sortare platformă primară' c, luna, specie, judet_depozit, volum_mc v FROM norm_transformare_platforma
+         UNION ALL SELECT 'Procesare depozit', luna, specie, judet_depozit, volum_mc FROM norm_transformare_depozit
+       ) z GROUP BY 1,2,3,4`,
+    );
+    const children = ["Sortare platformă primară", "Procesare depozit"];
+    const cMap = new Map(children.map((c, i) => [c, i] as [string, number]));
+    const ef: number[][] = [];
+    for (const r of rows as Array<{ c: string; luna: number; sp: string; j: string; v: string }>) {
+      const v = m3(Number(r.v));
+      if (v <= 0) continue;
+      ef.push([cMap.get(r.c) as number, r.luna, idxOf(spMap, specii, r.sp), idxOf(jMap, judete, r.j), v]);
+    }
+    expandsOut["transformare"] = {
+      mode: "series",
+      note: "Throughput de etapă; lemnul trece de mai multe ori prin sortare/debitare/tocare.",
+      children,
+      facts: ef,
+    };
+  }
+
   const luniArr = Array.from({ length: 12 }, (_, i) => i + 1);
-  // scriem AMBELE fișiere cu dicționarele FINALE (specii/judete completate de ambele)
+  // scriem TOATE fișierele cu dicționarele FINALE (specii/judete completate de toate)
   writeFileSync(
     `${outDir}/flux_facts.json`,
     JSON.stringify({
@@ -550,7 +604,12 @@ async function main() {
       sortUse,
     }),
   );
-  console.log(`✓ data/flux_facts.json — ${facts.length} celule | flux_facts_sort.json — ${exploTier1.length + sortUse.length} celule, ${sortimente.length} sortimente`);
+  writeFileSync(
+    `${outDir}/flux_facts_expand.json`,
+    JSON.stringify({ generated_at: new Date().toISOString(), specii, judete, luni: luniArr, expands: expandsOut }),
+  );
+  const expandCells = Object.values(expandsOut).reduce((a, e) => a + e.facts.length, 0);
+  console.log(`✓ flux_facts.json ${facts.length} | flux_facts_sort.json ${exploTier1.length + sortUse.length} | flux_facts_expand.json ${expandCells} celule`);
 
   await client.end();
 
