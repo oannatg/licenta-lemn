@@ -70,7 +70,8 @@ export default function OverviewPage() {
               <p className="text-[15px] leading-[1.65] text-foreground mb-4">
                 Suceava singur produce{" "}
                 <strong className="font-semibold">12,9%</strong> din volumul
-                autorizat național. Top zece județe totalizează jumătate.
+                autorizat național. Top zece județe totalizează{" "}
+                <strong className="font-semibold">54%</strong> — peste jumătate.
                 Carpații și Bucovina concentrează majoritatea autorizărilor.
               </p>
               <p className="text-[15px] leading-[1.65] text-muted">

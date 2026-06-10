@@ -135,7 +135,7 @@ export function JudetMap({ data }: { data: AutorizatJudet[] }) {
           </div>
         ) : (
           <div className="text-subtle italic border-t border-rule pt-3">
-            Suceava conduce cu ~12,9% din volumul național. Top 10 județe = jumătate din total.
+            Suceava conduce cu ~12,9% din volumul național. Top 10 județe = 54% din total (peste jumătate).
           </div>
         )}
       </div>

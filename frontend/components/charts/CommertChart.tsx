@@ -60,7 +60,8 @@ export function CommertChart() {
           Lemnul peste granițe, 2024
         </h3>
         <p className="font-sans text-xs text-muted">
-          Top 6 destinații și origini, raportate la totalul respectiv.
+          Top 6 destinații (export) și țări de expediție (import), raportate la
+          totalul respectiv.
         </p>
       </header>
 
@@ -81,7 +82,7 @@ export function CommertChart() {
       <div className="border-t border-rule pt-5">
         <div className="flex items-baseline justify-between mb-2">
           <p className="font-sans text-[10px] uppercase tracking-[0.18em] text-subtle">
-            Import · origini
+            Import · țară de expediție
           </p>
           <p className="font-sans text-[10px] text-subtle tabular-nums">
             total: {fmtMc(sumImp)}
