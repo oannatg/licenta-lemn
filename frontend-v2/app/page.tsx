@@ -13,12 +13,26 @@ export default function Home() {
         comercializat lemnul în România. Pornește de la diagrama fluxului tehnologic.
       </p>
 
-      <nav className="mt-8">
+      <nav className="mt-8 flex flex-wrap gap-3">
         <Link
           href="/flux-tehnologic"
           className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
         >
           Flux tehnologic
+          <ArrowRight className="size-4" />
+        </Link>
+        <Link
+          href="/flux-geografic"
+          className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+        >
+          Flux geografic
+          <ArrowRight className="size-4" />
+        </Link>
+        <Link
+          href="/flux-tendinte"
+          className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+        >
+          Tendințe
           <ArrowRight className="size-4" />
         </Link>
       </nav>
