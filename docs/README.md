@@ -47,6 +47,7 @@ Rezultate la un moment dat. Valoare de referință + material pentru lucrare.
 | [`22-flux-tendinte.md`](22-flux-tendinte.md) | **Tendințe și evoluții** — evoluția lunară 2024 (stocuri, intrări/ieșiri, transformare) în `frontend-v2` (`/flux-tendinte`) |
 | [`23-insighturi-pagina-principala.md`](23-insighturi-pagina-principala.md) | **Insighturi homepage** — verificare + corecții ale cifrelor narative vs DB la zi + insighturi noi |
 | [`24-pagina-principala-overview.md`](24-pagina-principala-overview.md) | **Pagina principală (Overview)** — scrollytelling care întregește Sankey-ul pe scroll (arhitectură „pânză fixă", întregire reversibilă, coregrafie carduri) |
+| [`25-pagina-metodologie.md`](25-pagina-metodologie.md) | **Pagina Metodologie** — conținutul public complet pentru `/metodologie` (draft de revizuit): platformă, sursa datelor, construcția fluxurilor, limitări, FAQ |
 | [`reference/canonical-headers.txt`](reference/canonical-headers.txt) | Coloanele reale per fișier canonic |
 
 ### 🔄 Living (se actualizează continuu)
