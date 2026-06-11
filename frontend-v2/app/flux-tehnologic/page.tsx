@@ -21,7 +21,7 @@ export default async function FluxTehnologicPage({
   const initialExpanded = expand ? expand.split(",").filter(Boolean) : undefined;
   const initialMode = mode === "sortimente" ? "sortimente" : undefined;
   return (
-    <main className="mx-auto max-w-[1400px] px-6 py-10">
+    <main className="mx-auto max-w-[1400px] px-6 pt-24 pb-10">
       <Link
         href="/"
         className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
