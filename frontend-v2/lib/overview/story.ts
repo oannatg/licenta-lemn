@@ -53,26 +53,13 @@ export const STAGES: StoryStageDef[] = [
     kicker: "Etapa 1 · Intrări",
     insights: [
       {
-        title: "Aproape tot e din pădurile noastre",
-        body: "≈92% din lemn vine din pădurile României. Importăm foarte puțin — doar ~7%.",
+        title: "Aproape tot lemnul din sistem provine din România",
+        body: "≈92% din volum provine din exploatări interne. Importurile și achizițiile din UE au un rol mult mai redus.",
       },
     ],
     topHeading: "Intrările în sistem",
-    topItems: [
-      {
-        label: "Lemn exploatat",
-        text: "volumul expediat din autorizațiile de tăiere — proxy pentru lemnul recoltat (≈18,0 mil. m³).",
-      },
-      { label: "Achiziții UE", text: "lemn adus din state ale Uniunii Europene (≈0,70 mil. m³)." },
-      {
-        label: "Import din afara UE",
-        text: "restul importurilor, din afara Uniunii Europene (≈0,74 mil. m³).",
-      },
-      {
-        label: "Stoc inițial / nereconciliat",
-        text: "diferența de balanță, afișată separat în loc să fie netezită (≈0,11 mil. m³).",
-      },
-    ],
+    topNote:
+      "Lemnul care circulă prin sistem provine în principal din exploatările forestiere realizate în România. La acestea se adaugă volume mai mici provenite din achiziții și importuri externe, precum și diferențe de balanță afișate separat pentru transparență.",
     nodes: ["exploatat", "import_ue", "import_non_ue", "rezidual"],
     links: [],
   },
@@ -82,12 +69,15 @@ export const STAGES: StoryStageDef[] = [
     insights: [
       {
         title: "Aproape 40% ajunge lemn de foc",
-        body: "La sortare, lemnul se desparte în lemn de lucru și lemn de foc — aproape 40% din tot lemnul tăiat ajunge lemn de foc, pentru încălzit.",
+        body: "O parte importantă a lemnului este clasificată încă din primele etape ca lemn de foc. Aproape 40% din volumul exploatat urmează acest traseu și este utilizat în principal pentru încălzire.",
       },
     ],
     topHeading: "Sortare la platforma primară",
+    // notă: formularea evită afirmația „lemnul ajunge într-o platformă primară"
+    // (intrarea fizică în PP nu e demonstrabilă din date — docs/19) și mutarea
+    // vânzărilor directe în aval de PP (benzile directe pleacă din exploatare).
     topNote:
-      "Toate intrările — lemn exploatat, importuri și stoc — se adună aici pentru sortare. Lățimea fiecărei benzi = volumul, în m³.",
+      "Înainte de procesare, lemnul care intră în acest circuit trece prin etapa de sortare, raportată în platformele primare. De aici, drumul continuă către depozite; lemnul vândut direct din exploatare ocolește această etapă.",
     nodes: [PP],
     links: [
       linkKey("exploatat", PP),
@@ -101,13 +91,13 @@ export const STAGES: StoryStageDef[] = [
     kicker: "Etapa 3 · Procesare",
     insights: [
       {
-        title: "Iese mai mult decât a intrat",
-        body: "Același lemn e prelucrat în mai multe treceri (debitat, tocat), așa că la final pare cu ~12% mai mult decât a intrat.",
+        title: "Același lemn apare de mai multe ori",
+        body: "La prima vedere, volumul procesat pare mai mare decât volumul care a intrat în sistem. În realitate, este același lemn urmărit în mai multe etape de prelucrare.",
       },
     ],
     topHeading: "Procesare la depozit",
     topNote:
-      "≈20,8 mil. m³ throughput cumulat — peste intrarea netă, fiindcă același lemn e procesat în mai multe treceri (sortare, debitare, tocare).",
+      "Dacă platforma primară organizează lemnul, depozitul este locul unde acesta începe să fie transformat. De aici pornesc majoritatea traseelor care duc către produse finite, consum sau export.",
     nodes: [DEPOZIT],
     links: [linkKey(PP, DEPOZIT)],
   },
@@ -116,23 +106,13 @@ export const STAGES: StoryStageDef[] = [
     kicker: "Etapa 4 · Ieșiri",
     insights: [
       {
-        title: "Lemn românesc tocmai în deșert",
-        body: "Lemnul de valoare (stejar, fag) se exportă până în Orientul Mijlociu — Emirate, Arabia Saudită, Liban.",
+        title: "De la pădurile României la piețe din întreaga lume",
+        body: "O parte din lemnul produs în România este exportată în întreaga lume, inclusiv către piețe din Orientul Mijlociu precum Emiratele Arabe Unite, Arabia Saudită sau Liban.",
       },
     ],
     topHeading: "Ieșirile din sistem",
-    topItems: [
-      {
-        label: "Consum persoane fizice",
-        text: "cea mai mare ieșire — lemn de foc și material pentru gospodării (≈7,8 mil. m³).",
-      },
-      { label: "Produse finite", text: "cherestea, tocătură, furnir, rumeguș ș.a. (≈6,0 mil. m³)." },
-      { label: "Consum persoane juridice", text: "vânzări către firme (≈2,2 mil. m³)." },
-      { label: "Consum tehnologic", text: "consumul propriu, intern al firmelor (≈1,7 mil. m³)." },
-      { label: "Export", text: "în afara UE (≈1,3 mil. m³) și în UE (≈0,48 mil. m³)." },
-      { label: "Pierderi", text: "lemn ieșit din sistem fără valorificare (≈0,06 mil. m³)." },
-    ],
-    topNote: "Liniile care ocolesc procesarea = lemn vândut direct din exploatare, fără depozit.",
+    topNote:
+      "La finalul fluxului, lemnul ajunge la utilizatorii săi finali sau este integrat în alte procese economice. Destinațiile diferă, de la consumul gospodăriilor până la export și utilizări industriale. Liniile care ocolesc procesarea reprezintă lemnul vândut direct din exploatare, fără a trece prin depozit.",
     nodes: [
       "consum_pf",
       "produse_finite",
@@ -174,8 +154,8 @@ for (const s of STAGES) {
 
 /** Textul pentru apelul la acțiune de la finalul poveștii. */
 export const STORY_CTA = {
-  heading: "Asta e imaginea de ansamblu.",
-  body: "Explorează fluxul în detaliu — filtrează pe lună, specie și județ, desfă fiecare etapă.",
+  heading: "Ai văzut imaginea de ansamblu.",
+  body: "Explorează fluxul în detaliu — filtrează pe lună, specie și județ.",
   button: "Explorează fluxul tehnologic",
   href: "/flux-tehnologic?expand=transformare",
 } as const;

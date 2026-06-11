@@ -37,35 +37,39 @@ export const GEO_SCENES: GeoScene[] = [
     kicker: "Geografic · Extern",
     insights: [
       {
-        title: "Lemnul ajunge pe tot globul",
-        body: "Lemnul românesc se exportă în zeci de țări — de la vecinii din UE până în Asia și Orientul Mijlociu.",
+        title: "Drumul nu se oprește la graniță",
+        body: "O parte din lemnul produs în România ajunge în zeci de țări, de la statele membre ale Uniunii Europene până la piețe din Asia și Orientul Mijlociu.",
       },
     ],
     topHeading: "Unde ajunge lemnul în lume",
-    topNote: "Țările se aprind după volumul de lemn exportat din România. România (maro) e referința.",
+    topNote:
+      "Harta evidențiază țările către care România exportă lemn. Intensitatea culorii reflectă volumul exportat către fiecare destinație.",
   },
   {
     id: "intern",
     kicker: "Geografic · Intern",
     insights: [
       {
-        title: "Suceava, capitala lemnului",
-        body: "Județul cu cea mai mare activitate — 12,9% din tot lemnul autorizat național. Cel mai mult lemn îi vine din Neamț.",
+        title: "Majoritatea lemnului nu pleacă foarte departe",
+        body: "Aproximativ trei sferturi din volumul exploatat rămâne în același județ. Harta evidențiază doar partea care circulă între județe.",
       },
       {
-        title: "Cea mai mare parte rămâne pe loc",
-        body: "≈77% din lemnul tăiat nu părăsește județul lui — pe hartă se vede doar restul, mișcarea inter-județeană.",
+        // „are ca punct de plecare sau destinație", nu „trece prin": tranzitul
+        // prin Suceava nu e demonstrabil din date — știm doar capetele fluxurilor
+        title: "Suceava concentrează cea mai mare activitate",
+        body: "Suceava este județul cu cel mai mare volum de lemn din sistem. O parte importantă a fluxurilor inter-județene are Suceava ca punct de plecare sau ca destinație.",
       },
     ],
     topHeading: "Cum se mișcă lemnul între județe",
-    topNote: "Suceava (maro) e destinația: celelalte județe se aprind după cât lemn trimit către ea. Pe pagina dedicată poți alege orice județ și orice direcție.",
+    topNote:
+      "Harta evidențiază fluxurile de lemn dintre județele României. În acest exemplu, Suceava este județul selectat, iar intensitatea culorii arată volumul transportat către această destinație.",
   },
 ];
 
 /** CTA-ul de la finalul secțiunii geografice. */
 export const GEO_CTA = {
-  heading: "Aceasta este imaginea de ansamblu.",
-  body: "Explorează fluxul geografic în detaliu — pe județ, direcție, lună, specie.",
+  heading: "Ai văzut imaginea de ansamblu.",
+  body: "Explorează fluxul în detaliu — filtrează pe județ, direcție, lună, specie.",
   button: "Explorează fluxul geografic",
   href: "/flux-geografic",
 } as const;

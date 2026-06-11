@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 const ITEMS: { k: string; v: string }[] = [
   { k: "2024", v: "anul datelor" },
   { k: "m³", v: "unitatea de volum" },
-  { k: "SUMAL 2.0", v: "sursa" },
+  { k: "SUMAL 2.0", v: "sursa datelor" },
 ];
 
 export function Legend({ className }: { className?: string }) {

@@ -26,23 +26,23 @@ export const TREND_SCENE: TrendScene = {
   kicker: "Tendințe · Stocuri",
   insights: [
     {
-      title: "Stocul „respiră” sezonier",
-      body: "Depozitele se umplu din ianuarie (5,4 mil. m³) spre vârful de primăvară-vară (≈6,1 mil. în mai), apoi coboară spre toamnă.",
+      title: "Stocurile cresc și scad odată cu sezonul",
+      body: "Volumul de lemn aflat în stoc nu rămâne constant. Depozitele se umplu treptat în prima parte a anului, apoi volumele încep să scadă spre toamnă.",
     },
     {
-      title: "Datele au cusururi — le arătăm",
-      body: "Noiembrie și decembrie exclud o eroare din SUMAL (stocul național întreg, ștampilat pe Ialomița). Restul lunilor coincid exact cu balanța oficială.",
+      title: "Transparența este parte din analiză",
+      body: "Unele valori au necesitat corecții sau excluderi pentru a evita rezultate înșelătoare. Atunci când identificăm astfel de situații, le documentăm și le explicăm explicit în pagina de Metodologie.",
     },
   ],
   topHeading: "Stocurile din depozite, lună de lună",
   topNote:
-    "Nivelul de stoc la finalul fiecărei luni (snapshot, nu flux) — presetul implicit al paginii dedicate.",
+    "Nu tot lemnul pleacă imediat mai departe. O parte rămâne temporar în depozite, iar acest grafic arată cum se modifică aceste stocuri pe parcursul anului.",
 };
 
 /** CTA-ul de la finalul capitolului (și al întregii pagini). */
 export const TREND_CTA = {
-  heading: "Aceasta e doar o serie.",
-  body: "Explorează evoluția oricărui flux — stocuri, intrări, ieșiri, transformări — pe județ, specie și sortiment.",
+  heading: "Ai văzut imaginea de ansamblu.",
+  body: "Explorează evoluția oricărui flux în detaliu — filtrează pe județ, specie și sortiment.",
   button: "Explorează tendințele",
   href: "/flux-tendinte",
 } as const;
