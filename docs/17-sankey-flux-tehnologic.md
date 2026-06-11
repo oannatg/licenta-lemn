@@ -401,3 +401,18 @@ frontend-v2/app/flux-tehnologic/page.tsx      ← pagina secțiunii
 5. **Expand „Transformare"**: sub-graful e *ilustrativ* (throughput, nu flux
    conservat). De decis dacă în v2 îl modelăm ca flux real input→output cu
    randamente (necesită maparea sortiment_input → sortiment_output).
+
+## J. Minimalizarea paginii (2026-06-11)
+
+Pagina `/flux-tehnologic` a fost redusă la esențial (cerință, după finalizarea
+Overview-ului): **titlu + un rând de context + graficul mare cu filtre**,
+direct pe fundal (cardul `bg-card` scos, container 1400 → 1600px, înălțime
+640 → 720px). S-au scos: linkul „Înapoi" (redundant cu meniul), descrierea
+lungă de sub titlu, grila `<dl>` de explicații de sub grafic, footerul cu
+surse (sursa e acum în rândul de context), hint-ul „Trage nodurile…" din
+toolbar și paragrafele statice din subsol. **Rămân** notele condiționate de
+date: descrierea nodului la hover și avertismentele ⚠ (reconciliere la
+filtrare, note de serie, atribuirea proporțională în modul Sortimente) — sunt
+integritate a datelor, nu terminologie. Raționament: cine ajunge aici vine din
+Overview cu contextul format; terminologia/metoda merg în pagina
+**/metodologie** (de scris — conținutul scos de aici e sursa).

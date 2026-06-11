@@ -414,11 +414,6 @@ export function FluxSankey({ data, height: heightProp, initialExpanded, initialM
             )}
           </>
         )}
-        <span className="text-muted-foreground">
-          {mode === "etape"
-            ? "Trage nodurile; click pe + pentru detaliu."
-            : "Trage nodurile ca să le rearanjezi."}
-        </span>
         <span className="grow" />
         {mode === "etape" &&
           expandedList.map((id) => (
@@ -580,22 +575,9 @@ export function FluxSankey({ data, height: heightProp, initialExpanded, initialM
         )}
       </div>
 
-      {/* SUBSOL: legendă + disclaimer */}
+      {/* SUBSOL: doar note condiționate de date (hover / filtrare / serie) —
+          explicațiile statice au fost mutate în /metodologie (minimalizare 2026-06-11) */}
       <div className="mt-3 space-y-2 text-xs text-muted-foreground">
-        {mode === "etape" ? (
-          <p>
-            Lățimea benzilor = <strong>m³</strong>. Click pe nodurile cu{" "}
-            <span className="font-semibold text-foreground">+</span> ca să vezi etapele reale; click
-            pe un sub-nod (sau pe chip-ul de sus) ca să le aduni la loc.
-          </p>
-        ) : (
-          <p>
-            Lățimea benzilor = <strong>m³</strong>. Fluxul complet: lemn exploatat → sortat (rotund /
-            de foc) → produse → utilizare finală. Bifează{" "}
-            <span className="font-semibold text-foreground">„Arată fluxurile minore"</span> pentru
-            sortimentele mici.
-          </p>
-        )}
         {hoveredDesc ? (
           <p className="text-foreground/80">{hoveredDesc}</p>
         ) : filterActive ? (
@@ -615,12 +597,7 @@ export function FluxSankey({ data, height: heightProp, initialExpanded, initialM
             Atribuirea produs←sortat e proporțională cu transformarea; „Produse finite / stoc" = lemn
             devenit produs, dar nevândut încă.
           </p>
-        ) : (
-          <p>
-            Vedere simplificată: coloana vertebrală din etapele reale SUMAL, nu cifrele netezite BLR.
-            Diferența de reconciliere e afișată ca nod separat, nu ascunsă.
-          </p>
-        )}
+        ) : null}
       </div>
     </div>
   );

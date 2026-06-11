@@ -113,3 +113,15 @@ Stoc depozite lunar (mii m³): noi `5362 5619 5843 6065 6071 6065 5942 5732 5647
    excluderea onestă.
 3. Axa Y auto-zoom poate exagera vizual variația fluxurilor; e o alegere de
    lizibilitate, semnalată prin etichetele de axă.
+
+## I. Minimalizarea paginii (2026-06-11)
+
+Pagina `/flux-tendinte` a fost redusă la esențial (cerință, după finalizarea
+Overview-ului): **titlu + un rând de context + graficul mare cu filtre**,
+direct pe fundal (cardul `bg-card` scos, container 1400 → 1600px, grafic
+420 → 520px). S-au scos: linkul „Înapoi", descrierea lungă de sub titlu, grila
+`<dl>` (Stocuri / Intrări & ieșiri / Transformări), footerul cu surse și
+paragraful static „Valori = …". **Rămân** avertismentele ⚠ condiționate de
+serie (stoc parchete = un singur punct; excluderea erorii IALOMIȚA nov/dec) —
+integritate a datelor, nu terminologie. Terminologia/metoda merg în
+**/metodologie** (conținutul scos de aici e sursa).

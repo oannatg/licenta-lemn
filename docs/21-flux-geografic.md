@@ -222,3 +222,15 @@ destinație declarată, posibil ≠ destinație finală).
 3. **Contextele comercializare**: alegerea reconciliată (vezi §C) diferă probabil
    de BLR; numerele pe categorii pot să nu fie identice cu ale lor — by design.
 4. Importurile cu origine necunoscută (~35k m³) nu se desenează extern (vezi §B).
+
+## J. Minimalizarea paginii (2026-06-11)
+
+Pagina `/flux-geografic` a fost redusă la esențial (cerință, după finalizarea
+Overview-ului): **titlu + un rând de context + harta mare cu filtre**, direct
+pe fundal (cardul `bg-card` scos, container 1400 → 1600px, hărți 460 → 560px).
+S-au scos: linkul „Înapoi", descrierea lungă de sub titlu, grila `<dl>` de
+explicații, footerul cu surse și subsolul static care explica codarea
+vizuală (județul maro / intensitatea verde). **Rămân**: legenda + boxele
+UE/non-UE din lateral și notele condiționate de date (țări fără geometrie,
+categoriile externe care nu colorează harta internă). Terminologia/metoda merg
+în **/metodologie** (conținutul scos de aici e sursa).

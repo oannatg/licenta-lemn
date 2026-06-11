@@ -9,6 +9,7 @@
  */
 import * as React from "react";
 import { MultiSelect, type MsOption } from "@/components/sankey/MultiSelect";
+import { SingleSelect } from "@/components/sankey/SingleSelect";
 import { ChoroplethMap } from "@/components/geo/ChoroplethMap";
 import {
   FLUX_INTERN,
@@ -48,41 +49,6 @@ function topCounty(base: GeoBase): number {
     }
   }
   return best;
-}
-
-/** dropdown nativ grupat Intrări/Ieșiri pentru filtrul „Flux". */
-function FluxSelect({
-  value,
-  onChange,
-  options,
-}: {
-  value: string;
-  onChange: (v: string) => void;
-  options: Array<{ key: string; label: string; group: "in" | "out" }>;
-}) {
-  const inOpts = options.filter((o) => o.group === "in");
-  const outOpts = options.filter((o) => o.group === "out");
-  return (
-    <label className="inline-flex items-center gap-1.5 text-xs">
-      <span className="text-muted-foreground">Flux:</span>
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="rounded-md border border-border bg-background px-2 py-1 text-xs font-medium text-foreground outline-none focus:border-primary"
-      >
-        <optgroup label="Intrări">
-          {inOpts.map((o) => (
-            <option key={o.key} value={o.key}>{o.label}</option>
-          ))}
-        </optgroup>
-        <optgroup label="Ieșiri">
-          {outOpts.map((o) => (
-            <option key={o.key} value={o.key}>{o.label}</option>
-          ))}
-        </optgroup>
-      </select>
-    </label>
-  );
 }
 
 export function FluxGeografic({ base }: { base: GeoBase }) {
@@ -195,42 +161,42 @@ export function FluxGeografic({ base }: { base: GeoBase }) {
 
   return (
     <div className="w-full">
-      {/* TABURI */}
-      <div className="mb-3 inline-flex overflow-hidden rounded-md border border-border text-xs">
-        {(["intern", "extern"] as const).map((t) => (
-          <button
-            key={t}
-            onClick={() => setTab(t)}
-            className={
-              "px-3 py-1 font-medium transition-colors " +
-              (tab === t ? "bg-primary text-primary-foreground" : "hover:bg-muted")
-            }
-          >
-            {t === "intern" ? "Flux intern" : "Flux extern"}
-          </button>
-        ))}
-      </div>
-
-      {/* TOOLBAR */}
+      {/* TOOLBAR: switch-ul intern/extern + toate filtrele pe UN singur rând
+          (ca la Flux tehnologic); Județ/Flux = SingleSelect, în aceeași
+          familie vizuală ca MultiSelect — nu <select> nativ de browser */}
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
-        {tab === "intern" && (
-          <label className="inline-flex items-center gap-1.5">
-            <span className="text-muted-foreground">Județ:</span>
-            <select
-              value={focusIdx}
-              onChange={(e) => setFocusIdx(Number(e.target.value))}
-              className="rounded-md border border-border bg-background px-2 py-1 text-xs font-medium text-foreground outline-none focus:border-primary"
+        <div className="inline-flex overflow-hidden rounded-md border border-border">
+          {(["intern", "extern"] as const).map((t) => (
+            <button
+              key={t}
+              onClick={() => setTab(t)}
+              className={
+                "px-3 py-1 font-medium transition-colors " +
+                (tab === t ? "bg-primary text-primary-foreground" : "hover:bg-muted")
+              }
             >
-              {judetOpts.map((o) => (
-                <option key={o.i} value={o.i}>{o.nume}</option>
-              ))}
-            </select>
-          </label>
+              {t === "intern" ? "Flux intern" : "Flux extern"}
+            </button>
+          ))}
+        </div>
+        {tab === "intern" && (
+          <SingleSelect
+            label="Județ"
+            search
+            value={focusIdx}
+            onChange={setFocusIdx}
+            options={judetOpts.map((o) => ({ value: o.i, label: o.nume }))}
+          />
         )}
-        <FluxSelect
+        <SingleSelect
+          label="Flux"
           value={tab === "intern" ? internFluxKey : externFluxKey}
           onChange={tab === "intern" ? setInternFluxKey : setExternFluxKey}
-          options={tab === "intern" ? FLUX_INTERN : FLUX_EXTERN}
+          options={(tab === "intern" ? FLUX_INTERN : FLUX_EXTERN).map((f) => ({
+            value: f.key,
+            label: f.label,
+            group: f.group === "in" ? "Intrări" : "Ieșiri",
+          }))}
         />
         <MultiSelect label="Lună" options={LUNI_OPT} selected={selLuni} onChange={setSelLuni} />
         <MultiSelect label="Specie" options={specOpts} selected={selSpecii} onChange={setSelSpecii} search />
@@ -252,8 +218,9 @@ export function FluxGeografic({ base }: { base: GeoBase }) {
         </span>
       </div>
 
-      {/* HARTĂ + LATERAL */}
-      <div className="flex flex-col gap-4 lg:flex-row">
+      {/* HARTĂ + LATERAL — mt-8: aer față de rândul de filtre (hărțile și
+          legenda stăteau prea lipite de toolbar) */}
+      <div className="mt-8 flex flex-col gap-4 lg:flex-row">
         <div className="min-w-0 flex-1">
           {tab === "intern" ? (
             roTopo ? (
@@ -266,11 +233,11 @@ export function FluxGeografic({ base }: { base: GeoBase }) {
                 values={internValuesByCod}
                 max={internRes.maxOther}
                 focusKey={focusCod}
-                height={460}
+                height={620}
                 showLabels
               />
             ) : (
-              <div className="flex h-[460px] items-center justify-center text-sm text-muted-foreground">
+              <div className="flex h-[620px] items-center justify-center text-sm text-muted-foreground">
                 Se încarcă harta…
               </div>
             )
@@ -284,10 +251,10 @@ export function FluxGeografic({ base }: { base: GeoBase }) {
               values={externRes.byIso}
               max={externRes.maxIso}
               focusKey={ROMANIA_ISO}
-              height={460}
+              height={620}
             />
           ) : (
-            <div className="flex h-[460px] items-center justify-center text-sm text-muted-foreground">
+            <div className="flex h-[620px] items-center justify-center text-sm text-muted-foreground">
               Se încarcă harta lumii…
             </div>
           )}
@@ -347,21 +314,8 @@ export function FluxGeografic({ base }: { base: GeoBase }) {
         </aside>
       </div>
 
-      {/* SUBSOL */}
-      <div className="mt-3 space-y-2 text-xs text-muted-foreground">
-        {tab === "intern" ? (
-          <p>
-            Județul selectat e <strong className="text-foreground">{dicts.judete[focusIdx]?.nume}</strong> (maro).
-            Celelalte județe sunt colorate după volumul de flux cu el (intensitate = m³). Doar fluxul
-            <strong> inter-județean</strong> e afișat — ce rămâne în județ nu se colorează.
-          </p>
-        ) : (
-          <p>
-            România (maro) e referința. Țările sunt colorate după volumul de{" "}
-            {dirIn ? "import către" : "export din"} România (intensitate = m³). Valori în m³, 2024.
-          </p>
-        )}
-      </div>
+      {/* fără subsol static — explicațiile codării vizuale → /metodologie
+          (minimalizare 2026-06-11); legenda + boxele din lateral rămân */}
     </div>
   );
 }

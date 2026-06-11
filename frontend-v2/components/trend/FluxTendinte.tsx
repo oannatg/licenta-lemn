@@ -6,14 +6,9 @@
  */
 import * as React from "react";
 import { MultiSelect, type MsOption } from "@/components/sankey/MultiSelect";
+import { SingleSelect } from "@/components/sankey/SingleSelect";
 import { LineChart } from "@/components/trend/LineChart";
-import {
-  FLUX_TREND,
-  TREND_GROUPS,
-  trendSeries,
-  trendFilterActive,
-  type TrendFlux,
-} from "@/lib/trend/facts";
+import { FLUX_TREND, trendSeries, trendFilterActive, type TrendFlux } from "@/lib/trend/facts";
 import type { TrendBase, TrendFactsData, TrendFilterSel } from "@/lib/trend/types";
 
 const fmt = (n: number) => new Intl.NumberFormat("ro-RO", { maximumFractionDigits: 0 }).format(n);
@@ -90,35 +85,24 @@ export function FluxTendinte({ base }: { base: TrendBase }) {
     <div className="w-full">
       {/* TOOLBAR */}
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
-        <label className="inline-flex items-center gap-1.5">
-          <span className="text-muted-foreground">Flux:</span>
-          <select
-            value={fluxKey}
-            onChange={(e) => setFluxKey(e.target.value)}
-            className="rounded-md border border-border bg-background px-2 py-1 text-xs font-medium text-foreground outline-none focus:border-primary"
-          >
-            {TREND_GROUPS.map((g) => (
-              <optgroup key={g} label={g}>
-                {FLUX_TREND.filter((f) => f.group === g).map((f) => (
-                  <option key={f.key} value={f.key}>{f.label}</option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
-        </label>
-        <label className="inline-flex items-center gap-1.5">
-          <span className="text-muted-foreground">Zonă:</span>
-          <select
-            value={judet ?? ""}
-            onChange={(e) => setJudet(e.target.value === "" ? null : Number(e.target.value))}
-            className="rounded-md border border-border bg-background px-2 py-1 text-xs font-medium text-foreground outline-none focus:border-primary"
-          >
-            <option value="">România</option>
-            {dicts.judete.map((j, i) => (
-              <option key={j.cod} value={i}>{j.nume}</option>
-            ))}
-          </select>
-        </label>
+        {/* Flux/Zonă = SingleSelect (eticheta în buton, popover propriu), în
+            aceeași familie ca MultiSelect — nu <select> nativ de browser */}
+        <SingleSelect
+          label="Flux"
+          value={fluxKey}
+          onChange={setFluxKey}
+          options={FLUX_TREND.map((f) => ({ value: f.key, label: f.label, group: f.group }))}
+        />
+        <SingleSelect
+          label="Zonă"
+          search
+          value={judet ?? -1}
+          onChange={(v) => setJudet(v === -1 ? null : v)}
+          options={[
+            { value: -1, label: "România" },
+            ...dicts.judete.map((j, i) => ({ value: i, label: j.nume })),
+          ]}
+        />
         <MultiSelect label="Specie" options={specOpts} selected={selSpecii} onChange={setSelSpecii} search />
         <MultiSelect label="Sortiment" options={sortOpts} selected={selSort} onChange={setSelSort} search />
         {filterActive && (
@@ -144,15 +128,11 @@ export function FluxTendinte({ base }: { base: TrendBase }) {
         Evoluție {flux.label.toLowerCase()}
         {judet !== null ? ` · ${dicts.judete[judet].nume}` : ""}
       </h2>
-      <LineChart data={series} height={420} />
+      <LineChart data={series} height={520} />
 
-      {/* SUBSOL */}
+      {/* SUBSOL: doar avertismente de integritate a datelor, condiționate de
+          serie — explicațiile statice → /metodologie (minimalizare 2026-06-11) */}
       <div className="mt-2 space-y-2 text-xs text-muted-foreground">
-        <p>
-          {isStoc
-            ? "Valori = nivelul de stoc la finalul fiecărei luni (snapshot), nu flux lunar."
-            : "Valori = volumul lunar al fluxului selectat. Axa X = lunile lui 2024."}
-        </p>
         {flux.key === "stoc_parchete" && (
           <p className="rounded-md border border-border bg-muted/40 px-3 py-2 text-foreground/80">
             ⚠ SUMAL raportează stocul în parchete (APV) doar la finalul anului — apare un singur
