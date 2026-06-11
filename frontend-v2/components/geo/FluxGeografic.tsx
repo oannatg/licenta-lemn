@@ -235,6 +235,10 @@ export function FluxGeografic({ base }: { base: GeoBase }) {
                 focusKey={focusCod}
                 height={620}
                 showLabels
+                onPick={(cod) => {
+                  const i = dicts.judete.findIndex((j) => j.cod === cod);
+                  if (i >= 0) setFocusIdx(i); // selectul „Județ" urmează automat (același state)
+                }}
               />
             ) : (
               <div className="flex h-[620px] items-center justify-center text-sm text-muted-foreground">

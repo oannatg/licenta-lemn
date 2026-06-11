@@ -52,6 +52,8 @@ interface Props {
   focusKey?: string | number | null;
   height?: number;
   showLabels?: boolean;
+  /** click pe o regiune → devine focus (ex. județul selectat pe harta internă). */
+  onPick?: (key: string | number) => void;
 }
 
 export function ChoroplethMap({
@@ -65,6 +67,7 @@ export function ChoroplethMap({
   focusKey,
   height = 460,
   showLabels = false,
+  onPick,
 }: Props) {
   const ref = React.useRef<HTMLDivElement>(null);
   const [width, setWidth] = React.useState(0);
@@ -125,6 +128,7 @@ export function ChoroplethMap({
             {features.map((f, i) => {
               const d = path(f);
               if (!d) return null;
+              const k = keyOf(f);
               return (
                 <path
                   key={i}
@@ -133,8 +137,10 @@ export function ChoroplethMap({
                   stroke={BORDER_STROKE}
                   strokeWidth={0.5}
                   strokeLinejoin="round"
-                  onMouseEnter={() => setHovered(keyOf(f))}
+                  style={onPick && k != null ? { cursor: "pointer" } : undefined}
+                  onMouseEnter={() => setHovered(k)}
                   onMouseLeave={() => setHovered(null)}
+                  onClick={onPick && k != null ? () => onPick(k) : undefined}
                 >
                   <title>
                     {nameOf(f)}
