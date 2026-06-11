@@ -10,11 +10,12 @@ import { Button } from "@/components/ui/button";
 import type { StoryInsight } from "@/lib/overview/story";
 
 interface Props {
-  /** acceptă orice are kicker + insights (etapă tehnică sau scenă geo). */
+  /** acceptă orice are kicker + insights (etapă tehnică sau scenă geo/trend). */
   stage: { kicker: string; insights: StoryInsight[] };
   isFirst: boolean;
   onPrev: () => void;
-  onNext: () => void;
+  /** absent pe ULTIMUL card (Tendințe) — povestea se termină acolo, doar „Înapoi". */
+  onNext?: () => void;
 }
 
 export function StoryCard({ stage, isFirst, onPrev, onNext }: Props) {
@@ -56,10 +57,12 @@ export function StoryCard({ stage, isFirst, onPrev, onNext }: Props) {
               Înapoi
             </Button>
             <span className="grow" />
-            <Button size="xs" onClick={onNext}>
-              Înainte
-              <ArrowRight />
-            </Button>
+            {onNext && (
+              <Button size="xs" onClick={onNext}>
+                Înainte
+                <ArrowRight />
+              </Button>
+            )}
           </>
         )}
       </div>

@@ -95,14 +95,15 @@ const geoLandS = (k: number) => geoCardEnter(k) + (GEO_U_COMMIT + 0.04) * GEO_SC
 // --- partea de tendințe (al treilea și ultimul capitol, după geo) ---
 const TREND_TRANS_LEN = 2.4; // pagina de tranziție „Cum evoluează lemnul în timp?"
 const TREND_SCENE_LEN = 3.0;
-const TREND_TAIL = 0.85;
 const TREND_U_COMMIT = U_COMMIT; // ca la tehnic: commit când cardul ajunge sus
 // desenarea liniei: cadență proprie, LENTĂ (un punct/lună odată) — ca la hărți
 const TREND_DWELL_FWD = 450; // ms între puncte (înainte)
 const TREND_DWELL_REV = 140; // ms (rewind)
 const TREND_TRANS_START = GEO_END + GEO_TAIL; // geo își păstrează coada (CTA vizibil)
 const TREND_START = TREND_TRANS_START + TREND_TRANS_LEN;
-const OVERVIEW_END = TREND_START + TREND_SCENE_LEN + TREND_TAIL;
+// tendințele = ULTIMUL pas: scroll-ul se termină exact când cardul iese de tot
+// (fără coadă după) — rămân pe ecran graficul desenat + CTA-ul final.
+const OVERVIEW_END = TREND_START + TREND_SCENE_LEN;
 const trendCommitS = TREND_START + TREND_U_COMMIT * TREND_SCENE_LEN;
 const trendLandS = TREND_START + (TREND_U_COMMIT + 0.04) * TREND_SCENE_LEN;
 
@@ -599,13 +600,11 @@ export function useStoryEngine({
     window.scrollTo({ top: s * vh, behavior: "smooth" });
   }, []);
 
-  const trendScrollTo = React.useCallback((k: number) => {
+  // săgeata tranziției trend → aterizează pe scena trend (cardul sus, la commit);
+  // ultimul card nu are „Înainte" — povestea se termină aici.
+  const trendScrollTo = React.useCallback(() => {
     const vh = window.innerHeight || 1;
-    let s: number;
-    if (k < 0) s = geoLandS(1); // înapoi din trend → scena internă (geo)
-    else if (k >= 1) s = OVERVIEW_END - 0.6; // „Înainte" → finalul (CTA tendințe)
-    else s = trendLandS; // săgeata tranziției → scena trend
-    window.scrollTo({ top: s * vh, behavior: "smooth" });
+    window.scrollTo({ top: trendLandS * vh, behavior: "smooth" });
   }, []);
 
   return {

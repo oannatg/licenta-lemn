@@ -169,7 +169,7 @@ export function OverviewStory({
         {/* săgeți de scroll (hero + tranziții) */}
         <ScrollArrow refEl={arrowRef} onClick={() => scrollToStage(0)} />
         <ScrollArrow refEl={transArrowRef} onClick={() => geoScrollToScene(0)} hidden />
-        <ScrollArrow refEl={trendArrowRef} onClick={() => trendScrollTo(0)} hidden />
+        <ScrollArrow refEl={trendArrowRef} onClick={trendScrollTo} hidden />
 
         {/* legendă (stânga-sus, ca logoul) */}
         <div ref={legendRef} className="absolute inset-x-0 top-[7.5rem]" style={{ opacity: 0 }}>
@@ -314,12 +314,7 @@ export function OverviewStory({
           </CardSlot>
         ))}
         <CardSlot cardRef={trendCardRef}>
-          <StoryCard
-            stage={TREND_SCENE}
-            isFirst={false}
-            onPrev={() => geoScrollToScene(1)}
-            onNext={() => trendScrollTo(1)}
-          />
+          <StoryCard stage={TREND_SCENE} isFirst={false} onPrev={() => geoScrollToScene(1)} />
         </CardSlot>
       </div>
 

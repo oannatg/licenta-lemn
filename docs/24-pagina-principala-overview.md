@@ -347,9 +347,11 @@ duplicată.
 „Datele au cusururi — le arătăm" — nov/dec exclud eroarea IALOMIȚA, lunile
 1–10 coincid exact cu BLR (docs/22 §C; povestea „transparență ca experiență").
 
-**Navigare**: „Înainte" de pe cardul intern (geo) duce acum la tranziția trend
-(nu la CTA-ul geo); cardul trend: „Înapoi" → scena internă, „Înainte" →
-finalul paginii (CTA tendințe).
+**Navigare**: „Înainte" de pe cardul intern (geo) duce la tranziția trend (nu
+la CTA-ul geo); cardul trend e ULTIMUL — are doar „Înapoi" (→ scena internă),
+fără „Înainte". Scroll-ul paginii se termină exact când cardul trend iese de
+tot (`OVERVIEW_END = TREND_START + TREND_SCENE_LEN`, fără coadă): pe ecranul
+final rămân graficul desenat + CTA-ul, și nu se mai poate derula mai jos.
 
 ## H. Fundalul video
 
