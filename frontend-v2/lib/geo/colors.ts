@@ -5,11 +5,17 @@
  * teme, independent de tokenii --chart.
  */
 
-/** Verde secvențial: t∈[0,1] → oklch. t mic = verde pal, t mare = verde închis. */
+/**
+ * Verde secvențial pentru FUNDAL ÎNCHIS: t∈[0,1] → oklch.
+ * t mic = verde dim, dar clar verde (NU aproape alb); t mare = verde aprins, cu
+ * contrast bun. Pe fundal închis, „mai mult" = mai luminos/saturat (invers față
+ * de paleta light→dark de tip BLR, care pe întuneric făcea valorile mici să pară
+ * albe, iar cele mari să se piardă în fundal).
+ */
 export function greenFill(t: number): string {
   const c = Math.max(0, Math.min(1, t));
-  const L = 0.88 - 0.42 * c; // 0.88 → 0.46
-  const C = 0.04 + 0.13 * c; // 0.04 → 0.17
+  const L = 0.47 + 0.36 * c; // 0.47 (dim, dar verde) → 0.83 (aprins)
+  const C = 0.085 + 0.115 * c; // 0.085 → 0.20 (saturat, nu spălăcit)
   return `oklch(${L.toFixed(3)} ${C.toFixed(3)} 158)`;
 }
 

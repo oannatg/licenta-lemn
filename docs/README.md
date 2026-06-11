@@ -43,6 +43,10 @@ Rezultate la un moment dat. Valoare de referință + material pentru lucrare.
 | [`18-validare-numerica-blr-2024.md`](18-validare-numerica-blr-2024.md) | **Validare numerică** — pipeline-ul nostru vs BLR 2024, nod cu nod (totaluri import/export identice; finding-uri de clasificare) |
 | [`19-pp-inflow-investigation.md`](19-pp-inflow-investigation.md) | **Investigație PP** — nu putem demonstra intrări fizice în Platforma Primară; statutul PP→PF/PJ/Export = suprapunere de ledger, nu recirculare (definiții oficiale BLR p.6–7) |
 | [`20-reconciliere-noduri-finale-blr.md`](20-reconciliere-noduri-finale-blr.md) | **Reconciliere TOATE nodurile** vs BLR 2024 — marginile (intrări + utilizare) se reconciliază cvasi-exact; nodurile intermediare (fasonat/sortat/prelucrat) NU (reconstrucții BLR, gross vs net) |
+| [`21-flux-geografic.md`](21-flux-geografic.md) | **Flux geografic** — hărți intern (județ↔județ) + extern (țară↔România) în `frontend-v2` (`/flux-geografic`) |
+| [`22-flux-tendinte.md`](22-flux-tendinte.md) | **Tendințe și evoluții** — evoluția lunară 2024 (stocuri, intrări/ieșiri, transformare) în `frontend-v2` (`/flux-tendinte`) |
+| [`23-insighturi-pagina-principala.md`](23-insighturi-pagina-principala.md) | **Insighturi homepage** — verificare + corecții ale cifrelor narative vs DB la zi + insighturi noi |
+| [`24-pagina-principala-overview.md`](24-pagina-principala-overview.md) | **Pagina principală (Overview)** — scrollytelling care întregește Sankey-ul pe scroll (arhitectură „pânză fixă", întregire reversibilă, coregrafie carduri) |
 | [`reference/canonical-headers.txt`](reference/canonical-headers.txt) | Coloanele reale per fișier canonic |
 
 ### 🔄 Living (se actualizează continuu)
@@ -83,7 +87,7 @@ Sugestie de structură (din `09-insights.md` §Concluzii):
 | 2. Datele și sursele | `01-data-sources`, `05-semantic-analysis` |
 | 3. Metodologie & pipeline | `02-pipeline`, `07-schema`, `10-reconciliation-audit` (discovery trail) |
 | 4. Validare și insighturi | `08-pipeline-validation`, `09-insights` |
-| 5. Vizualizare | `12-frontend-architecture-proposal`, `17-sankey-flux-tehnologic` + (frontend) |
+| 5. Vizualizare | `12-frontend-architecture-proposal`, `17-sankey-flux-tehnologic`, `21-flux-geografic`, `22-flux-tendinte`, `24-pagina-principala-overview` + (frontend) |
 | 5b. Comparație cu BLR | `11-balr-conceptual-analysis`, `18-validare-numerica-blr-2024` (diferențiator academic) |
 | 6. Concluzii și limite | `04-open-questions`, `10-reconciliation-audit` §C |
 | Anexă: deciziile tehnice | `03-decisions/*` |

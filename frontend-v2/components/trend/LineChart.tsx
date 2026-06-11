@@ -7,9 +7,9 @@
  */
 import * as React from "react";
 
-const MONTHS = ["Ian", "Feb", "Mar", "Apr", "Mai", "Iun", "Iul", "Aug", "Sep", "Oct", "Noi", "Dec"];
+export const MONTHS = ["Ian", "Feb", "Mar", "Apr", "Mai", "Iun", "Iul", "Aug", "Sep", "Oct", "Noi", "Dec"];
 const fullFmt = (n: number) => new Intl.NumberFormat("ro-RO", { maximumFractionDigits: 0 }).format(n);
-const compact = (n: number) => {
+export const compact = (n: number) => {
   const a = Math.abs(n);
   if (a >= 1e6) return new Intl.NumberFormat("ro-RO", { maximumFractionDigits: 1 }).format(n / 1e6) + " mil.";
   if (a >= 1e3) return new Intl.NumberFormat("ro-RO", { maximumFractionDigits: 0 }).format(n / 1e3) + "k";
@@ -17,7 +17,7 @@ const compact = (n: number) => {
 };
 
 /** ticks „rotunde" între lo și hi. */
-function niceTicks(lo: number, hi: number, count = 5): number[] {
+export function niceTicks(lo: number, hi: number, count = 5): number[] {
   if (hi <= lo) hi = lo + 1;
   const span = hi - lo;
   const step0 = span / count;
