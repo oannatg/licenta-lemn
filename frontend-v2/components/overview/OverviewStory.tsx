@@ -213,7 +213,11 @@ export function OverviewStory({
         {/* VIZUAL 1 — Sankey + CTA tehnologic */}
         <div ref={sankeyWrapRef} className="absolute inset-x-0 bottom-0">
           <div className="px-3 pb-6 sm:px-6">
-            <div className="h-[52svh] min-h-[400px] w-full">
+            {/* înălțimile vizualurilor: clamp(minim lizibil, fracție de ecran,
+                plafon = ecran − zona descrierii de sus − padding-ul de jos) —
+                pe ecrane scunde (laptop 14") vechiul min-h fix urca vizualul
+                peste descriere */}
+            <div className="h-[clamp(340px,52svh,calc(100svh_-_300px))] w-full">
               <StorySankey ref={sankeyRef} data={data} reducedMotion={reducedMotion} />
             </div>
           </div>
@@ -225,7 +229,7 @@ export function OverviewStory({
         <div ref={worldWrapRef} className="absolute inset-x-0 bottom-0" style={{ opacity: 0 }}>
           <div className="px-3 pb-6 sm:px-6">
             <div
-              className="h-[60svh] min-h-[420px] w-full"
+              className="h-[clamp(320px,60svh,calc(100svh_-_290px))] w-full"
               style={{
                 opacity: geoSceneIdx >= 1 ? 0 : 1,
                 transition: reducedMotion ? undefined : "opacity 600ms ease",
@@ -254,8 +258,9 @@ export function OverviewStory({
             să rămână integral vizibilă deasupra lui. */}
         <div ref={roWrapRef} className="absolute inset-x-0 bottom-0" style={{ opacity: 0 }}>
           <div className="px-3 pb-28 sm:px-6">
+            {/* plafon mai strâns decât la harta lumii: sub ea mai e pb-28 (CTA) */}
             <div
-              className="h-[60svh] min-h-[420px] w-full"
+              className="h-[clamp(320px,60svh,calc(100svh_-_380px))] w-full"
               style={{
                 opacity: geoSceneIdx >= 1 ? 1 : 0,
                 transition: reducedMotion ? undefined : "opacity 600ms ease",
@@ -285,7 +290,7 @@ export function OverviewStory({
             integral vizibil deasupra lui (ca la harta României). */}
         <div ref={trendWrapRef} className="absolute inset-x-0 bottom-0" style={{ opacity: 0 }}>
           <div className="px-3 pb-28 sm:px-6">
-            <div className="mx-auto h-[52svh] min-h-[400px] w-full max-w-[1200px]">
+            <div className="mx-auto h-[clamp(320px,52svh,calc(100svh_-_380px))] w-full max-w-[1200px]">
               <StoryTrend ref={trendRef} data={trendData} reducedMotion={reducedMotion} />
             </div>
           </div>
@@ -373,8 +378,10 @@ function TopDescription({
   note?: string;
   keyId?: string;
 }) {
+  // sub 1440px descrierea se îngustează — altfel marginea ei dreaptă se
+  // întâlnea cu cardul de insight (lat de 19rem, ancorat dreapta)
   return (
-    <div className="max-w-2xl text-center">
+    <div className="max-w-xl text-center min-[1440px]:max-w-2xl">
       {heading && (
         <div key={keyId} className="animate-in fade-in duration-500">
           <h2 className="text-lg font-semibold tracking-tight text-foreground">{heading}</h2>

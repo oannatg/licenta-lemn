@@ -31,7 +31,7 @@ export const TREND_SCENE: TrendScene = {
     },
     {
       title: "Transparența este parte din analiză",
-      body: "Unele valori au necesitat corecții sau excluderi pentru a evita rezultate înșelătoare. Atunci când identificăm astfel de situații, le documentăm și le explicăm explicit în pagina de Metodologie.",
+      body: "Unele valori au necesitat corecții sau excluderi pentru a evita rezultate înșelătoare. Atunci când identificăm astfel de situații, le documentăm și le explicăm în pagina de Metodologie.",
     },
   ],
   topHeading: "Stocurile din depozite, lună de lună",
