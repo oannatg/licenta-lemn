@@ -18,7 +18,7 @@ for a Romanian audience.
 
 ## Live Demo
 
-[Explore the application]([YOUR_VERCEL_URL](https://licenta-lemn.vercel.app/))
+[Explore the application](https://licenta-lemn.vercel.app/)
 
 ## Tech Stack
 
